@@ -543,6 +543,7 @@
       <div class="rune-mode" role="tablist" data-i18n-title="runes.type" aria-label="Тип рун">
         <button type="button" class="mode-btn is-active" data-mode="normal" data-i18n="runes.regular">Звичайні</button>
         <button type="button" class="mode-btn" data-mode="ancient" data-i18n="runes.ancient">Античні</button>
+        <button type="button" class="mode-btn" data-mode="hybrid" data-i18n="runes.hybrid">Гібридні слова</button>
       </div>
       <div id="rune-builder" class="rune-builder" hidden>
         <h2 class="builder-title" data-i18n="runes.build">Створити комбінацію</h2>
@@ -729,6 +730,28 @@
       ]
     };
 
+    const HYBRID_COMBOS = {
+      shield: [
+        { runes: ["yar", "yar", "yar:ancient", "yar:ancient", "yar:ancient"], effects: [
+          { text: "Захист усіх військ +36", target: "self" },
+          { text: "Межа максимального захисту +12", target: "self" },
+          { text: "Атака магічних веж (діє на противника) -12%", target: "enemy" }
+        ] }
+      ],
+      boots: [
+        { runes: ["tyr", "gifu:ancient", "yar"], effects: [
+          { text: "Тривалість місії загону героя -15%", target: "self" },
+          { text: "Тривалість вхідних атак (діє на противника) +36%", target: "enemy" }
+        ] }
+      ],
+      cloak: [
+        { runes: ["gifu", "gifu", "yar:ancient"], effects: [
+          { text: "Отримувані ресурси при грабунку в руїні +60%", target: "self" },
+          { text: "Захист усіх військ (діє на противника) -24", target: "enemy" }
+        ] }
+      ]
+    };
+
     const RUNE_SOLO_STATS = {
       normal: {
         feo: { stat: "xp_monsters", amount: 25 },
@@ -831,6 +854,7 @@
         { stat: "defense_all_ally", amount: 30 }
       ],
       "Тривалість місії загону героя -12%": [{ stat: "mission_duration", amount: -12 }],
+      "Тривалість місії загону героя -15%": [{ stat: "mission_duration", amount: -15 }],
       "Тривалість вхідних атак (діє на противника) +36%": [{ stat: "incoming_attack", amount: 36 }],
       "Дальність заклять +6": [{ stat: "spell_range", amount: 6 }],
       "Посилення атаки армії +24%": [{ stat: "army_attack", amount: 24 }],
@@ -839,7 +863,9 @@
         { stat: "defense_cap", amount: 18 },
         { stat: "defense_cap_ally", amount: 18 }
       ],
-      "Отримувані ресурси при грабунку в руїні +48%": [{ stat: "plunder_ruin", amount: 48 }]
+      "Отримувані ресурси при грабунку в руїні +48%": [{ stat: "plunder_ruin", amount: 48 }],
+      "Отримувані ресурси при грабунку в руїні +60%": [{ stat: "plunder_ruin", amount: 60 }],
+      "Захист усіх військ (діє на противника) -24": [{ stat: "defense_enemy", amount: -24 }]
     };
 
     const STAT_META = {
@@ -854,6 +880,7 @@
       health_enemy: { unit: "percent", target: "enemy" },
       defense_all: { unit: "flat", target: "self" },
       defense_all_ally: { unit: "flat", target: "ally" },
+      defense_enemy: { unit: "flat", target: "enemy" },
       defense_monsters: { unit: "flat", target: "self" },
       defense_cap: { unit: "flat", target: "self" },
       defense_cap_ally: { unit: "flat", target: "ally" },
@@ -885,7 +912,7 @@
       "attack_all", "attack_all_ally", "army_attack", "pursuer_attack",
       "attack_enemy", "attack_enemy_monsters",
       "health_all", "health_all_ally", "health_enemy",
-      "defense_all", "defense_all_ally", "defense_monsters", "defense_cap", "defense_cap_ally",
+      "defense_all", "defense_all_ally", "defense_enemy", "defense_monsters", "defense_cap", "defense_cap_ally",
       "fear", "xp_battle", "xp_monsters",
       "mission_duration", "mission_cost",
       "science", "max_mana", "mana_regen", "spell_fail", "spell_range",
@@ -936,6 +963,29 @@
       return t(SLOT_I18N[slot.dataset.slot] || slot.dataset.slot);
     }
 
+    function parseRuneEntry(entry, defaultMode) {
+      if (typeof entry === "string") {
+        const parts = entry.split(":");
+        const fallback = defaultMode === "ancient" ? "ancient" : "normal";
+        return { key: parts[0], mode: parts[1] || fallback };
+      }
+      return { key: entry.key, mode: entry.mode || (defaultMode === "ancient" ? "ancient" : "normal") };
+    }
+
+    function encodeRuneEntry(key, mode) {
+      return mode === "ancient" ? key + ":ancient" : key;
+    }
+
+    function titleKey(hasSlot) {
+      if (runeMode === "ancient") {
+        return hasSlot ? "runes.titleAncientSlot" : "runes.titleAncient";
+      }
+      if (runeMode === "hybrid") {
+        return hasSlot ? "runes.titleHybridSlot" : "runes.titleHybrid";
+      }
+      return hasSlot ? "runes.titleSlot" : "runes.title";
+    }
+
     function runeLabel(key, mode) {
       return (mode === "ancient" ? t("runes.ancientPrefix") : "") + t("rune." + key);
     }
@@ -946,24 +996,27 @@
     }
 
     function showEmpty() {
-      title.textContent = t(runeMode === "ancient" ? "runes.titleAncient" : "runes.title");
+      title.textContent = t(titleKey(false));
       content.innerHTML = '<p class="rune-placeholder">' + t("runes.pickSlot") + "</p>";
       renderBuilder();
       renderSummary();
     }
 
-    function runeSignature(runes) {
-      return (runes || []).slice().sort().join(",");
+    function runeSignature(runes, defaultMode) {
+      return (runes || []).map(function (entry) {
+        const r = parseRuneEntry(entry, defaultMode);
+        return r.key + ":" + r.mode;
+      }).sort().join(",");
     }
 
     function findComboIndex(slotId, mode, runes) {
       const combos = combosFor(slotId, mode) || [];
-      const sig = runeSignature(runes);
+      const sig = runeSignature(runes, mode);
       if (!sig) {
         return -1;
       }
       for (let i = 0; i < combos.length; i++) {
-        if (runeSignature(combos[i].runes) === sig) {
+        if (runeSignature(combos[i].runes, mode) === sig) {
           return i;
         }
       }
@@ -981,10 +1034,11 @@
       return (sel.runes || []).slice();
     }
 
-    function runeImg(key) {
-      const label = runeLabel(key, runeMode);
+    function runeImg(entry) {
+      const r = parseRuneEntry(entry, runeMode);
+      const label = runeLabel(r.key, r.mode);
       return (
-        '<img class="combo-rune" src="' + runeFile(key, runeMode) + '" alt="' + label + '" title="' + label + '">'
+        '<img class="combo-rune" src="' + runeFile(r.key, r.mode) + '" alt="' + label + '" title="' + label + '">'
       );
     }
 
@@ -995,11 +1049,17 @@
     }
 
     function currentCombos(slotId) {
-      return runeMode === "ancient" ? ANCIENT_COMBOS[slotId] : SLOT_COMBOS[slotId];
+      return combosFor(slotId, runeMode);
     }
 
     function combosFor(slotId, mode) {
-      return mode === "ancient" ? ANCIENT_COMBOS[slotId] : SLOT_COMBOS[slotId];
+      if (mode === "ancient") {
+        return ANCIENT_COMBOS[slotId];
+      }
+      if (mode === "hybrid") {
+        return HYBRID_COMBOS[slotId];
+      }
+      return SLOT_COMBOS[slotId];
     }
 
     function selectedIndexFor(slotId) {
@@ -1030,10 +1090,11 @@
         return;
       }
 
-      holder.innerHTML = runes.map(function (key, index) {
-        const label = runeLabel(key, sel.mode);
+      holder.innerHTML = runes.map(function (entry, index) {
+        const r = parseRuneEntry(entry, sel.mode);
+        const label = runeLabel(r.key, r.mode);
         return (
-          '<img class="slot-rune pos-' + index + '" src="' + runeFile(key, sel.mode) + '" alt="' + label + '" title="' + label + '">'
+          '<img class="slot-rune pos-' + index + '" src="' + runeFile(r.key, r.mode) + '" alt="' + label + '" title="' + label + '">'
         );
       }).join("");
       slot.classList.add("has-runes");
@@ -1050,22 +1111,24 @@
       const order = [];
       const count = {};
 
-      runes.forEach(function (key) {
-        if (!count[key]) {
-          order.push(key);
-          count[key] = 0;
+      runes.forEach(function (entry) {
+        const r = parseRuneEntry(entry, mode);
+        const id = r.key + "|" + r.mode;
+        if (!count[id]) {
+          order.push(r);
+          count[id] = 0;
         }
-        count[key] += 1;
+        count[id] += 1;
       });
 
-      return order.map(function (key) {
-        const n = count[key];
-        const name = runeLabel(key, mode) + (n > 1 ? " ×" + n : "");
-        const bonusKey = mode === "ancient" ? "runeBonus.ancient." + key : "runeBonus." + key;
-        const target = ENEMY_RUNES[key] ? "enemy" : "self";
+      return order.map(function (r) {
+        const n = count[r.key + "|" + r.mode];
+        const name = runeLabel(r.key, r.mode) + (n > 1 ? " ×" + n : "");
+        const bonusKey = r.mode === "ancient" ? "runeBonus.ancient." + r.key : "runeBonus." + r.key;
+        const target = ENEMY_RUNES[r.key] ? "enemy" : "self";
         return (
           '<div class="rune-bonus-row">' +
-            '<img class="combo-rune" src="' + runeFile(key, mode) + '" alt="' + name + '">' +
+            '<img class="combo-rune" src="' + runeFile(r.key, r.mode) + '" alt="' + name + '">' +
             '<div>' +
               '<div class="rune-bonus-name">' + name + '</div>' +
               '<div class="combo-effect-line effect-' + target + '">' + scaleBonusText(t(bonusKey), n) + '</div>' +
@@ -1111,7 +1174,7 @@
     }
 
     function showCombos(name, combos) {
-      title.textContent = t(runeMode === "ancient" ? "runes.titleAncientSlot" : "runes.titleSlot") + name;
+      title.textContent = t(titleKey(true)) + name;
       renderBuilder();
 
       if (!combos || !combos.length) {
@@ -1185,10 +1248,11 @@
           return;
         }
 
-        sel.runes.forEach(function (key) {
-          const id = key + "|" + sel.mode;
+        sel.runes.forEach(function (entry) {
+          const r = parseRuneEntry(entry, sel.mode);
+          const id = r.key + "|" + r.mode;
           runeCounts[id] = (runeCounts[id] || 0) + 1;
-          const solo = RUNE_SOLO_STATS[sel.mode] && RUNE_SOLO_STATS[sel.mode][key];
+          const solo = RUNE_SOLO_STATS[r.mode] && RUNE_SOLO_STATS[r.mode][r.key];
           if (solo) {
             addPart(totals, solo.stat, solo.amount, "solo");
           }
@@ -1338,25 +1402,30 @@
       const runes = currentSlotRunes();
       const full = runes.length >= 5;
 
-      palette.innerHTML = RUNE_KEYS.map(function (key) {
-        const label = runeLabel(key, runeMode);
-        return (
-          '<button type="button" class="palette-rune" data-rune="' + key + '"' +
-            (full ? " disabled" : "") +
-            ' title="' + label + '" aria-label="' + label + '">' +
-            '<img src="' + runeFile(key, runeMode) + '" alt="' + label + '">' +
-          "</button>"
-        );
+      const paletteModes = runeMode === "hybrid" ? ["normal", "ancient"] : [runeMode];
+      palette.innerHTML = paletteModes.map(function (pMode) {
+        return RUNE_KEYS.map(function (key) {
+          const label = runeLabel(key, pMode);
+          const value = encodeRuneEntry(key, pMode);
+          return (
+            '<button type="button" class="palette-rune" data-rune="' + value + '"' +
+              (full ? " disabled" : "") +
+              ' title="' + label + '" aria-label="' + label + '">' +
+              '<img src="' + runeFile(key, pMode) + '" alt="' + label + '">' +
+            "</button>"
+          );
+        }).join("");
       }).join("");
 
       let draftHtml = "";
       for (let i = 0; i < 5; i++) {
-        const key = runes[i];
-        if (key) {
-          const label = runeLabel(key, runeMode);
+        const entry = runes[i];
+        if (entry) {
+          const r = parseRuneEntry(entry, runeMode);
+          const label = runeLabel(r.key, r.mode);
           draftHtml +=
             '<button type="button" class="draft-rune" data-index="' + i + '" title="' + t("runes.removeRune") + '" aria-label="' + t("runes.removeRune") + '">' +
-              '<img src="' + runeFile(key, runeMode) + '" alt="' + label + '">' +
+              '<img src="' + runeFile(r.key, r.mode) + '" alt="' + label + '">' +
             "</button>";
         } else {
           draftHtml += '<span class="draft-empty"></span>';
