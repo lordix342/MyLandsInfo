@@ -314,14 +314,14 @@
 
     var exportBtn = document.createElement("button");
     exportBtn.type = "button";
-    exportBtn.className = "cursor button_nw ml-io-btn";
+    exportBtn.className = "cursor ml-io-btn";
     exportBtn.id = "ml-export-json";
     exportBtn.textContent = t("calc.exportJson");
     exportBtn.addEventListener("click", exportBattleJson);
 
     var importLabel = document.createElement("button");
     importLabel.type = "button";
-    importLabel.className = "cursor button_nw ml-io-btn";
+    importLabel.className = "cursor ml-io-btn";
     importLabel.id = "ml-import-json";
     importLabel.textContent = t("calc.importJson");
 

@@ -19946,6 +19946,240 @@ DIV[data-content="personal-quests"] {display: block; width: 100%; border: 1px so
 </div>
 </div>
 
+			<!--Сапоги-скороходы-->
+			
+			
+			<div class="quest-holder" data-shift="20" data-quest=""><a name=""></a><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div>
+		
+				<div class='quest' data-qid='' style='margin-left:0px; width: calc(100% - 380px);' data-rewards='REWARD_SUBSCRIPTION BUFF_SCIENCE_BOOST ' data-servers='Miner Military Econom Tactical ' data-timeout='0' data-pearls='0'>
+					<div class='quest_header'>
+						<span class='quest_header_icons'><img src='./wp-content/assets/elf/advisor.png' title='Условия появления квеста известны'></span><span class='quest_header_title'>Сапоги-скороходы</span><span class='quest_header_server' server='Tactical' server-appear='yes'><img src='./wp-content/assets/server/Tactical.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server' server='Econom' server-appear='yes'><img src='./wp-content/assets/server/Econom.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server gs' server='Survival' server-appear='unknown'><img src='./wp-content/assets/server/Survival.png' title='Нет информации о наличии квеста на данном типе серверов'></span><span class='quest_header_server' server='Military' server-appear='yes'><img src='./wp-content/assets/server/Military.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server' server='Miner' server-appear='yes'><img src='./wp-content/assets/server/Miner.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='select'><i class='fa fa-question fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='done'><i class='fa fa-check fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='inpr'><i class='fa fa-spinner fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='fail'><i class='fa fa-times fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='noqu'><i class='fa fa-ban fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='clear'><i class='fa fa-history fa-2x'></i></span>
+					</div>
+					<div class='quest_body'>
+						<span class='quest_body_text'>
+							<span class='quest_body_helper'><img src='./wp-content/assets/elf/advisor.png' /></span>
+							<span class='quest_body_icon'><img src='https://s1.ru.mlgame.org/quests/elf/stone.png' /></span>
+							Повелитель! Ваша армия достигла таких размеров, что боевые походы обходятся очень дорого для казны. Наши алхимики обнаружили древние записи о рунном слове, которое позволяет уменьшать походное жалование армии. Из того, что стало известно – вам понадобятся любые сапоги и 4 руны. Для получения рун алхимикам нужно провести ритуал, а для него понадобятся некоторые ингредиенты.
+	
+						<br><br>
+						<b>Задача:</b>
+						Ограбить 3 руны Ур
+						<br><br>
+						<b>Подсказка:</b>
+						В награду Вы получите руну для рунного слова в сапоги.
+		
+						<br><br>
+		
+					</span>
+						<span class='quest_body_bg'>Условия появления:</span>Появляется после выполнения квеста <B>Лунный гороскоп</B>.
+						<span class='quest_body_rewserver'>Награда на серверах: шахтерский, боевой, экономический, тактический</span>
+						<br>
+	
+						<br>
+						Случайная руна<br>
+	
+					</div>
+			</div>
+			</div>
+		
+
+		<!--Приведи языка-->
+	
+			<div class="quest-holder" data-shift="20" data-quest=""><a name=""></a><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div>
+		
+				<div class='quest' data-qid='' style='margin-left:0px; width: calc(100% - 400px);' data-rewards='REWARD_SUBSCRIPTION BUFF_SCIENCE_BOOST ' data-servers='Miner Military Econom Tactical ' data-timeout='0' data-pearls='0'>
+					<div class='quest_header'>
+						<span class='quest_header_icons'><img src='./wp-content/assets/elf/advisor.png' title='Условия появления квеста известны'></span><span class='quest_header_title'>Приведи языка</span><span class='quest_header_server' server='Tactical' server-appear='yes'><img src='./wp-content/assets/server/Tactical.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server' server='Econom' server-appear='yes'><img src='./wp-content/assets/server/Econom.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server gs' server='Survival' server-appear='unknown'><img src='./wp-content/assets/server/Survival.png' title='Нет информации о наличии квеста на данном типе серверов'></span><span class='quest_header_server' server='Military' server-appear='yes'><img src='./wp-content/assets/server/Military.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server' server='Miner' server-appear='yes'><img src='./wp-content/assets/server/Miner.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='select'><i class='fa fa-question fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='done'><i class='fa fa-check fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='inpr'><i class='fa fa-spinner fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='fail'><i class='fa fa-times fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='noqu'><i class='fa fa-ban fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='clear'><i class='fa fa-history fa-2x'></i></span>
+					</div>
+					<div class='quest_body'>
+						<span class='quest_body_text'>
+							<span class='quest_body_helper'><img src='./wp-content/assets/elf/advisor.png' /></span>
+							<span class='quest_body_icon'><img src='https://s1.ru.mlgame.org/quests/elf/HERO_PRISON.png' /></span>
+							Ваше Величество! Алхимики далеко продвинулись в исследованиях, но результата все еще нет. Разведчики доложили, что правители соседних земель владеют информацией о новом рунном слове. Необходимо срочно захватить вражеских героев в плен и допросить!
+												<br><br>
+						<b>Задача:</b>
+						Захватить в плен 10 вражеских героев
+						<br><br>
+						<b>Подсказка:</b>
+						В награду Вы получите руну для рунного слова в сапоги.
+		
+						<br><br>
+		
+					</span>
+						<span class='quest_body_bg'>Условия появления:</span>Появляется после выполнения квеста <B>Сапоги-скороходы</B>.
+						<span class='quest_body_rewserver'>Награда на серверах: шахтерский, боевой, экономический, тактический</span>
+						<br>
+	
+						<br>
+						Случайная руна<br>
+	
+					</div>
+			</div>
+			</div>
+		
+
+		<!--Гость из прошлого-->
+	
+		<div class="quest-holder" data-shift="20" data-quest=""><a name=""></a><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div>
+		
+		<div class='quest' data-qid='' style='margin-left:0px; width: calc(100% - 420px);' data-rewards='REWARD_SUBSCRIPTION BUFF_SCIENCE_BOOST ' data-servers='Miner Military Econom Tactical ' data-timeout='0' data-pearls='0'>
+			
+			<div class='quest_header'>
+				<span class='quest_header_icons'><img src='./wp-content/assets/elf/advisor.png' title='Условия появления квеста известны'></span>
+				<span class="quest_header_icons"><img src="./wp-content/assets/shared/icons/ancient_magic_in_progress.png" title="Этот квест выполняется как за ЧЖ, так и без ЧЖ" scale="0"></span>
+	
+				
+				<span class='quest_header_title'>Гость из прошлого</span><span class='quest_header_server' server='Tactical' server-appear='yes'><img src='./wp-content/assets/server/Tactical.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server' server='Econom' server-appear='yes'><img src='./wp-content/assets/server/Econom.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server gs' server='Survival' server-appear='unknown'><img src='./wp-content/assets/server/Survival.png' title='Нет информации о наличии квеста на данном типе серверов'></span><span class='quest_header_server' server='Military' server-appear='yes'><img src='./wp-content/assets/server/Military.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server' server='Miner' server-appear='yes'><img src='./wp-content/assets/server/Miner.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='select'><i class='fa fa-question fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='done'><i class='fa fa-check fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='inpr'><i class='fa fa-spinner fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='fail'><i class='fa fa-times fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='noqu'><i class='fa fa-ban fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='clear'><i class='fa fa-history fa-2x'></i></span>
+			
+			
+			</div>
+			<div class='quest_body'>
+				<span class='quest_body_text'>
+					<span class='quest_body_helper'><img src='./wp-content/assets/elf/advisor.png' /></span>
+					<span class='quest_body_icon'><img src='https://s1.ru.mlgame.org/quests/elf/dilbir.png' /></span>
+					Повелитель! Ко двору в очередной раз пожаловал Мотси Диллбир. До него дошли слухи, что вы ищете ингредиенты для рунного слова в сапоги. Он готов продать руну, которая Вам точно понадобится!
+					
+					<br><br>
+				<b>Задача:</b>
+				Заплатить 777 ЧЖ Диллбиру
+				<br><br>
+				<b>Подсказка:</b>
+				В награду Вы получите руну для рунного слова в сапоги.
+	
+				<br><br>
+	
+			</span>
+				<span class='quest_body_bg'>Условия появления:</span>Появляется после выполнения квеста <B>Приведи языка</B>.
+						<span class='quest_body_rewserver'>Награда на серверах: шахтерский, боевой, экономический, тактический</span>
+				<br>
+	
+				<br>
+				Случайная руна<br>
+	
+			</div>
+	</div>
+	</div>	
+
+			<!--Энергия Хаоса-->
+			
+			
+			<div class="quest-holder" data-shift="20" data-quest=""><a name=""></a><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div>
+		
+				<div class='quest' data-qid='' style='margin-left:0px; width: calc(100% - 440px);' data-rewards='REWARD_SUBSCRIPTION BUFF_SCIENCE_BOOST ' data-servers='Miner Military Econom Tactical ' data-timeout='0' data-pearls='0'>
+					<div class='quest_header'>
+						<span class='quest_header_icons'><img src='./wp-content/assets/elf/advisor.png' title='Условия появления квеста известны'></span>
+						<span class="quest_header_icons"><img src="./wp-content/assets/shared/icons/ancient_magic_in_progress.png" title="Этот квест выполняется как за ЧЖ, так и без ЧЖ" scale="0"></span>
+	
+						<span class='quest_header_title'>Энергия Хаоса</span><span class='quest_header_server' server='Tactical' server-appear='yes'><img src='./wp-content/assets/server/Tactical.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server' server='Econom' server-appear='yes'><img src='./wp-content/assets/server/Econom.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server gs' server='Survival' server-appear='unknown'><img src='./wp-content/assets/server/Survival.png' title='Нет информации о наличии квеста на данном типе серверов'></span><span class='quest_header_server' server='Military' server-appear='yes'><img src='./wp-content/assets/server/Military.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server' server='Miner' server-appear='yes'><img src='./wp-content/assets/server/Miner.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='select'><i class='fa fa-question fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='done'><i class='fa fa-check fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='inpr'><i class='fa fa-spinner fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='fail'><i class='fa fa-times fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='noqu'><i class='fa fa-ban fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='clear'><i class='fa fa-history fa-2x'></i></span>
+					</div>
+					<div class='quest_body'>
+						<span class='quest_body_text'>
+							<span class='quest_body_helper'><img src='./wp-content/assets/elf/advisor.png' /></span>
+							<span class='quest_body_icon'><img src='https://s1.ru.mlgame.org/quests/elf/krask.png' /></span>
+							Владыка! Разведчики доложили, что Верховный маг, годами изучавший древние рукописи Друидов, расшифровал слово из 5 рун. Такая комбинация позволяет заряжать артефакты энергией Хаоса, против которой не может устоять ни одна армия. Нам необходимо срочно узнать все, что им известно!
+	
+							<br><br>
+						<b>Задача:</b>
+						Заплатить 500 ЧЖ разведчикам за любую полезную информацию о рунном слове
+						<br><br>
+						<b>Подсказка:</b>
+						В награду Вы получите одну из 5 рун для этого рунного слова
+	
+						<br><br>
+		
+					</span>
+					<span class='quest_body_bg'>Стоимость квеста: 500 Чж</span>
+						<span class='quest_body_bg'>Условия появления:</span>Появляется после выполнения квеста <B>Гость из прошлого</B>.
+						<span class='quest_body_rewserver'>Награда на серверах: шахтерский, боевой, экономический, тактический</span>
+						<br>
+	
+						<br>
+						Случайная руна<br>
+	
+	
+					</div>
+			</div>
+			</div>
+
+			<!--Агент 007-->
+			
+			
+			<div class="quest-holder" data-shift="20" data-quest=""><a name=""></a><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div>
+		
+				<div class='quest' data-qid='' style='margin-left:0px; width: calc(100% - 460px);' data-rewards='REWARD_SUBSCRIPTION BUFF_SCIENCE_BOOST ' data-servers='Miner Military Econom Tactical ' data-timeout='0' data-pearls='0'>
+					<div class='quest_header'>
+						<span class='quest_header_icons'><img src='./wp-content/assets/elf/advisor.png' title='Условия появления квеста известны'></span>
+						<span class="quest_header_icons"><img src="./wp-content/assets/shared/icons/ancient_magic_in_progress.png" title="Этот квест выполняется как за ЧЖ, так и без ЧЖ" scale="0"></span>
+	
+						<span class='quest_header_title'>Агент 007</span><span class='quest_header_server' server='Tactical' server-appear='yes'><img src='./wp-content/assets/server/Tactical.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server' server='Econom' server-appear='yes'><img src='./wp-content/assets/server/Econom.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server gs' server='Survival' server-appear='unknown'><img src='./wp-content/assets/server/Survival.png' title='Нет информации о наличии квеста на данном типе серверов'></span><span class='quest_header_server' server='Military' server-appear='yes'><img src='./wp-content/assets/server/Military.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server' server='Miner' server-appear='yes'><img src='./wp-content/assets/server/Miner.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='select'><i class='fa fa-question fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='done'><i class='fa fa-check fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='inpr'><i class='fa fa-spinner fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='fail'><i class='fa fa-times fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='noqu'><i class='fa fa-ban fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='clear'><i class='fa fa-history fa-2x'></i></span>
+					</div>
+					<div class='quest_body'>
+						<span class='quest_body_text'>
+							<span class='quest_body_helper'><img src='./wp-content/assets/elf/advisor.png' /></span>
+							<span class='quest_body_icon'><img src='https://s1.ru.mlgame.org/quests/elf/HERO_RART.png' /></span>
+							Повелитель! Наши шпионы в последний раз сумели пробраться в башню Верховного мага, но были схвачены стражей. Разъяренный маг превратил пленников в лягушек и крыс для своего очередного зловонного варева, однако один из шпионов, к счастью для него, имел в роду золотых големов по отцовской линии, поэтому заклинание на него не подействовало. Шпион сбежал, успев прихватить с собой одну из рун, которые лежали на алтаре в башне Верховного мага. К сожалению, для какого именно артефакта подходит это рунное слово разузнать разведчику не удалось, но он утверждает, что видел на алтаре еще 2 такие же одинаковые руны. За это рискованное задание он рассчитывает получить какой-нибудь ценный артефакт.
+	
+							<br><br>
+						<b>Задача:</b>
+						Ограбить артефакт из руины или заплатить 999 ЧЖ
+						<br><br>
+						<b>Подсказка:</b>
+						В рунное слово из 5 рун входят 3 одинаковые руны, одну из которых вы получите в награду.
+	
+						<br><br>
+		
+					</span>
+					<span class='quest_body_bg'>Стоимость квеста: 999 Чж</span>
+						<span class='quest_body_bg'>Условия появления:</span>Появляется после выполнения квеста <B>Энергия Хаоса</B>.
+						<span class='quest_body_rewserver'>Награда на серверах: шахтерский, боевой, экономический, тактический</span>
+						<br>
+	
+						<br>
+						Случайная руна<br>
+	
+	
+					</div>
+			</div>
+			</div>
+
+			<!--Вишенка на торте-->
+			
+			
+			<div class="quest-holder" data-shift="20" data-quest=""><a name=""></a><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div>
+		
+				<div class='quest' data-qid='' style='margin-left:0px; width: calc(100% - 480px);' data-rewards='REWARD_SUBSCRIPTION BUFF_SCIENCE_BOOST ' data-servers='Miner Military Econom Tactical ' data-timeout='0' data-pearls='0'>
+					<div class='quest_header'>
+						<span class='quest_header_icons'><img src='./wp-content/assets/elf/advisor.png' title='Условия появления квеста известны'></span>
+						
+						<span class='quest_header_title'>Вишенка на торте</span><span class='quest_header_server' server='Tactical' server-appear='yes'><img src='./wp-content/assets/server/Tactical.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server' server='Econom' server-appear='yes'><img src='./wp-content/assets/server/Econom.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server gs' server='Survival' server-appear='unknown'><img src='./wp-content/assets/server/Survival.png' title='Нет информации о наличии квеста на данном типе серверов'></span><span class='quest_header_server' server='Military' server-appear='yes'><img src='./wp-content/assets/server/Military.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server' server='Miner' server-appear='yes'><img src='./wp-content/assets/server/Miner.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='select'><i class='fa fa-question fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='done'><i class='fa fa-check fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='inpr'><i class='fa fa-spinner fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='fail'><i class='fa fa-times fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='noqu'><i class='fa fa-ban fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='clear'><i class='fa fa-history fa-2x'></i></span>
+					</div>
+					<div class='quest_body'>
+						<span class='quest_body_text'>
+							<span class='quest_body_helper'><img src='./wp-content/assets/elf/advisor.png' /></span>
+							<span class='quest_body_icon'><img src='https://s1.ru.mlgame.org/quests/elf/rune_artifact.png' /></span>
+							Повелитель земель! До Коллекционера дошли слухи о словах из 5 рун. Он жаждет заполучить такой артефакт одним из первых. Разумеется, за внушительное вознаграждение.
+							<br><br>
+						<b>Задача:</b>
+						Нанести рунное слово из 5 рун на артефакт
+						<br><br>
+	
+						<br><br>
+		
+					</span>
+					
+						<span class='quest_body_bg'>Условия появления:</span>Появляется после выполнения квеста <B>Агент 007</B>.
+						<span class='quest_body_rewserver'>Награда на серверах: шахтерский, боевой, экономический, тактический</span>
+						<br>
+	
+						<br>
+						Возможность атаковать руины любого звания на 1 день<br>
+	
+	
+					</div>
+			</div>
+			</div>
+
+
 
 <!--Уникальное предложение - 2-->
 	
@@ -21122,132 +21356,6 @@ DIV[data-content="personal-quests"] {display: block; width: 100%; border: 1px so
 	
 </div></div></div></div></div>
 </div></div>
-<br><hr>
-<h3 data-i18n="quests.boots"> Цепочка квестов на сапоги</h3>
-			<button class="accordion"><i data-i18n="quests.show">Отобразить квесты:</i></button><div class="panel">
-				<br>
-			<!--Сапоги-скороходы-->
-			
-			
-			<div class="quest-holder" data-shift="20" data-quest=""><a name=""></a>
-		
-				<div class='quest' data-qid='' style='margin-left:0px; width: calc(100% - 0px);' data-rewards='REWARD_SUBSCRIPTION BUFF_SCIENCE_BOOST ' data-servers='Miner Military Econom Tactical ' data-timeout='0' data-pearls='0'>
-					<div class='quest_header'>
-						<span class='quest_header_icons'><img src='./wp-content/assets/elf/advisor.png' title='Условия появления квеста известны'></span><span class='quest_header_title'>Сапоги-скороходы</span><span class='quest_header_server' server='Tactical' server-appear='yes'><img src='./wp-content/assets/server/Tactical.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server' server='Econom' server-appear='yes'><img src='./wp-content/assets/server/Econom.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server gs' server='Survival' server-appear='unknown'><img src='./wp-content/assets/server/Survival.png' title='Нет информации о наличии квеста на данном типе серверов'></span><span class='quest_header_server' server='Military' server-appear='yes'><img src='./wp-content/assets/server/Military.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server' server='Miner' server-appear='yes'><img src='./wp-content/assets/server/Miner.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='select'><i class='fa fa-question fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='done'><i class='fa fa-check fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='inpr'><i class='fa fa-spinner fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='fail'><i class='fa fa-times fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='noqu'><i class='fa fa-ban fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='clear'><i class='fa fa-history fa-2x'></i></span>
-					</div>
-					<div class='quest_body'>
-						<span class='quest_body_text'>
-							<span class='quest_body_helper'><img src='./wp-content/assets/elf/advisor.png' /></span>
-							<span class='quest_body_icon'><img src='https://s1.ru.mlgame.org/quests/elf/stone.png' /></span>
-							Повелитель! Ваша армия достигла таких размеров, что боевые походы обходятся очень дорого для казны. Наши алхимики обнаружили древние записи о рунном слове, которое позволяет уменьшать походное жалование армии. Из того, что стало известно – вам понадобятся любые сапоги и 4 руны. Для получения рун алхимикам нужно провести ритуал, а для него понадобятся некоторые ингредиенты.
-	
-						<br><br>
-						<b>Задача:</b>
-						Ограбить 3 руны Ур
-						<br><br>
-						<b>Подсказка:</b>
-						В награду Вы получите руну для рунного слова в сапоги.
-		
-						<br><br>
-		
-					</span>
-						<span class='quest_body_bg'>Условия появления:</span>Появляется после выполнения квеста <B>Лунный гороскоп</B>.
-						<span class='quest_body_rewserver'>Награда на серверах: шахтерский, боевой, экономический, тактический</span>
-						<br>
-	
-						<br>
-						Случайная руна<br>
-	
-					</div>
-			</div>
-			</div>
-		
-	
-	
-	
-	
-	
-		<!--Приведи языка-->
-	
-			<div class="quest-holder" data-shift="20" data-quest=""><a name=""></a><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div>
-		
-				<div class='quest' data-qid='' style='margin-left:0px; width: calc(100% - 25px);' data-rewards='REWARD_SUBSCRIPTION BUFF_SCIENCE_BOOST ' data-servers='Miner Military Econom Tactical ' data-timeout='0' data-pearls='0'>
-					<div class='quest_header'>
-						<span class='quest_header_icons'><img src='./wp-content/assets/elf/advisor.png' title='Условия появления квеста известны'></span><span class='quest_header_title'>Приведи языка</span><span class='quest_header_server' server='Tactical' server-appear='yes'><img src='./wp-content/assets/server/Tactical.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server' server='Econom' server-appear='yes'><img src='./wp-content/assets/server/Econom.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server gs' server='Survival' server-appear='unknown'><img src='./wp-content/assets/server/Survival.png' title='Нет информации о наличии квеста на данном типе серверов'></span><span class='quest_header_server' server='Military' server-appear='yes'><img src='./wp-content/assets/server/Military.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server' server='Miner' server-appear='yes'><img src='./wp-content/assets/server/Miner.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='select'><i class='fa fa-question fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='done'><i class='fa fa-check fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='inpr'><i class='fa fa-spinner fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='fail'><i class='fa fa-times fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='noqu'><i class='fa fa-ban fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='clear'><i class='fa fa-history fa-2x'></i></span>
-					</div>
-					<div class='quest_body'>
-						<span class='quest_body_text'>
-							<span class='quest_body_helper'><img src='./wp-content/assets/elf/advisor.png' /></span>
-							<span class='quest_body_icon'><img src='https://s1.ru.mlgame.org/quests/elf/HERO_PRISON.png' /></span>
-							Ваше Величество! Алхимики далеко продвинулись в исследованиях, но результата все еще нет. Разведчики доложили, что правители соседних земель владеют информацией о новом рунном слове. Необходимо срочно захватить вражеских героев в плен и допросить!
-												<br><br>
-						<b>Задача:</b>
-						Захватить в плен 10 вражеских героев
-						<br><br>
-						<b>Подсказка:</b>
-						В награду Вы получите руну для рунного слова в сапоги.
-		
-						<br><br>
-		
-					</span>
-						<span class='quest_body_rewserver'>Награда на серверах: шахтерский, боевой, экономический, тактический</span>
-						<br>
-	
-						<br>
-						Случайная руна<br>
-	
-					</div>
-			</div>
-			</div>
-		
-	
-	
-	
-	
-	
-		<!--Гость из прошлого-->
-	
-		<div class="quest-holder" data-shift="20" data-quest=""><a name=""></a><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div>
-		
-		<div class='quest' data-qid='' style='margin-left:0px; width: calc(100% - 50px);' data-rewards='REWARD_SUBSCRIPTION BUFF_SCIENCE_BOOST ' data-servers='Miner Military Econom Tactical ' data-timeout='0' data-pearls='0'>
-			
-			<div class='quest_header'>
-				<span class='quest_header_icons'><img src='./wp-content/assets/elf/advisor.png' title='Условия появления квеста известны'></span>
-				<span class="quest_header_icons"><img src="./wp-content/assets/shared/icons/ancient_magic_in_progress.png" title="Этот квест выполняется как за ЧЖ, так и без ЧЖ" scale="0"></span>
-	
-				
-				<span class='quest_header_title'>Гость из прошлого</span><span class='quest_header_server' server='Tactical' server-appear='yes'><img src='./wp-content/assets/server/Tactical.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server' server='Econom' server-appear='yes'><img src='./wp-content/assets/server/Econom.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server gs' server='Survival' server-appear='unknown'><img src='./wp-content/assets/server/Survival.png' title='Нет информации о наличии квеста на данном типе серверов'></span><span class='quest_header_server' server='Military' server-appear='yes'><img src='./wp-content/assets/server/Military.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server' server='Miner' server-appear='yes'><img src='./wp-content/assets/server/Miner.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='select'><i class='fa fa-question fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='done'><i class='fa fa-check fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='inpr'><i class='fa fa-spinner fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='fail'><i class='fa fa-times fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='noqu'><i class='fa fa-ban fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='clear'><i class='fa fa-history fa-2x'></i></span>
-			
-			
-			</div>
-			<div class='quest_body'>
-				<span class='quest_body_text'>
-					<span class='quest_body_helper'><img src='./wp-content/assets/elf/advisor.png' /></span>
-					<span class='quest_body_icon'><img src='https://s1.ru.mlgame.org/quests/elf/dilbir.png' /></span>
-					Повелитель! Ко двору в очередной раз пожаловал Мотси Диллбир. До него дошли слухи, что вы ищете ингредиенты для рунного слова в сапоги. Он готов продать руну, которая Вам точно понадобится!
-					
-					<br><br>
-				<b>Задача:</b>
-				Заплатить 777 ЧЖ Диллбиру
-				<br><br>
-				<b>Подсказка:</b>
-				В награду Вы получите руну для рунного слова в сапоги.
-	
-				<br><br>
-	
-			</span>
-				<span class='quest_body_rewserver'>Награда на серверах: шахтерский, боевой, экономический, тактический</span>
-				<br>
-	
-				<br>
-				Случайная руна<br>
-	
-			</div>
-	</div>
-	</div>	
-	
-	
-	</div>
 	<br><hr>
 	<h3 data-i18n="quests.warlord">Квесты, связанные с Героем-Полководцем</h3>
 	<button class="accordion"><i data-i18n="quests.show">Отобразить квесты:</i></button><div class="panel">
@@ -21383,156 +21491,6 @@ DIV[data-content="personal-quests"] {display: block; width: 100%; border: 1px so
 	
 	
 	</div>
-	<br><hr>
-			<h3 data-i18n="quests.fiveRunes"> Цепочка, добавленная игру вместе с рунными словами из 5 рун</h3>
-			<button class="accordion"><i data-i18n="quests.show">Отобразить квесты:</i></button><div class="panel">
-				<br>
-	
-	
-	
-	
-	
-	
-	
-	
-	
-			<!--Энергия Хаоса-->
-			
-			
-			<div class="quest-holder" data-shift="20" data-quest=""><a name=""></a>
-		
-				<div class='quest' data-qid='' style='margin-left:0px; width: calc(100% - 0px);' data-rewards='REWARD_SUBSCRIPTION BUFF_SCIENCE_BOOST ' data-servers='Miner Military Econom Tactical ' data-timeout='0' data-pearls='0'>
-					<div class='quest_header'>
-						<span class='quest_header_icons'><img src='./wp-content/assets/elf/advisor.png' title='Условия появления квеста известны'></span>
-						<span class="quest_header_icons"><img src="./wp-content/assets/shared/icons/ancient_magic_in_progress.png" title="Этот квест выполняется как за ЧЖ, так и без ЧЖ" scale="0"></span>
-	
-						<span class='quest_header_title'>Энергия Хаоса</span><span class='quest_header_server' server='Tactical' server-appear='yes'><img src='./wp-content/assets/server/Tactical.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server' server='Econom' server-appear='yes'><img src='./wp-content/assets/server/Econom.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server gs' server='Survival' server-appear='unknown'><img src='./wp-content/assets/server/Survival.png' title='Нет информации о наличии квеста на данном типе серверов'></span><span class='quest_header_server' server='Military' server-appear='yes'><img src='./wp-content/assets/server/Military.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server' server='Miner' server-appear='yes'><img src='./wp-content/assets/server/Miner.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='select'><i class='fa fa-question fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='done'><i class='fa fa-check fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='inpr'><i class='fa fa-spinner fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='fail'><i class='fa fa-times fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='noqu'><i class='fa fa-ban fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='clear'><i class='fa fa-history fa-2x'></i></span>
-					</div>
-					<div class='quest_body'>
-						<span class='quest_body_text'>
-							<span class='quest_body_helper'><img src='./wp-content/assets/elf/advisor.png' /></span>
-							<span class='quest_body_icon'><img src='https://s1.ru.mlgame.org/quests/elf/krask.png' /></span>
-							Владыка! Разведчики доложили, что Верховный маг, годами изучавший древние рукописи Друидов, расшифровал слово из 5 рун. Такая комбинация позволяет заряжать артефакты энергией Хаоса, против которой не может устоять ни одна армия. Нам необходимо срочно узнать все, что им известно!
-	
-							<br><br>
-						<b>Задача:</b>
-						Заплатить 500 ЧЖ разведчикам за любую полезную информацию о рунном слове
-						<br><br>
-						<b>Подсказка:</b>
-						В награду Вы получите одну из 5 рун для этого рунного слова
-	
-						<br><br>
-		
-					</span>
-					<span class='quest_body_bg'>Стоимость квеста: 500 Чж</span>
-						<span class='quest_body_rewserver'>Награда на серверах: шахтерский, боевой, экономический, тактический</span>
-						<br>
-	
-						<br>
-						Случайная руна<br>
-	
-	
-					</div>
-			</div>
-			</div>
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-			<!--Агент 007-->
-			
-			
-			<div class="quest-holder" data-shift="20" data-quest=""><a name=""></a><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div>
-		
-				<div class='quest' data-qid='' style='margin-left:0px; width: calc(100% - 25px);' data-rewards='REWARD_SUBSCRIPTION BUFF_SCIENCE_BOOST ' data-servers='Miner Military Econom Tactical ' data-timeout='0' data-pearls='0'>
-					<div class='quest_header'>
-						<span class='quest_header_icons'><img src='./wp-content/assets/elf/advisor.png' title='Условия появления квеста известны'></span>
-						<span class="quest_header_icons"><img src="./wp-content/assets/shared/icons/ancient_magic_in_progress.png" title="Этот квест выполняется как за ЧЖ, так и без ЧЖ" scale="0"></span>
-	
-						<span class='quest_header_title'>Агент 007</span><span class='quest_header_server' server='Tactical' server-appear='yes'><img src='./wp-content/assets/server/Tactical.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server' server='Econom' server-appear='yes'><img src='./wp-content/assets/server/Econom.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server gs' server='Survival' server-appear='unknown'><img src='./wp-content/assets/server/Survival.png' title='Нет информации о наличии квеста на данном типе серверов'></span><span class='quest_header_server' server='Military' server-appear='yes'><img src='./wp-content/assets/server/Military.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server' server='Miner' server-appear='yes'><img src='./wp-content/assets/server/Miner.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='select'><i class='fa fa-question fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='done'><i class='fa fa-check fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='inpr'><i class='fa fa-spinner fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='fail'><i class='fa fa-times fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='noqu'><i class='fa fa-ban fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='clear'><i class='fa fa-history fa-2x'></i></span>
-					</div>
-					<div class='quest_body'>
-						<span class='quest_body_text'>
-							<span class='quest_body_helper'><img src='./wp-content/assets/elf/advisor.png' /></span>
-							<span class='quest_body_icon'><img src='https://s1.ru.mlgame.org/quests/elf/HERO_RART.png' /></span>
-							Повелитель! Наши шпионы в последний раз сумели пробраться в башню Верховного мага, но были схвачены стражей. Разъяренный маг превратил пленников в лягушек и крыс для своего очередного зловонного варева, однако один из шпионов, к счастью для него, имел в роду золотых големов по отцовской линии, поэтому заклинание на него не подействовало. Шпион сбежал, успев прихватить с собой одну из рун, которые лежали на алтаре в башне Верховного мага. К сожалению, для какого именно артефакта подходит это рунное слово разузнать разведчику не удалось, но он утверждает, что видел на алтаре еще 2 такие же одинаковые руны. За это рискованное задание он рассчитывает получить какой-нибудь ценный артефакт.
-	
-							<br><br>
-						<b>Задача:</b>
-						Ограбить артефакт из руины или заплатить 999 ЧЖ
-						<br><br>
-						<b>Подсказка:</b>
-						В рунное слово из 5 рун входят 3 одинаковые руны, одну из которых вы получите в награду.
-	
-						<br><br>
-		
-					</span>
-					<span class='quest_body_bg'>Стоимость квеста: 999 Чж</span>
-						<span class='quest_body_rewserver'>Награда на серверах: шахтерский, боевой, экономический, тактический</span>
-						<br>
-	
-						<br>
-						Случайная руна<br>
-	
-	
-					</div>
-			</div>
-			</div>
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-			<!--Вишенка на торте-->
-			
-			
-			<div class="quest-holder" data-shift="20" data-quest=""><a name=""></a><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div><div class="quest_pre"><a ><img src="./wp-content/assets/q_next_level.png?3" title="" scale="0"></a></div>
-		
-				<div class='quest' data-qid='' style='margin-left:0px; width: calc(100% - 50px);' data-rewards='REWARD_SUBSCRIPTION BUFF_SCIENCE_BOOST ' data-servers='Miner Military Econom Tactical ' data-timeout='0' data-pearls='0'>
-					<div class='quest_header'>
-						<span class='quest_header_icons'><img src='./wp-content/assets/elf/advisor.png' title='Условия появления квеста известны'></span>
-						
-						<span class='quest_header_title'>Вишенка на торте</span><span class='quest_header_server' server='Tactical' server-appear='yes'><img src='./wp-content/assets/server/Tactical.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server' server='Econom' server-appear='yes'><img src='./wp-content/assets/server/Econom.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server gs' server='Survival' server-appear='unknown'><img src='./wp-content/assets/server/Survival.png' title='Нет информации о наличии квеста на данном типе серверов'></span><span class='quest_header_server' server='Military' server-appear='yes'><img src='./wp-content/assets/server/Military.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server' server='Miner' server-appear='yes'><img src='./wp-content/assets/server/Miner.png' title='На данном типе серверов квест есть'></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='select'><i class='fa fa-question fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='done'><i class='fa fa-check fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='inpr'><i class='fa fa-spinner fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='fail'><i class='fa fa-times fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='noqu'><i class='fa fa-ban fa-2x'></i></span><span class='quest_header_server q_button' data-action='quest-state' quest-state='clear'><i class='fa fa-history fa-2x'></i></span>
-					</div>
-					<div class='quest_body'>
-						<span class='quest_body_text'>
-							<span class='quest_body_helper'><img src='./wp-content/assets/elf/advisor.png' /></span>
-							<span class='quest_body_icon'><img src='https://s1.ru.mlgame.org/quests/elf/rune_artifact.png' /></span>
-							Повелитель земель! До Коллекционера дошли слухи о словах из 5 рун. Он жаждет заполучить такой артефакт одним из первых. Разумеется, за внушительное вознаграждение.
-							<br><br>
-						<b>Задача:</b>
-						Нанести рунное слово из 5 рун на артефакт
-						<br><br>
-	
-						<br><br>
-		
-					</span>
-					
-						<span class='quest_body_rewserver'>Награда на серверах: шахтерский, боевой, экономический, тактический</span>
-						<br>
-	
-						<br>
-						Возможность атаковать руины любого звания на 1 день<br>
-	
-	
-					</div>
-			</div>
-			</div>
-	
-		</div>
 		<br><hr>
 			<h3 data-i18n="quests.dungeons"> Цепочка квестов, связанная с подземельями</h3>
 	

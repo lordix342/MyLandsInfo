@@ -73,6 +73,9 @@ function collect(file: string) {
     const o = x as Obj | null;
     if (!o) return null;
     const ref = typeof o["@ref"] === "string" ? (byId.get(o["@ref"] as string) ?? null) : o;
+    if (ref && ref["game.model.heroes.artifacts.ArtifactDeclaration$ArtifactCost"]) {
+      return ref["game.model.heroes.artifacts.ArtifactDeclaration$ArtifactCost"] as Obj;
+    }
     if (ref && ref["game.model.heroes.Cost"]) return ref["game.model.heroes.Cost"] as Obj;
     return ref;
   };
