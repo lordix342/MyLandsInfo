@@ -13,6 +13,8 @@
       "iframe.runes": "Runes",
       "tab.arts": "Artifacts",
       "iframe.arts": "Artifacts",
+      "tab.improvements": "Improvements",
+      "iframe.improvements": "Perfect artifact improvements",
 
       "arts.title": "Artifacts and prices",
       "arts.source": "Prices in black pearls, from the game configuration ({date}).",
@@ -333,6 +335,8 @@
       "iframe.runes": "Руни",
       "tab.arts": "Артефакти",
       "iframe.arts": "Артефакти",
+      "tab.improvements": "Вдосконалення",
+      "iframe.improvements": "Вдосконалення досконалих артефактів",
 
       "arts.title": "Артефакти та ціни",
       "arts.source": "Ціни в чорних перлах, з конфігурації гри ({date}).",
@@ -653,6 +657,8 @@
       "iframe.runes": "Руны",
       "tab.arts": "Артефакты",
       "iframe.arts": "Артефакты",
+      "tab.improvements": "Усовершенствование",
+      "iframe.improvements": "Усовершенствование совершенных артефактов",
 
       "arts.title": "Артефакты и цены",
       "arts.source": "Цены в чёрном жемчуге, из конфигурации игры ({date}).",

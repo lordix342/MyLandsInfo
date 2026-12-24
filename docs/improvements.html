@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="tab.improvements">Вдосконалення</title>
+  <script src="i18n.js?14"></script>
+  <style>
+    :root {
+      --parchment: #f4e0b6;
+      --panel: #f8e9c8;
+      --card: #fff4de;
+      --ink: #2f2413;
+      --muted: #6b572e;
+      --gold: #d4a017;
+      --gold-bright: #f4d27a;
+      --frame: #b38f50;
+      --branch-a: #0369a1;
+      --branch-b: #15803d;
+      --branch-c: #6d28d9;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: Arial, sans-serif;
+      background: var(--parchment);
+      color: var(--ink);
+    }
+
+    .page {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 16px;
+      max-width: 1380px;
+      margin: 0 auto;
+    }
+
+    .hero-pane, .main-pane {
+      border: 1px solid var(--frame);
+      background: var(--panel);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .hero-pane {
+      flex: 0 0 264px;
+      position: sticky;
+      top: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .main-pane {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pane-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      width: 100%;
+    }
+
+    .pane-subtitle {
+      margin: -6px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+      width: 100%;
+    }
+
+    /* Paperdoll (same coordinates as runes.html & battle calculator) */
+    .fon_hero {
+      position: relative;
+      flex: 0 0 auto;
+      width: 200px;
+      height: 324px;
+      margin: 0 auto;
+      overflow: hidden;
+      border: 2px solid #2f2413;
+      background-color: #d8c08a;
+      background-image: url("calculator/img/hero-paperdoll.png");
+      background-repeat: no-repeat;
+      background-position: 0 0;
+    }
+
+    .shmotka {
+      position: absolute;
+      box-sizing: content-box;
+      width: 50px;
+      height: 50px;
+      padding: 0;
+      margin: 0;
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .shmotka:hover {
+      border-color: rgba(244, 210, 122, 0.85);
+      box-shadow: 0 0 0 2px rgba(244, 210, 122, 0.55);
+    }
+
+    .shmotka.is-active {
+      z-index: 2;
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 2px var(--gold-bright), 0 0 14px rgba(212, 160, 23, 0.95);
+    }
+
+    .shmotka.is-configured {
+      background: rgba(17, 12, 6, 0.42);
+    }
+
+    .shmotka.is-done {
+      background: rgba(22, 101, 52, 0.25);
+    }
+
+    .slot-badge {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .slot-badge-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .slot-badge-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sb-lvl {
+      background: rgba(15, 10, 4, 0.82);
+      color: #fde68a;
+      font-size: 10px;
+      padding: 2px 4px;
+      border-radius: 3px;
+      border: 1px solid rgba(244, 210, 122, 0.55);
+    }
+
+    .sb-branch {
+      color: #fff;
+      font-size: 10px;
+      padding: 2px 4px;
+      border-radius: 3px;
+    }
+    .sb-branch.br-A { background: var(--branch-a); }
+    .sb-branch.br-B { background: var(--branch-b); }
+    .sb-branch.br-C { background: var(--branch-c); }
+
+    .sb-tier {
+      background: rgba(255, 244, 222, 0.94);
+      color: #2f2413;
+      font-size: 10px;
+      padding: 2px 4px;
+      border-radius: 3px;
+      border: 1px solid #9f7c40;
+    }
+
+    .shmotka-0  { top: 6px;   left: 75px; }
+    .shmotka-1  { top: 49px;  left: 5px; }
+    .shmotka-2  { top: 180px; left: 5px; }
+    .shmotka-3  { top: 246px; left: 5px; }
+    .shmotka-4  { top: 72px;  left: 75px; }
+    .shmotka-5  { top: 137px; left: 75px; }
+    .shmotka-6  { top: 269px; left: 75px; }
+    .shmotka-7  { top: 82px;  left: 145px; }
+    .shmotka-8  { top: 213px; left: 145px; }
+    .shmotka-9  { top: 114px; left: 5px; }
+    .shmotka-10 { top: 203px; left: 75px; }
+    .shmotka-11 { top: 147px; left: 145px; }
+
+    /* Bulk actions box under doll */
+    .bulk-box {
+      width: 100%;
+      border-top: 1px solid var(--frame);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .bulk-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .bulk-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .bulk-row select {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 5px 6px;
+      border: 1px solid var(--frame);
+      border-radius: 6px;
+      background: #fffdf7;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .bulk-check {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .btn {
+      border: 1px solid var(--frame);
+      background: var(--card);
+      color: var(--ink);
+      padding: 6px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 12px;
+      transition: background 0.12s ease;
+    }
+
+    .btn:hover { background: #f2dfb3; }
+    .btn-primary {
+      background: var(--frame);
+      color: #fff;
+      border-color: #8f6e33;
+    }
+    .btn-primary:hover { background: #9a7940; }
+    .btn-danger { color: #991b1b; }
+
+    .btn-row {
+      display: flex;
+      gap: 6px;
+    }
+    .btn-row .btn { flex: 1 1 0; }
+
+    /* Editor controls */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--frame);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+
+    .slot-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .slot-head h2 {
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .controls-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      align-items: flex-end;
+      margin-bottom: 12px;
+    }
+
+    .ctrl-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .ctrl-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+
+    .seg {
+      display: inline-flex;
+      border: 1px solid var(--frame);
+      border-radius: 7px;
+      overflow: hidden;
+      background: #f5e6c4;
+    }
+
+    .seg button {
+      border: 0;
+      border-right: 1px solid rgba(179, 143, 80, 0.45);
+      background: transparent;
+      color: var(--ink);
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .seg button:last-child { border-right: 0; }
+    .seg button:hover { background: rgba(212, 160, 23, 0.22); }
+    .seg button.is-active {
+      background: var(--frame);
+      color: #fff;
+    }
+    .seg button:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* Branch A / B / C cards */
+    .branches {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .branch-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+      padding: 10px 11px;
+      border: 2px solid rgba(179, 143, 80, 0.55);
+      border-radius: 9px;
+      background: #fffaf0;
+      cursor: pointer;
+      color: var(--ink);
+      transition: border-color 0.12s ease, box-shadow 0.12s ease, transform 0.12s ease;
+    }
+
+    .branch-card:hover {
+      border-color: var(--gold);
+    }
+
+    .branch-card.is-selected {
+      border-color: var(--gold);
+      background: #fff4d1;
+      box-shadow: 0 0 0 2px rgba(212, 160, 23, 0.35);
+    }
+
+    .branch-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .branch-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .branch-pill.br-A { background: var(--branch-a); }
+    .branch-pill.br-B { background: var(--branch-b); }
+    .branch-pill.br-C { background: var(--branch-c); }
+
+    .target-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #efe2c1;
+      color: #5b451f;
+    }
+    .target-tag.is-enemy { background: #fee2e2; color: #991b1b; }
+    .target-tag.is-ally { background: #dcfce7; color: #166534; }
+    .target-tag.is-monsters { background: #fef3c7; color: #92400e; }
+
+    .branch-name {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .branch-value {
+      font-size: 20px;
+      font-weight: 800;
+      color: #5c3d0c;
+    }
+
+    .branch-prog {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .prog-chip {
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #f2e4c2;
+      border: 1px solid rgba(179, 143, 80, 0.35);
+    }
+    .prog-chip.is-cur {
+      background: #fde68a;
+      color: #451a03;
+      border-color: #d97706;
+      font-weight: 700;
+    }
+
+    .branch-change {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: auto;
+      padding-top: 4px;
+      border-top: 1px dashed rgba(179, 143, 80, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+
+    .pearl {
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      vertical-align: -2px;
+      background: url("wp-content/assets/shared/icons/resources/pearl.png") center / contain no-repeat;
+    }
+
+    /* Cost chips */
+    .cost-sections {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+    }
+
+    .cost-box {
+      border: 1px solid rgba(179, 143, 80, 0.55);
+      border-radius: 8px;
+      padding: 9px 10px;
+      background: #fffdf7;
+    }
+
+    .cost-box h4 {
+      margin: 0 0 7px;
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .res-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 7px 3px 4px;
+      border-radius: 6px;
+      border: 1px solid rgba(179, 143, 80, 0.5);
+      background: #fff7e6;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .res-chip img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .res-chip.is-base {
+      background: #f3f7ff;
+      border-color: rgba(59, 130, 246, 0.35);
+    }
+
+    .res-chip.is-up {
+      background: #f7f1ff;
+      border-color: rgba(124, 58, 237, 0.35);
+    }
+
+    .muted-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Summary */
+    .summary-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .summary-head h2 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .bonus-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .bonus-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border-radius: 7px;
+      background: #fffaf0;
+      border: 1px solid rgba(179, 143, 80, 0.5);
+      font-size: 12px;
+    }
+
+    .bonus-val {
+      font-weight: 800;
+      color: #5c3d0c;
+    }
+    .bonus-val.is-enemy { color: #991b1b; }
+    .bonus-val.is-ally { color: #166534; }
+
+    /* Collapsible full reference table */
+    details.ref-details {
+      background: var(--card);
+      border: 1px solid var(--frame);
+      border-radius: 9px;
+      overflow: hidden;
+    }
+
+    details.ref-details summary {
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #f1e0ba;
+      user-select: none;
+    }
+
+    .ref-body {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-x: auto;
+    }
+
+    .ref-body h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+    }
+
+    table.ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      background: #fffdf7;
+    }
+
+    table.ref-table th, table.ref-table td {
+      border: 1px solid rgba(179, 143, 80, 0.55);
+      padding: 5px 7px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    table.ref-table th {
+      background: #edd7aa;
+      font-weight: 700;
+    }
+
+    table.ref-table td.left, table.ref-table th.left {
+      text-align: left;
+    }
+
+    table.ref-table tr.total td {
+      background: #f5e6c4;
+      font-weight: 700;
+    }
+
+    .tbl-chips {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .tbl-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .tbl-chip img {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      background: #2f2413;
+      color: #fff4de;
+      border: 1px solid var(--frame);
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 100;
+    }
+    .toast.is-show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .branches {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .page {
+        flex-direction: column;
+        padding: 10px;
+        gap: 12px;
+      }
+      .hero-pane {
+        position: static;
+        width: 100%;
+        flex: 0 0 auto;
+      }
+      .main-pane {
+        width: 100%;
+        padding: 12px;
+      }
+      .controls-grid {
+        gap: 10px;
+      }
+      .seg button {
+        padding: 6px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="hero-pane">
+      <h1 class="pane-title" id="ui-hero-title">Герой</h1>
+      <p class="pane-subtitle" id="ui-hero-sub"></p>
+      <div class="fon_hero" id="hero-paperdoll">
+        <button type="button" class="shmotka shmotka-0"  data-slot="0"><span class="slot-badge"></span></button>
+        <button type="button" class="shmotka shmotka-1"  data-slot="1"><span class="slot-badge"></span></button>
+        <button type="button" class="shmotka shmotka-3"  data-slot="3"><span class="slot-badge"></span></button>
+        <button type="button" class="shmotka shmotka-4"  data-slot="4"><span class="slot-badge"></span></button>
+        <button type="button" class="shmotka shmotka-8"  data-slot="8"><span class="slot-badge"></span></button>
+        <button type="button" class="shmotka shmotka-2"  data-slot="2"><span class="slot-badge"></span></button>
+        <button type="button" class="shmotka shmotka-5"  data-slot="5"><span class="slot-badge"></span></button>
+        <button type="button" class="shmotka shmotka-6"  data-slot="6"><span class="slot-badge"></span></button>
+        <button type="button" class="shmotka shmotka-11" data-slot="11"><span class="slot-badge"></span></button>
+        <button type="button" class="shmotka shmotka-9"  data-slot="9"><span class="slot-badge"></span></button>
+        <button type="button" class="shmotka shmotka-10" data-slot="10"><span class="slot-badge"></span></button>
+        <button type="button" class="shmotka shmotka-7"  data-slot="7"><span class="slot-badge"></span></button>
+      </div>
+
+      <div class="bulk-box">
+        <div class="bulk-title" id="ui-bulk-title"></div>
+        <div class="bulk-row">
+          <select id="bulk-lvl" aria-label="Artifact level">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5" selected>5</option>
+          </select>
+          <select id="bulk-to" aria-label="Target tier">
+            <option value="0">0</option>
+            <option value="1">I</option>
+            <option value="2">II</option>
+            <option value="3" selected>III</option>
+          </select>
+        </div>
+        <label class="bulk-check">
+          <input type="checkbox" id="bulk-step0" checked />
+          <span id="ui-bulk-step0"></span>
+        </label>
+        <button type="button" class="btn btn-primary" id="btn-apply-all"></button>
+        <div class="btn-row">
+          <button type="button" class="btn btn-danger" id="btn-clear-all"></button>
+          <button type="button" class="btn" id="btn-copy"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="main-pane">
+      <div class="card" id="slot-editor"></div>
+      <div class="card" id="build-summary"></div>
+      <details class="ref-details" id="ref-details">
+        <summary id="ui-ref-summary"></summary>
+        <div class="ref-body" id="ref-body"></div>
+      </details>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var STORAGE_KEY = "mylands.improvements.v1";
+      var ART_IMG_BASE = "wp-content/assets/shared/artifacts/";
+      var SCROLL_IMG_BASE = "wp-content/assets/shared/slots/";
+      var TIER_LABELS = ["0", "I", "II", "III"];
+
+      var UP_CRYSTALS = ["emerald", "fire", "diamond", "amethyst", "bloody"];
+      var BASE_CRYSTALS = ["red", "green", "blue", "yellow", "pink"];
+      var CRYSTAL_ICON = {
+        emerald:  ART_IMG_BASE + "emerald_crystal.png",
+        fire:     ART_IMG_BASE + "fire_crystal.png",
+        diamond:  ART_IMG_BASE + "diamond_crystal.png",
+        amethyst: ART_IMG_BASE + "amethyst_crystal.png",
+        bloody:   ART_IMG_BASE + "bloody_crystal.png",
+        red:      ART_IMG_BASE + "red_crystal.png",
+        green:    ART_IMG_BASE + "green_crystal.png",
+        blue:     ART_IMG_BASE + "blue_crystal.png",
+        yellow:   ART_IMG_BASE + "yellow_crystal.png",
+        pink:     ART_IMG_BASE + "pink_crystal.png"
+      };
+
+      // Step 0 (creating a Perfect artifact): 2 same-level artifacts, 1 same-level scroll, base crystals
+      var STEP0_COSTS = {
+        1: { artifacts: 2, scrolls: 1, crystals: { red: 3, blue: 2, pink: 3 } },
+        2: { artifacts: 2, scrolls: 1, crystals: { red: 3, green: 5, blue: 3, yellow: 5, pink: 3 } },
+        3: { artifacts: 2, scrolls: 1, crystals: { red: 7, green: 4, blue: 5, yellow: 4, pink: 7 } },
+        4: { artifacts: 2, scrolls: 1, crystals: { red: 5, green: 8, blue: 5, yellow: 8, pink: 8 } },
+        5: { artifacts: 2, scrolls: 1, crystals: { red: 7, green: 6, blue: 8, yellow: 8, pink: 9 } }
+      };
+
+      // Upgrade steps I (1), II (2), III (3) — identical for all 12 slots
+      var UPGRADE_COMMON = {
+        1: { artifacts: 0, scrolls: 3, branchChangeMult: 100 },
+        2: { artifacts: 1, scrolls: 2, branchChangeMult: 200 },
+        3: { artifacts: 3, scrolls: 0, branchChangeMult: 400 }
+      };
+
+      var UPGRADE_CRYSTALS = {
+        1: {
+          1: { emerald: 1, diamond: 1, bloody: 1 },
+          2: { emerald: 1, fire: 1, diamond: 2, amethyst: 1, bloody: 1 },
+          3: { emerald: 1, fire: 3, diamond: 1, amethyst: 3, bloody: 1 }
+        },
+        2: {
+          1: { emerald: 1, fire: 2, amethyst: 2, bloody: 1 },
+          2: { emerald: 4, fire: 1, diamond: 2, amethyst: 1, bloody: 4 },
+          3: { emerald: 2, fire: 3, diamond: 5, amethyst: 4, bloody: 4 }
+        },
+        3: {
+          1: { emerald: 1, fire: 2, diamond: 3, amethyst: 1, bloody: 2 },
+          2: { emerald: 5, fire: 3, diamond: 2, amethyst: 3, bloody: 5 },
+          3: { emerald: 4, fire: 6, diamond: 5, amethyst: 6, bloody: 6 }
+        },
+        4: {
+          1: { emerald: 2, fire: 2, diamond: 3, amethyst: 1, bloody: 4 },
+          2: { emerald: 3, fire: 4, diamond: 5, amethyst: 6, bloody: 6 },
+          3: { emerald: 8, fire: 8, diamond: 5, amethyst: 6, bloody: 9 }
+        },
+        5: {
+          1: { emerald: 3, fire: 3, diamond: 3, amethyst: 3, bloody: 3 },
+          2: { emerald: 4, fire: 8, diamond: 6, amethyst: 8, bloody: 4 },
+          3: { emerald: 11, fire: 6, diamond: 8, amethyst: 6, bloody: 14 }
+        }
+      };
+
+      // Paperdoll order matching runes.html / calculator
+      var SLOT_ORDER = [0, 1, 4, 5, 6, 2, 7, 3, 8, 9, 11, 10];
+      var SLOT_I18N_KEY = {
+        0: "slot.helmet",
+        1: "slot.necklace",
+        2: "slot.ring",
+        3: "slot.weapon",
+        4: "slot.armor",
+        5: "slot.belt",
+        6: "slot.boots",
+        7: "slot.backpack",
+        8: "slot.shield",
+        9: "slot.bracers",
+        10: "slot.greaves",
+        11: "slot.cloak"
+      };
+
+      // Branch definitions: vals = 3 arrays (for tier I, II, III), each either 5-element array (art lvl 1..5) or single number multiplied by art lvl
+      var SLOT_BRANCHES = {
+        0: {
+          A: { stat: "fear", target: "enemy", unit: "%", vals: [[3,4,6,8,10], [5,8,12,16,20], [10,14,21,28,35]] },
+          B: { stat: "science_speed", target: "self_global", unit: "", vals: [200, 400, 800] },
+          C: { stat: "hero_xp", target: "self", unit: "%", vals: [20, 40, 80] }
+        },
+        1: {
+          A: { stat: "troop_attack", target: "enemy", unit: "%", vals: [[-2,-3,-4,-5,-7], [-4,-6,-8,-10,-12], [-6,-10,-15,-20,-25]] },
+          B: { stat: "min_attack_chance", target: "enemy", unit: "%", vals: [3, 5, 10] },
+          C: { stat: "explorer_death", target: "self", unit: "%", vals: [-2, -4, -8] }
+        },
+        4: {
+          A: { stat: "troop_health", target: "self", unit: "%", vals: [3, 5, 10] },
+          B: { stat: "max_defense_cap", target: "self", unit: "", vals: [[2,3,4,5,7], [4,6,9,12,15], [8,12,18,24,30]] },
+          C: { stat: "troop_health", target: "enemy", unit: "%", vals: [[-3,-4,-6,-8,-10], [-5,-6,-9,-12,-15], [-8,-12,-18,-24,-30]] }
+        },
+        5: {
+          A: { stat: "hero_bag", target: "self", unit: "", vals: [2, 3, 5] },
+          B: { stat: "mission_mgmt", target: "self", unit: "", vals: [1, 2, 3] },
+          C: { stat: "alchemist_lab", target: "self", unit: "%", vals: [2, 4, 8] }
+        },
+        6: {
+          A: { stat: "mission_duration", target: "self", unit: "%", vals: [-1, -2, -4] },
+          B: { stat: "incoming_attack_time", target: "self", unit: "%", vals: [[2,4,6,8,10], [3,6,8,10,12], [5,10,15,20,25]] },
+          C: { stat: "ruin_magic_item", target: "self", unit: "%", vals: [10, 20, 40] }
+        },
+        2: {
+          A: { stat: "spell_fail", target: "self", unit: "%", vals: [2, 4, 8] },
+          B: { stat: "max_defense_cap", target: "enemy", unit: "", vals: [-1, -2, -4] },
+          C: { stat: "max_attack_chance", target: "self", unit: "%", vals: [4, 7, 12] }
+        },
+        7: {
+          A: { stat: "mana_regen", target: "self", unit: "", vals: [20, 30, 60] },
+          B: { stat: "healers_resurrect", target: "self", unit: "%", vals: [4, 7, 10] },
+          C: { stat: "fear", target: "monsters", unit: "%", vals: [3, 6, 10] }
+        },
+        3: {
+          A: { stat: "troop_attack", target: "self", unit: "%", vals: [2, 4, 8] },
+          B: { stat: "troop_attack", target: "ally", unit: "%", vals: [[2,3,4,5,7], [4,6,9,12,15], [8,12,18,24,30]] },
+          C: { stat: "troop_attack", target: "monsters", unit: "%", vals: [[4,6,9,12,15], [8,12,18,24,30], [15,24,36,48,60]] }
+        },
+        8: {
+          A: { stat: "troop_defense", target: "self", unit: "", vals: [2, 4, 8] },
+          B: { stat: "troop_defense", target: "ally", unit: "", vals: [[2,3,4,5,7], [4,6,9,12,15], [8,12,18,24,30]] },
+          C: { stat: "troop_defense", target: "monsters", unit: "", vals: [[4,6,9,12,15], [8,12,18,24,30], [15,24,36,48,60]] }
+        },
+        9: {
+          A: { stat: "building_damage", target: "self", unit: "%", vals: [10, 15, 30] },
+          B: { stat: "magic_tower_attack", target: "enemy", unit: "%", vals: [-2, -3, -5] },
+          C: { stat: "troop_defense", target: "enemy", unit: "", vals: [-2, -3, -6] }
+        },
+        11: {
+          A: { stat: "max_mana", target: "self", unit: "", vals: [200, 400, 800] },
+          B: { stat: "ruin_loot", target: "ruins", unit: "%", vals: [3, 5, 10] },
+          C: { stat: "slaves_capture", target: "self", unit: "%", vals: [2, 3, 5] }
+        },
+        10: {
+          A: { stat: "troop_health", target: "ally", unit: "%", vals: [2, 4, 7] },
+          B: { stat: "hero_xp", target: "ally", unit: "%", vals: [10, 20, 40] },
+          C: { stat: "troop_health", target: "monsters", unit: "%", vals: [4, 7, 15] }
+        }
+      };
+
+      var TEXTS = {
+        uk: {
+          hero: "Герой",
+          heroSub: "Обери слот на ляльці, щоб налаштувати вдосконалення досконалого артефакту. Дані зберігаються автоматично.",
+          bulkTitle: "Швидко до всіх слотів",
+          bulkStep0: "Включаючи створення досконалого (крок 0)",
+          applyAll: "Застосувати до всіх",
+          clearAll: "Очистити все",
+          clearSlot: "Очистити слот",
+          copySummary: "Копіювати підсумок",
+          copied: "Підсумок скопійовано",
+          cleared: "Очищено",
+          appliedAll: "Застосовано до всіх 12 слотів",
+          artLevel: "Рівень артефакту",
+          fromTier: "Поточний стан",
+          toTier: "Цільовий рівень",
+          tierNone: "Немає",
+          tier0: "Доск. 0",
+          branchLabel: "Гілка",
+          branchChange: "Зміна гілки:",
+          alreadyDone: "Вже досягнуто — обери вищу ціль або знизь поточний стан.",
+          onlyStep0: "Обрано лише створення досконалого артефакту (крок 0).",
+          costSlot: "Вартість для цього слота",
+          costStep0: "Крок 0 · створення досконалого",
+          costUp: "Вдосконалення",
+          artifactsWord: "Артефакти",
+          scrollsWord: "Сувої",
+          lvlShort: "Рів.",
+          summaryTitle: "Зведений план на героя",
+          summaryEmpty: "Налаштуй хоча б один слот на ляльці зліва, щоб побачити загальні бонуси та ресурси.",
+          activeBonuses: "Активні бонуси",
+          totalArtifacts: "Артефакти (по рівнях)",
+          totalScrolls: "Сувої (по рівнях)",
+          totalBaseCrystals: "Базові кристали (крок 0)",
+          totalUpCrystals: "Покращені кристали (I–III)",
+          refSummary: "Повна довідкова таблиця (усі слоти та ціни)",
+          refEffects: "Ефекти по слотах",
+          refCommon: "Вартість вдосконалення (однакова для всіх слотів)",
+          refUpCrystals: "Вартість у покращених кристалах",
+          refStep0: "Для довідки: створення досконалого артефакту (крок 0)",
+          colSlot: "Слот",
+          colEffect: "Ефект",
+          colTier: "Рівень",
+          colArts: "Артефакти",
+          colScrolls: "Сувої",
+          colBranchChange: "Зміна гілки (по рів. арт.)",
+          colCrystals: "Кристали",
+          xLvl: "× рів.",
+          sameLvlNote: "Артефактів того ж рівня: 2 · Сувоїв того ж рівня: 1",
+          pickBranchNote: "Активна лише одна гілка (A/B/C) на вибраному рівні вдосконалення (I–III).",
+          targets: {
+            self: "собі",
+            self_global: "собі глобально",
+            ally: "собі й союзнику",
+            enemy: "ворогу",
+            monsters: "проти монстрів",
+            ruins: "руїни"
+          },
+          stats: {
+            fear: "Жах",
+            science_speed: "Швидкість науки (на год.)",
+            hero_xp: "Досвід героя в бою",
+            troop_attack: "Атака військ",
+            min_attack_chance: "Ймовірність мін. атаки всіх військ",
+            explorer_death: "Шанс загибелі дослідника",
+            troop_health: "Здоров'я військ",
+            max_defense_cap: "Межа максимального захисту",
+            hero_bag: "Місткість сумки героя",
+            mission_mgmt: "Параметри науки «Керування місіями»",
+            alchemist_lab: "Лабораторія алхіміка",
+            mission_duration: "Тривалість місії загону героя",
+            incoming_attack_time: "Тривалість вхідних атак",
+            ruin_magic_item: "Шанс знайти магічний предмет у руїнах",
+            spell_fail: "Шанс провалу ворожого закляття",
+            max_attack_chance: "Ймовірність макс. атаки всіх військ",
+            mana_regen: "Регенерація мани героя (на год.)",
+            healers_resurrect: "Цілителі воскрешають",
+            troop_defense: "Захист військ",
+            building_damage: "Шанс пошкодити кожну будівлю",
+            magic_tower_attack: "Атака магічних веж",
+            max_mana: "Максимальна мана",
+            ruin_loot: "Отримувані ресурси при грабунку",
+            slaves_capture: "Захоплення рабів у резервацію клану"
+          },
+          crystals: {
+            emerald: "Смарагдовий кристал",
+            fire: "Вогняний кристал",
+            diamond: "Алмазний кристал",
+            amethyst: "Аметистовий кристал",
+            bloody: "Кривавий кристал",
+            red: "Червоний кристал",
+            green: "Зелений кристал",
+            blue: "Синій кристал",
+            yellow: "Жовтий кристал",
+            pink: "Рожевий кристал"
+          }
+        },
+        ru: {
+          hero: "Герой",
+          heroSub: "Выберите слот на кукле, чтобы настроить усовершенствование совершенного артефакта. Данные сохраняются автоматически.",
+          bulkTitle: "Быстро ко всем слотам",
+          bulkStep0: "Включая создание совершенного (ступень 0)",
+          applyAll: "Применить ко всем",
+          clearAll: "Очистить всё",
+          clearSlot: "Очистить слот",
+          copySummary: "Копировать итог",
+          copied: "Итог скопирован",
+          cleared: "Очищено",
+          appliedAll: "Применено ко всем 12 слотам",
+          artLevel: "Уровень артефакта",
+          fromTier: "Текущее состояние",
+          toTier: "Целевой уровень",
+          tierNone: "Нет",
+          tier0: "Доск. 0",
+          branchLabel: "Ветка",
+          branchChange: "Смена ветки:",
+          alreadyDone: "Уже достигнуто — выберите цель выше или снизьте текущее состояние.",
+          onlyStep0: "Выбрано только создание совершенного артефакта (ступень 0).",
+          costSlot: "Стоимость для этого слота",
+          costStep0: "Ступень 0 · создание совершенного",
+          costUp: "Усовершенствование",
+          artifactsWord: "Артефакты",
+          scrollsWord: "Свитки",
+          lvlShort: "Ур.",
+          summaryTitle: "Сводный план на героя",
+          summaryEmpty: "Настройте хотя бы один слот на кукле слева, чтобы увидеть общие бонусы и ресурсы.",
+          activeBonuses: "Активные бонусы",
+          totalArtifacts: "Артефакты (по уровням)",
+          totalScrolls: "Свитки (по уровням)",
+          totalBaseCrystals: "Базовые кристаллы (ступень 0)",
+          totalUpCrystals: "Улучшенные кристаллы (I–III)",
+          refSummary: "Полная справочная таблица (все слоты и цены)",
+          refEffects: "Эффекты по слотам",
+          refCommon: "Стоимость усовершенствования (одинаковая для всех слотов)",
+          refUpCrystals: "Стоимость в улучшенных кристаллах",
+          refStep0: "Для справки: создание совершенного артефакта (ступень 0)",
+          colSlot: "Слот",
+          colEffect: "Эффект",
+          colTier: "Уровень",
+          colArts: "Артефакты",
+          colScrolls: "Свитки",
+          colBranchChange: "Смена ветки (по ур. арт.)",
+          colCrystals: "Кристаллы",
+          xLvl: "× ур.",
+          sameLvlNote: "Артефактов того же уровня: 2 · Свитков того же уровня: 1",
+          pickBranchNote: "Активна только одна ветка (A/B/C) на выбранном уровне усовершенствования (I–III).",
+          targets: {
+            self: "себе",
+            self_global: "себе глобально",
+            ally: "себе и союзникам",
+            enemy: "врагу",
+            monsters: "против монстров",
+            ruins: "руины"
+          },
+          stats: {
+            fear: "Ужас",
+            science_speed: "Скорость науки (в час)",
+            hero_xp: "Получаемый героем опыт в бою",
+            troop_attack: "Атака войск",
+            min_attack_chance: "Вероятность минимальной атаки всех войск",
+            explorer_death: "Шанс гибели исследователя",
+            troop_health: "Здоровье войск",
+            max_defense_cap: "Предел максимальной защиты",
+            hero_bag: "Вместимость сумки героя",
+            mission_mgmt: "Параметры науки «Управление миссиями»",
+            alchemist_lab: "Лаборатория алхимика",
+            mission_duration: "Длительность миссии отряда героя",
+            incoming_attack_time: "Длительность входящих атак",
+            ruin_magic_item: "Шанс найти магический предмет в руинах",
+            spell_fail: "Шанс провала вражеского заклинания",
+            max_attack_chance: "Вероятность максимальной атаки всех войск",
+            mana_regen: "Регенерация маны героя (в час)",
+            healers_resurrect: "Целители воскрешают",
+            troop_defense: "Защита войск",
+            building_damage: "Шанс повредить каждое здание",
+            magic_tower_attack: "Атака магических башен",
+            max_mana: "Максимальная мана",
+            ruin_loot: "Получаемые ресурсы при грабеже",
+            slaves_capture: "Захват рабов в резервацию клана"
+          },
+          crystals: {
+            emerald: "Изумрудный кристалл",
+            fire: "Огненный кристалл",
+            diamond: "Алмазный кристалл",
+            amethyst: "Аметистовый кристалл",
+            bloody: "Кровавый кристалл",
+            red: "Красный кристалл",
+            green: "Зелёный кристалл",
+            blue: "Синий кристалл",
+            yellow: "Жёлтый кристалл",
+            pink: "Розовый кристалл"
+          }
+        },
+        en: {
+          hero: "Hero",
+          heroSub: "Select a slot on the paperdoll to plan Perfect artifact improvements. Saved automatically.",
+          bulkTitle: "Quick apply to all slots",
+          bulkStep0: "Include creating Perfect (step 0)",
+          applyAll: "Apply to all",
+          clearAll: "Clear all",
+          clearSlot: "Clear slot",
+          copySummary: "Copy summary",
+          copied: "Summary copied",
+          cleared: "Cleared",
+          appliedAll: "Applied to all 12 slots",
+          artLevel: "Artifact level",
+          fromTier: "Current state",
+          toTier: "Target tier",
+          tierNone: "None",
+          tier0: "Perf. 0",
+          branchLabel: "Branch",
+          branchChange: "Branch change:",
+          alreadyDone: "Already reached — choose a higher target or lower current state.",
+          onlyStep0: "Only creating the Perfect artifact (step 0) is selected.",
+          costSlot: "Cost for this slot",
+          costStep0: "Step 0 · create Perfect artifact",
+          costUp: "Improvements",
+          artifactsWord: "Artifacts",
+          scrollsWord: "Scrolls",
+          lvlShort: "Lvl",
+          summaryTitle: "Full hero build summary",
+          summaryEmpty: "Configure at least one slot on the paperdoll to see aggregated bonuses and costs.",
+          activeBonuses: "Active bonuses",
+          totalArtifacts: "Artifacts (by level)",
+          totalScrolls: "Scrolls (by level)",
+          totalBaseCrystals: "Base crystals (step 0)",
+          totalUpCrystals: "Upgraded crystals (I–III)",
+          refSummary: "Full reference tables (all slots & costs)",
+          refEffects: "Effects by slot",
+          refCommon: "Improvement costs (identical for all slots)",
+          refUpCrystals: "Improvement costs in crystals",
+          refStep0: "Reference: creating a Perfect artifact (step 0)",
+          colSlot: "Slot",
+          colEffect: "Effect",
+          colTier: "Tier",
+          colArts: "Artifacts",
+          colScrolls: "Scrolls",
+          colBranchChange: "Branch change (by art lvl)",
+          colCrystals: "Crystals",
+          xLvl: "× lvl",
+          sameLvlNote: "Same-level artifacts: 2 · Same-level scrolls: 1",
+          pickBranchNote: "Only the chosen branch (A/B/C) is active at its improvement level (I–III).",
+          targets: {
+            self: "self",
+            self_global: "self global",
+            ally: "self + allies",
+            enemy: "enemy",
+            monsters: "vs monsters",
+            ruins: "ruins"
+          },
+          stats: {
+            fear: "Horror",
+            science_speed: "Science speed (per hour)",
+            hero_xp: "Hero battle experience",
+            troop_attack: "Troop attack",
+            min_attack_chance: "Chance of minimum attack",
+            explorer_death: "Explorer death chance",
+            troop_health: "Troop health",
+            max_defense_cap: "Maximum defense cap",
+            hero_bag: "Hero bag capacity",
+            mission_mgmt: "“Mission Management” science parameters",
+            alchemist_lab: "Alchemist lab",
+            mission_duration: "Hero squad mission duration",
+            incoming_attack_time: "Incoming attack duration",
+            ruin_magic_item: "Chance to find a magic item in ruins",
+            spell_fail: "Chance of enemy spell failure",
+            max_attack_chance: "Chance of maximum attack",
+            mana_regen: "Hero mana regen (per hour)",
+            healers_resurrect: "Healers resurrect",
+            troop_defense: "Troop defense",
+            building_damage: "Chance to damage each building",
+            magic_tower_attack: "Magic tower attack",
+            max_mana: "Maximum mana",
+            ruin_loot: "Resources looted",
+            slaves_capture: "Slaves captured to clan"
+          },
+          crystals: {
+            emerald: "Emerald crystal",
+            fire: "Fire crystal",
+            diamond: "Diamond crystal",
+            amethyst: "Amethyst crystal",
+            bloody: "Bloody crystal",
+            red: "Red crystal",
+            green: "Green crystal",
+            blue: "Blue crystal",
+            yellow: "Yellow crystal",
+            pink: "Pink crystal"
+          }
+        }
+      };
+
+      var state = {
+        selectedSlot: 0,
+        slots: {} // slotId -> { lvl: 1..5, branch: "A"|"B"|"C", from: -1..2, to: 0..3 }
+      };
+
+      function curLang() {
+        var l = (window.MLI18N && window.MLI18N.lang) || "uk";
+        return TEXTS[l] ? l : "uk";
+      }
+
+      function L() {
+        return TEXTS[curLang()];
+      }
+
+      function slotName(slotId) {
+        var key = SLOT_I18N_KEY[slotId];
+        if (window.MLI18N && typeof window.MLI18N.t === "function") {
+          return window.MLI18N.t(key);
+        }
+        return "Slot " + slotId;
+      }
+
+      function getBranchVal(def, tier, artLvl) {
+        if (tier < 1 || tier > 3) return 0;
+        var entry = def.vals[tier - 1];
+        if (Array.isArray(entry)) return entry[artLvl - 1];
+        return entry * artLvl;
+      }
+
+      function fmtVal(val, unit) {
+        var sign = val > 0 ? "+" : "";
+        return sign + val + unit;
+      }
+
+      function fmtRefCell(def, tier) {
+        var entry = def.vals[tier - 1];
+        if (Array.isArray(entry)) {
+          var firstNeg = entry[0] < 0;
+          var parts = entry.map(function (v) {
+            return (!firstNeg && v > 0 ? "+" : "") + v;
+          });
+          return parts.join("/") + def.unit;
+        }
+        var sign = entry > 0 ? "+" : "";
+        return sign + entry + def.unit + " " + L().xLvl;
+      }
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            if (SLOT_BRANCHES[parsed.selectedSlot]) state.selectedSlot = Number(parsed.selectedSlot);
+            if (parsed.slots && typeof parsed.slots === "object") {
+              Object.keys(parsed.slots).forEach(function (k) {
+                var id = Number(k);
+                var cfg = parsed.slots[k];
+                if (!SLOT_BRANCHES[id] || !cfg) return;
+                var lvl = Math.min(5, Math.max(1, parseInt(cfg.lvl, 10) || 5));
+                var branch = (cfg.branch === "A" || cfg.branch === "B" || cfg.branch === "C") ? cfg.branch : "A";
+                var from = Math.min(3, Math.max(-1, parseInt(cfg.from, 10)));
+                if (isNaN(from)) from = -1;
+                var to = Math.min(3, Math.max(0, parseInt(cfg.to, 10)));
+                if (isNaN(to)) to = 3;
+                state.slots[id] = { lvl: lvl, branch: branch, from: from, to: to };
+              });
+            }
+          }
+        } catch (_) {}
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {}
+      }
+
+      function toast(msg) {
+        var el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("is-show");
+        clearTimeout(el._t);
+        el._t = setTimeout(function () { el.classList.remove("is-show"); }, 2200);
+      }
+
+      function calcSlotCost(cfg) {
+        var res = {
+          step0: false,
+          tiers: [],
+          artifacts: 0,
+          scrolls: 0,
+          baseCrystals: {},
+          upCrystals: {},
+          step0Artifacts: 0,
+          step0Scrolls: 0,
+          upArtifacts: 0,
+          upScrolls: 0
+        };
+        if (!cfg) return res;
+        var lvl = cfg.lvl;
+        if (cfg.from === -1 && cfg.to >= 0) {
+          res.step0 = true;
+          var s0 = STEP0_COSTS[lvl];
+          res.step0Artifacts = s0.artifacts;
+          res.step0Scrolls = s0.scrolls;
+          res.artifacts += s0.artifacts;
+          res.scrolls += s0.scrolls;
+          BASE_CRYSTALS.forEach(function (c) {
+            if (s0.crystals[c]) res.baseCrystals[c] = (res.baseCrystals[c] || 0) + s0.crystals[c];
+          });
+        }
+        var startTier = Math.max(1, cfg.from + 1);
+        for (var tr = startTier; tr <= cfg.to; tr++) {
+          res.tiers.push(tr);
+          var cm = UPGRADE_COMMON[tr];
+          res.upArtifacts += cm.artifacts;
+          res.upScrolls += cm.scrolls;
+          res.artifacts += cm.artifacts;
+          res.scrolls += cm.scrolls;
+          var uc = UPGRADE_CRYSTALS[lvl][tr];
+          UP_CRYSTALS.forEach(function (c) {
+            if (uc[c]) res.upCrystals[c] = (res.upCrystals[c] || 0) + uc[c];
+          });
+        }
+        return res;
+      }
+
+      function escapeHtml(s) {
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function crystalChipsHtml(map, cls, keys) {
+        var out = [];
+        keys.forEach(function (c) {
+          var qty = map[c] || 0;
+          if (!qty) return;
+          var nm = L().crystals[c];
+          out.push(
+            '<span class="res-chip ' + cls + '" title="' + escapeHtml(nm) + '">' +
+              '<img src="' + CRYSTAL_ICON[c] + '" alt="' + escapeHtml(nm) + '" />' +
+              '<span>×' + qty + '</span>' +
+            '</span>'
+          );
+        });
+        return out.join("");
+      }
+
+      function scrollChipHtml(lvl, qty) {
+        if (!qty) return "";
+        var label = L().scrollsWord + " " + L().lvlShort + " " + lvl;
+        return '<span class="res-chip" title="' + escapeHtml(label) + '">' +
+          '<img src="' + SCROLL_IMG_BASE + 'scroll_' + lvl + '.png" alt="" />' +
+          '<span>' + L().lvlShort + ' ' + lvl + ' ×' + qty + '</span></span>';
+      }
+
+      function artifactChipHtml(lvl, qty) {
+        if (!qty) return "";
+        var label = L().artifactsWord + " " + L().lvlShort + " " + lvl;
+        return '<span class="res-chip" title="' + escapeHtml(label) + '">' +
+          '<span>' + L().artifactsWord + ' ' + L().lvlShort + ' ' + lvl + ' ×' + qty + '</span></span>';
+      }
+
+      function targetClass(target) {
+        if (target === "enemy") return "is-enemy";
+        if (target === "ally") return "is-ally";
+        if (target === "monsters") return "is-monsters";
+        return "";
+      }
+
+      function renderPaperdoll() {
+        var buttons = document.querySelectorAll("#hero-paperdoll .shmotka");
+        buttons.forEach(function (btn) {
+          var id = Number(btn.getAttribute("data-slot"));
+          var nm = slotName(id);
+          btn.title = nm;
+          btn.setAttribute("aria-label", nm);
+          btn.classList.toggle("is-active", id === state.selectedSlot);
+          var cfg = state.slots[id];
+          var badge = btn.querySelector(".slot-badge");
+          if (!cfg) {
+            btn.classList.remove("is-configured", "is-done");
+            badge.innerHTML = "";
+            return;
+          }
+          var isDone = cfg.from >= cfg.to && cfg.from >= 0;
+          btn.classList.toggle("is-configured", !isDone);
+          btn.classList.toggle("is-done", isDone);
+          var brHtml = cfg.to >= 1 ? '<span class="sb-branch br-' + cfg.branch + '">' + cfg.branch + '</span>' : '<span></span>';
+          badge.innerHTML =
+            '<div class="slot-badge-top"><span class="sb-lvl">' + cfg.lvl + '</span></div>' +
+            '<div class="slot-badge-bottom">' + brHtml + '<span class="sb-tier">' + TIER_LABELS[cfg.to] + '</span></div>';
+        });
+      }
+
+      function renderEditor() {
+        var container = document.getElementById("slot-editor");
+        var id = state.selectedSlot;
+        var existing = state.slots[id];
+        var cfg = existing || { lvl: 5, branch: "A", from: -1, to: 3 };
+        var t = L();
+        var branches = SLOT_BRANCHES[id];
+
+        var lvlBtns = [1, 2, 3, 4, 5].map(function (lv) {
+          return '<button type="button" data-act="lvl" data-val="' + lv + '"' + (cfg.lvl === lv ? ' class="is-active"' : '') + '>' + lv + '</button>';
+        }).join("");
+
+        var fromBtns = [-1, 0, 1, 2].map(function (fr) {
+          var label = fr === -1 ? t.tierNone : (fr === 0 ? t.tier0 : TIER_LABELS[fr]);
+          return '<button type="button" data-act="from" data-val="' + fr + '"' + (cfg.from === fr ? ' class="is-active"' : '') + '>' + label + '</button>';
+        }).join("");
+
+        var toBtns = [0, 1, 2, 3].map(function (to) {
+          var label = to === 0 ? t.tier0 : TIER_LABELS[to];
+          return '<button type="button" data-act="to" data-val="' + to + '"' + (cfg.to === to ? ' class="is-active"' : '') + '>' + label + '</button>';
+        }).join("");
+
+        var branchCards = ["A", "B", "C"].map(function (br) {
+          var def = branches[br];
+          var activeVal = cfg.to >= 1 ? fmtVal(getBranchVal(def, cfg.to, cfg.lvl), def.unit) : "—";
+          var prog = [1, 2, 3].map(function (tr) {
+            return '<span class="prog-chip' + (cfg.to === tr ? ' is-cur' : '') + '">' + TIER_LABELS[tr] + ': ' + fmtVal(getBranchVal(def, tr, cfg.lvl), def.unit) + '</span>';
+          }).join("");
+          var changeTier = Math.max(1, cfg.to);
+          var changeCost = UPGRADE_COMMON[changeTier].branchChangeMult * cfg.lvl;
+          var selected = !!existing && cfg.branch === br && cfg.to >= 1;
+          return (
+            '<button type="button" class="branch-card' + (selected ? ' is-selected' : '') + '" data-act="branch" data-val="' + br + '">' +
+              '<div class="branch-top">' +
+                '<span class="branch-pill br-' + br + '">' + t.branchLabel + ' ' + br + '</span>' +
+                '<span class="target-tag ' + targetClass(def.target) + '">' + escapeHtml(t.targets[def.target]) + '</span>' +
+              '</div>' +
+              '<div class="branch-name">' + escapeHtml(t.stats[def.stat]) + '</div>' +
+              '<div class="branch-value">' + activeVal + '</div>' +
+              '<div class="branch-prog">' + prog + '</div>' +
+              '<div class="branch-change">' + escapeHtml(t.branchChange) + ' ' + TIER_LABELS[changeTier] + ': <b>' + changeCost + '</b> <i class="pearl"></i></div>' +
+            '</button>'
+          );
+        }).join("");
+
+        var costHtml = "";
+        var cost = calcSlotCost(cfg);
+        if (!cost.step0 && !cost.tiers.length) {
+          costHtml = '<p class="muted-note">' + escapeHtml(t.alreadyDone) + '</p>';
+        } else {
+          var boxes = [];
+          if (cost.step0) {
+            boxes.push(
+              '<div class="cost-box">' +
+                '<h4>' + escapeHtml(t.costStep0) + '</h4>' +
+                '<div class="chip-list">' +
+                  artifactChipHtml(cfg.lvl, cost.step0Artifacts) +
+                  scrollChipHtml(cfg.lvl, cost.step0Scrolls) +
+                  crystalChipsHtml(cost.baseCrystals, "is-base", BASE_CRYSTALS) +
+                '</div>' +
+              '</div>'
+            );
+          }
+          if (cost.tiers.length) {
+            var tierStr = cost.tiers.map(function (tr) { return TIER_LABELS[tr]; }).join(" + ");
+            boxes.push(
+              '<div class="cost-box">' +
+                '<h4>' + escapeHtml(t.costUp) + ' (' + tierStr + ')</h4>' +
+                '<div class="chip-list">' +
+                  artifactChipHtml(cfg.lvl, cost.upArtifacts) +
+                  scrollChipHtml(cfg.lvl, cost.upScrolls) +
+                  crystalChipsHtml(cost.upCrystals, "is-up", UP_CRYSTALS) +
+                '</div>' +
+              '</div>'
+            );
+          }
+          costHtml = '<div class="cost-sections">' + boxes.join("") + '</div>';
+        }
+
+        container.innerHTML =
+          '<div class="slot-head">' +
+            '<h2>' + escapeHtml(slotName(id)) + '</h2>' +
+            (existing ? '<button type="button" class="btn btn-danger" data-act="clear-slot">' + escapeHtml(t.clearSlot) + '</button>' : '') +
+          '</div>' +
+          '<div class="controls-grid">' +
+            '<div class="ctrl-group"><span class="ctrl-label">' + escapeHtml(t.artLevel) + '</span><div class="seg">' + lvlBtns + '</div></div>' +
+            '<div class="ctrl-group"><span class="ctrl-label">' + escapeHtml(t.fromTier) + '</span><div class="seg">' + fromBtns + '</div></div>' +
+            '<div class="ctrl-group"><span class="ctrl-label">' + escapeHtml(t.toTier) + '</span><div class="seg">' + toBtns + '</div></div>' +
+          '</div>' +
+          '<div class="branches">' + branchCards + '</div>' +
+          '<h4 style="margin:0 0 7px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.03em;">' + escapeHtml(t.costSlot) + '</h4>' +
+          costHtml +
+          '<p class="muted-note" style="margin-top:8px;">' + escapeHtml(cfg.to === 0 ? t.onlyStep0 : t.pickBranchNote) + '</p>';
+
+        container.querySelectorAll("[data-act]").forEach(function (el) {
+          el.addEventListener("click", function () {
+            var act = el.getAttribute("data-act");
+            var val = el.getAttribute("data-val");
+            if (act === "clear-slot") {
+              delete state.slots[id];
+            } else {
+              var next = state.slots[id] ? {
+                lvl: state.slots[id].lvl,
+                branch: state.slots[id].branch,
+                from: state.slots[id].from,
+                to: state.slots[id].to
+              } : { lvl: 5, branch: "A", from: -1, to: 3 };
+              if (act === "lvl") next.lvl = Number(val);
+              else if (act === "from") next.from = Number(val);
+              else if (act === "to") next.to = Number(val);
+              else if (act === "branch") {
+                next.branch = val;
+                if (next.to < 1) next.to = 1;
+              }
+              state.slots[id] = next;
+            }
+            saveState();
+            renderAll();
+          });
+        });
+      }
+
+      function computeBuildSummary() {
+        var bonusMap = {};
+        var bonusOrder = [];
+        var artsByLvl = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+        var scrollsByLvl = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+        var baseCrystals = {};
+        var upCrystals = {};
+        var configuredCount = 0;
+
+        SLOT_ORDER.forEach(function (id) {
+          var cfg = state.slots[id];
+          if (!cfg) return;
+          configuredCount++;
+          if (cfg.to >= 1) {
+            var def = SLOT_BRANCHES[id][cfg.branch];
+            var key = def.stat + "|" + def.target + "|" + def.unit;
+            var val = getBranchVal(def, cfg.to, cfg.lvl);
+            if (!bonusMap[key]) {
+              bonusMap[key] = { stat: def.stat, target: def.target, unit: def.unit, amount: 0, count: 0 };
+              bonusOrder.push(key);
+            }
+            bonusMap[key].amount += val;
+            bonusMap[key].count++;
+          }
+          var cost = calcSlotCost(cfg);
+          if (cost.artifacts) artsByLvl[cfg.lvl] += cost.artifacts;
+          if (cost.scrolls) scrollsByLvl[cfg.lvl] += cost.scrolls;
+          BASE_CRYSTALS.forEach(function (c) {
+            if (cost.baseCrystals[c]) baseCrystals[c] = (baseCrystals[c] || 0) + cost.baseCrystals[c];
+          });
+          UP_CRYSTALS.forEach(function (c) {
+            if (cost.upCrystals[c]) upCrystals[c] = (upCrystals[c] || 0) + cost.upCrystals[c];
+          });
+        });
+
+        return {
+          configuredCount: configuredCount,
+          bonusOrder: bonusOrder,
+          bonusMap: bonusMap,
+          artsByLvl: artsByLvl,
+          scrollsByLvl: scrollsByLvl,
+          baseCrystals: baseCrystals,
+          upCrystals: upCrystals
+        };
+      }
+
+      function renderSummary() {
+        var box = document.getElementById("build-summary");
+        var t = L();
+        var sum = computeBuildSummary();
+
+        if (!sum.configuredCount) {
+          box.innerHTML =
+            '<div class="summary-head"><h2>' + escapeHtml(t.summaryTitle) + '</h2></div>' +
+            '<p class="muted-note">' + escapeHtml(t.summaryEmpty) + '</p>';
+          return;
+        }
+
+        var bonusesHtml = sum.bonusOrder.length
+          ? '<div class="bonus-grid">' + sum.bonusOrder.map(function (k) {
+              var b = sum.bonusMap[k];
+              var cls = b.target === "enemy" ? "is-enemy" : (b.target === "ally" ? "is-ally" : "");
+              return '<span class="bonus-item">' +
+                '<span class="bonus-val ' + cls + '">' + fmtVal(b.amount, b.unit) + '</span>' +
+                '<span>' + escapeHtml(t.stats[b.stat]) + '</span>' +
+                '<span class="target-tag ' + targetClass(b.target) + '">' + escapeHtml(t.targets[b.target]) + '</span>' +
+              '</span>';
+            }).join("") + '</div>'
+          : '<p class="muted-note" style="margin-bottom:10px;">' + escapeHtml(t.onlyStep0) + '</p>';
+
+        var artChips = [1, 2, 3, 4, 5].map(function (lv) { return artifactChipHtml(lv, sum.artsByLvl[lv]); }).join("");
+        var scrChips = [1, 2, 3, 4, 5].map(function (lv) { return scrollChipHtml(lv, sum.scrollsByLvl[lv]); }).join("");
+        var baseChips = crystalChipsHtml(sum.baseCrystals, "is-base", BASE_CRYSTALS);
+        var upChips = crystalChipsHtml(sum.upCrystals, "is-up", UP_CRYSTALS);
+
+        var sections = [];
+        if (artChips) sections.push('<div class="cost-box"><h4>' + escapeHtml(t.totalArtifacts) + '</h4><div class="chip-list">' + artChips + '</div></div>');
+        if (scrChips) sections.push('<div class="cost-box"><h4>' + escapeHtml(t.totalScrolls) + '</h4><div class="chip-list">' + scrChips + '</div></div>');
+        if (baseChips) sections.push('<div class="cost-box"><h4>' + escapeHtml(t.totalBaseCrystals) + '</h4><div class="chip-list">' + baseChips + '</div></div>');
+        if (upChips) sections.push('<div class="cost-box"><h4>' + escapeHtml(t.totalUpCrystals) + '</h4><div class="chip-list">' + upChips + '</div></div>');
+
+        box.innerHTML =
+          '<div class="summary-head"><h2>' + escapeHtml(t.summaryTitle) + ' (' + sum.configuredCount + '/12)</h2></div>' +
+          '<h4 style="margin:0 0 6px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.03em;">' + escapeHtml(t.activeBonuses) + '</h4>' +
+          bonusesHtml +
+          (sections.length ? '<div class="cost-sections">' + sections.join("") + '</div>' : '<p class="muted-note">' + escapeHtml(t.alreadyDone) + '</p>');
+      }
+
+      function renderRefTable() {
+        var t = L();
+        var body = document.getElementById("ref-body");
+
+        // 1) Effects by slot
+        var effRows = [];
+        SLOT_ORDER.forEach(function (id) {
+          ["A", "B", "C"].forEach(function (br, idx) {
+            var def = SLOT_BRANCHES[id][br];
+            var slotCell = idx === 0 ? '<td class="left" rowspan="3"><b>' + escapeHtml(slotName(id)) + '</b></td>' : '';
+            effRows.push(
+              '<tr>' + slotCell +
+                '<td class="left"><b>' + br + '</b> · ' + escapeHtml(t.stats[def.stat]) + ' <span class="target-tag ' + targetClass(def.target) + '">' + escapeHtml(t.targets[def.target]) + '</span></td>' +
+                '<td>' + escapeHtml(fmtRefCell(def, 1)) + '</td>' +
+                '<td>' + escapeHtml(fmtRefCell(def, 2)) + '</td>' +
+                '<td>' + escapeHtml(fmtRefCell(def, 3)) + '</td>' +
+              '</tr>'
+            );
+          });
+        });
+
+        // 2) Common costs
+        var commonRows = [1, 2, 3].map(function (tr) {
+          var cm = UPGRADE_COMMON[tr];
+          var changeList = [1, 2, 3, 4, 5].map(function (lv) { return cm.branchChangeMult * lv; }).join(" / ");
+          return '<tr><td class="left"><b>' + TIER_LABELS[tr] + '</b></td><td>' + cm.artifacts + '</td><td>' + cm.scrolls + '</td><td>' + changeList + ' <i class="pearl"></i></td></tr>';
+        }).join("") +
+          '<tr class="total"><td class="left">Σ I–III</td><td>4</td><td>5</td><td>—</td></tr>';
+
+        // 3) Crystal costs (I, II, III, Σ)
+        function miniCrystals(map, keys) {
+          return '<div class="tbl-chips">' + keys.filter(function (c) { return map[c]; }).map(function (c) {
+            return '<span class="tbl-chip" title="' + escapeHtml(t.crystals[c]) + '"><img src="' + CRYSTAL_ICON[c] + '" alt="" />' + map[c] + '</span>';
+          }).join("") + '</div>';
+        }
+        var upRows = [1, 2, 3, 4, 5].map(function (lv) {
+          var total = {};
+          var cells = [1, 2, 3].map(function (tr) {
+            var m = UPGRADE_CRYSTALS[lv][tr];
+            UP_CRYSTALS.forEach(function (c) { if (m[c]) total[c] = (total[c] || 0) + m[c]; });
+            return '<td>' + miniCrystals(m, UP_CRYSTALS) + '</td>';
+          }).join("");
+          return '<tr><td class="left"><b>' + t.lvlShort + ' ' + lv + '</b></td>' + cells + '<td style="background:#f5e6c4;">' + miniCrystals(total, UP_CRYSTALS) + '</td></tr>';
+        }).join("");
+
+        // 4) Step 0 costs
+        var s0Rows = [1, 2, 3, 4, 5].map(function (lv) {
+          return '<tr><td class="left"><b>' + t.lvlShort + ' ' + lv + '</b></td><td>' + miniCrystals(STEP0_COSTS[lv].crystals, BASE_CRYSTALS) + '</td></tr>';
+        }).join("");
+
+        var legend = function (keys) {
+          return '<div class="chip-list" style="margin-top:6px;">' + keys.map(function (c) {
+            return '<span class="tbl-chip"><img src="' + CRYSTAL_ICON[c] + '" alt="" />' + escapeHtml(t.crystals[c]) + '</span>';
+          }).join("") + '</div>';
+        };
+
+        body.innerHTML =
+          '<div><h3>' + escapeHtml(t.refEffects) + '</h3>' +
+            '<table class="ref-table"><thead><tr><th class="left">' + escapeHtml(t.colSlot) + '</th><th class="left">' + escapeHtml(t.colEffect) + '</th><th>I</th><th>II</th><th>III</th></tr></thead><tbody>' + effRows.join("") + '</tbody></table>' +
+          '</div>' +
+          '<div><h3>' + escapeHtml(t.refCommon) + '</h3>' +
+            '<table class="ref-table"><thead><tr><th class="left">' + escapeHtml(t.colTier) + '</th><th>' + escapeHtml(t.colArts) + '</th><th>' + escapeHtml(t.colScrolls) + '</th><th>' + escapeHtml(t.colBranchChange) + '</th></tr></thead><tbody>' + commonRows + '</tbody></table>' +
+          '</div>' +
+          '<div><h3>' + escapeHtml(t.refUpCrystals) + '</h3>' +
+            '<table class="ref-table"><thead><tr><th class="left"></th><th>I</th><th>II</th><th>III</th><th>Σ I–III</th></tr></thead><tbody>' + upRows + '</tbody></table>' +
+            legend(UP_CRYSTALS) +
+          '</div>' +
+          '<div><h3>' + escapeHtml(t.refStep0) + '</h3>' +
+            '<table class="ref-table"><thead><tr><th class="left"></th><th>' + escapeHtml(t.colCrystals) + '</th></tr></thead><tbody>' + s0Rows + '</tbody></table>' +
+            '<p class="muted-note" style="margin-top:6px;">' + escapeHtml(t.sameLvlNote) + '</p>' +
+            legend(BASE_CRYSTALS) +
+          '</div>';
+      }
+
+      function renderChrome() {
+        var t = L();
+        document.getElementById("ui-hero-title").textContent = t.hero;
+        document.getElementById("ui-hero-sub").textContent = t.heroSub;
+        document.getElementById("ui-bulk-title").textContent = t.bulkTitle;
+        document.getElementById("ui-bulk-step0").textContent = t.bulkStep0;
+        document.getElementById("btn-apply-all").textContent = t.applyAll;
+        document.getElementById("btn-clear-all").textContent = t.clearAll;
+        document.getElementById("btn-copy").textContent = t.copySummary;
+        document.getElementById("ui-ref-summary").textContent = t.refSummary;
+        var bulkLvl = document.getElementById("bulk-lvl");
+        for (var i = 0; i < bulkLvl.options.length; i++) {
+          bulkLvl.options[i].text = t.lvlShort + " " + bulkLvl.options[i].value;
+        }
+        var bulkTo = document.getElementById("bulk-to");
+        bulkTo.options[0].text = t.tier0;
+        bulkTo.options[1].text = "I";
+        bulkTo.options[2].text = "II";
+        bulkTo.options[3].text = "III";
+      }
+
+      function renderAll() {
+        renderChrome();
+        renderPaperdoll();
+        renderEditor();
+        renderSummary();
+        renderRefTable();
+      }
+
+      function buildPlainTextSummary() {
+        var t = L();
+        var sum = computeBuildSummary();
+        if (!sum.configuredCount) return "";
+        var lines = [t.summaryTitle + " (" + sum.configuredCount + "/12):"];
+        SLOT_ORDER.forEach(function (id) {
+          var cfg = state.slots[id];
+          if (!cfg) return;
+          var brPart = cfg.to >= 1 ? (" · " + cfg.branch + " · " + TIER_LABELS[cfg.to]) : (" · " + t.tier0);
+          var fromPart = cfg.from === -1 ? t.tierNone : (cfg.from === 0 ? t.tier0 : TIER_LABELS[cfg.from]);
+          lines.push("- " + slotName(id) + " (" + t.lvlShort + " " + cfg.lvl + ", " + fromPart + " → " + TIER_LABELS[cfg.to] + brPart + ")");
+        });
+        if (sum.bonusOrder.length) {
+          lines.push("", t.activeBonuses + ":");
+          sum.bonusOrder.forEach(function (k) {
+            var b = sum.bonusMap[k];
+            lines.push("  " + fmtVal(b.amount, b.unit) + " " + t.stats[b.stat] + " (" + t.targets[b.target] + ")");
+          });
+        }
+        var addResLine = function (label, items) {
+          if (items.length) lines.push("  " + label + ": " + items.join(", "));
+        };
+        lines.push("");
+        addResLine(t.totalArtifacts, [1,2,3,4,5].filter(function (lv) { return sum.artsByLvl[lv]; }).map(function (lv) { return t.lvlShort + " " + lv + " ×" + sum.artsByLvl[lv]; }));
+        addResLine(t.totalScrolls, [1,2,3,4,5].filter(function (lv) { return sum.scrollsByLvl[lv]; }).map(function (lv) { return t.lvlShort + " " + lv + " ×" + sum.scrollsByLvl[lv]; }));
+        addResLine(t.totalBaseCrystals, BASE_CRYSTALS.filter(function (c) { return sum.baseCrystals[c]; }).map(function (c) { return t.crystals[c] + " ×" + sum.baseCrystals[c]; }));
+        addResLine(t.totalUpCrystals, UP_CRYSTALS.filter(function (c) { return sum.upCrystals[c]; }).map(function (c) { return t.crystals[c] + " ×" + sum.upCrystals[c]; }));
+        return lines.join("\n");
+      }
+
+      function bindEvents() {
+        document.querySelectorAll("#hero-paperdoll .shmotka").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            state.selectedSlot = Number(btn.getAttribute("data-slot"));
+            saveState();
+            renderPaperdoll();
+            renderEditor();
+          });
+        });
+
+        document.getElementById("btn-apply-all").addEventListener("click", function () {
+          var lvl = Number(document.getElementById("bulk-lvl").value);
+          var to = Number(document.getElementById("bulk-to").value);
+          var includeStep0 = document.getElementById("bulk-step0").checked;
+          SLOT_ORDER.forEach(function (id) {
+            var prev = state.slots[id];
+            state.slots[id] = {
+              lvl: lvl,
+              branch: prev ? prev.branch : "A",
+              from: includeStep0 ? -1 : 0,
+              to: to
+            };
+          });
+          saveState();
+          renderAll();
+          toast(L().appliedAll);
+        });
+
+        document.getElementById("btn-clear-all").addEventListener("click", function () {
+          state.slots = {};
+          saveState();
+          renderAll();
+          toast(L().cleared);
+        });
+
+        document.getElementById("btn-copy").addEventListener("click", function () {
+          var txt = buildPlainTextSummary();
+          if (!txt) return;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function () { toast(L().copied); }).catch(function () {});
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = txt;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); toast(L().copied); } catch (_) {}
+            document.body.removeChild(ta);
+          }
+        });
+      }
+
+      loadState();
+      bindEvents();
+      renderAll();
+
+      if (window.MLI18N) {
+        var prev = window.MLI18N.onChange;
+        window.MLI18N.onChange = function () {
+          if (typeof prev === "function") prev();
+          renderAll();
+        };
+      }
+      window.addEventListener("message", function (e) {
+        if (e.data && e.data.type === "mylands-lang" && window.MLI18N && window.MLI18N.setLang) {
+          renderAll();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
