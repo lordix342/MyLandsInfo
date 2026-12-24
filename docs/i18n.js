@@ -270,6 +270,8 @@
       "calc.terrain.underground": "Underground",
       "calc.magicTower": "Magic tower",
       "calc.tower": "Tower",
+      "calc.towerLimit": "Towers: {cur}/{max}",
+      "calc.towerLimitElem": "Elementals: up to 3 defense towers ({cur}/{max})",
       "calc.forts": "Fortifications",
       "calc.gates": "Gates",
       "calc.details": "Details",
@@ -588,6 +590,8 @@
       "calc.terrain.underground": "Підземелля",
       "calc.magicTower": "Маг. вежа",
       "calc.tower": "Вежа",
+      "calc.towerLimit": "Вежі: {cur}/{max}",
+      "calc.towerLimitElem": "Елементалі: до 3 веж у захист ({cur}/{max})",
       "calc.forts": "Укріплення",
       "calc.gates": "Ворота",
       "calc.details": "Докладно",
@@ -906,6 +910,8 @@
       "calc.terrain.underground": "Подземелье",
       "calc.magicTower": "Маг. башня",
       "calc.tower": "Башня",
+      "calc.towerLimit": "Башни: {cur}/{max}",
+      "calc.towerLimitElem": "Элементали: до 3 башен в защиту ({cur}/{max})",
       "calc.forts": "Укрепления",
       "calc.gates": "Ворота",
       "calc.details": "Подробно",
@@ -1343,6 +1349,9 @@
     setTextNode(document.getElementById("bb_add"), t("calc.tower") + " ");
     setTextNode(document.getElementById("yb_add"), t("calc.forts") + " ");
     setTextNode(document.getElementById("gate_add"), t("calc.gates") + " ");
+    if (typeof window.syncTowerUi === "function") {
+      try { window.syncTowerUi(); } catch (_) {}
+    }
 
     var begin = document.getElementById("begin");
     if (begin) {

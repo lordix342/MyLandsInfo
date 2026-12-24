@@ -560,13 +560,33 @@ body {
   
   #bashni {
     width: 581px;
-    height: 99px;
+    min-height: 99px;
+    height: auto;
     border: 1px;
     border-style: solid;
     border-color: green;
     padding-top: 5px;
     padding-left: 7px;
-  
+    padding-bottom: 5px;
+  }
+
+.ml-tower-limit {
+    display: inline-block;
+    padding: 1px 6px;
+    margin-right: 6px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #efe2c1;
+    color: #4b3818;
+    border: 1px solid #b38f50;
+    vertical-align: middle;
+  }
+
+.ml-tower-limit.is-elem {
+    background: #dcfce7;
+    color: #166534;
+    border-color: #16a34a;
   }
   
   #profa_rem {

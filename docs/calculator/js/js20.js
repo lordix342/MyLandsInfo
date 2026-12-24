@@ -44,11 +44,13 @@ var komplekt47_5 = 0;
 var spes = 0;                   //специализация защитник =0 (0-3)
 var max_z = false;              //false -vukl true-vkl максимум защиты (50)
 var teretory = 0;           //тип теретории (0-8) по умолчанию "свящ.земл"
-var limit_b = 0;                //отвечает за лимит бащень 0-2
+var limit_b = 0;                //отвечает за лимит башен (0-2, для Элементалей 0-3)
 var lvl_mb_1 = -1;              //lvl 1-й магической башни
 var lvl_mb_2 = -1;              //lvl 2-й магической башни 
+var lvl_mb_3 = -1;              //lvl 3-й магической башни (Элементали)
 var lvl_bb_1 = -1;              //lvl 1-й башни
 var lvl_bb_2 = -1;              //lvl 2-й башни
+var lvl_bb_3 = -1;              //lvl 3-й башни (Элементали)
 var kol_vo_yb = [0, 0, 0, 0, 0, 0, 0, 0];   //кол-во укреплений, порядковый номер масива - лвл укрепления
 var victory = true;                     //для определения конца боя
 var type_raz_ = 0;                      //тип подсчета 0-мин/мах 1-мах/мин 2-случайный
@@ -2424,6 +2426,9 @@ Units.prototype.change_type = function (byl) {
     }
     this.change_all_img(this.number);
     calculate_marader();
+    if (this.number == 2 && typeof syncTowerUi === "function") {
+        syncTowerUi();
+    }
 }
 
 function updateLevelStyling() {
@@ -4524,56 +4529,119 @@ function cleener_focus(id) {
     document.getElementById(id).value = document.getElementById(id).value < 1 ? "" : document.getElementById(id).value;
 }
 
-//манипуляции с маг. и простыми башнями !!!!!!!!!!!ОПТИМИЗИРОВАТЬ!!!!!!!!
-//показать маг.башни
-function mb_add() {
-    document.getElementById("mb_add").style.display = 'none';
-    document.getElementById("mb1").style.display = 'inline-block';
-    limit_b++;
-    lvl_mb_1 = 0;
-    if (limit_b == 2) {
-        document.getElementById("plas_mb1").style.display = 'none';
-        document.getElementById("plas_bb1").style.display = 'none';
+//манипуляции с маг. и простыми башнями (до 2, для основного защитника Элементаля — до 3)
+function getMaxTowers() {
+    return (typeof unitu !== "undefined" && unitu[2] && unitu[2].type === 8) ? 3 : 2;
+}
+
+function syncTowerUi() {
+    var max = getMaxTowers();
+    var mb = [lvl_mb_1, lvl_mb_2, lvl_mb_3].filter(function (v) { return v > -1; });
+    var bb = [lvl_bb_1, lvl_bb_2, lvl_bb_3].filter(function (v) { return v > -1; });
+    while (mb.length + bb.length > max) {
+        if (mb.length > bb.length && mb.length > 0) mb.pop();
+        else if (bb.length > 0) bb.pop();
+        else if (mb.length > 0) mb.pop();
     }
-    else {
-        document.getElementById("plas_mb1").style.display = 'inline-block';
+    lvl_mb_1 = mb.length > 0 ? mb[0] : -1;
+    lvl_mb_2 = mb.length > 1 ? mb[1] : -1;
+    lvl_mb_3 = mb.length > 2 ? mb[2] : -1;
+    lvl_bb_1 = bb.length > 0 ? bb[0] : -1;
+    lvl_bb_2 = bb.length > 1 ? bb[1] : -1;
+    lvl_bb_3 = bb.length > 2 ? bb[2] : -1;
+    limit_b = mb.length + bb.length;
+
+    if (typeof document === "undefined") return;
+    var showEl = function (id, on, displayVal) {
+        var el = document.getElementById(id);
+        if (el) el.style.display = on ? (displayVal || "inline-block") : "none";
+    };
+
+    var mbLvls = [lvl_mb_1, lvl_mb_2, lvl_mb_3];
+    var bbLvls = [lvl_bb_1, lvl_bb_2, lvl_bb_3];
+    for (var i = 0; i < 3; i++) {
+        showEl("mb" + (i + 1), mbLvls[i] > -1, "inline-block");
+        showEl("del_mb" + (i + 1), mbLvls[i] > -1, "block");
+        var mbLbl = document.getElementById("mb" + (i + 1) + "_img");
+        if (mbLbl) mbLbl.innerHTML = String((mbLvls[i] > -1 ? mbLvls[i] : 0) + 1);
+
+        showEl("bb" + (i + 1), bbLvls[i] > -1, "inline-block");
+        showEl("del_bb" + (i + 1), bbLvls[i] > -1, "block");
+        var bbLbl = document.getElementById("bb" + (i + 1) + "_img");
+        if (bbLbl) bbLbl.innerHTML = String((bbLvls[i] > -1 ? bbLvls[i] : 0) + 1);
+    }
+
+    showEl("mb_add", mb.length === 0 && limit_b < max, "inline-block");
+    showEl("bb_add", bb.length === 0 && limit_b < max, "inline-block");
+    showEl("plas_mb1", mb.length === 1 && limit_b < max, "block");
+    showEl("plas_mb2", mb.length === 2 && limit_b < max, "block");
+    showEl("plas_bb1", bb.length === 1 && limit_b < max, "block");
+    showEl("plas_bb2", bb.length === 2 && limit_b < max, "block");
+
+    var badge = document.getElementById("tower_limit_badge");
+    if (badge) {
+        badge.classList.toggle("is-elem", max === 3);
+        badge.textContent = limit_b + "/" + max;
+        badge.title = max === 3
+            ? i18nT("calc.towerLimitElem", "Элементали: до 3 башен в защиту ({cur}/{max})", { cur: limit_b, max: max })
+            : i18nT("calc.towerLimit", "Башни: {cur}/{max}", { cur: limit_b, max: max });
     }
 }
 
-//добавить маг.башню
-function mb_add_2() {
-    document.getElementById("bb_add").style.display = 'none';
-    document.getElementById("mb2").style.display = 'inline-block';
-    document.getElementById("plas_mb1").style.display = 'none';
-    document.getElementById("del_mb1").style.display = 'none';
-    limit_b++;
-    lvl_mb_2 = 0;
+function mlAddTower(kind) {
+    if (limit_b >= getMaxTowers()) return;
+    if (kind === "mb") {
+        if (lvl_mb_1 === -1) lvl_mb_1 = 0;
+        else if (lvl_mb_2 === -1) lvl_mb_2 = 0;
+        else if (lvl_mb_3 === -1) lvl_mb_3 = 0;
+    } else {
+        if (lvl_bb_1 === -1) lvl_bb_1 = 0;
+        else if (lvl_bb_2 === -1) lvl_bb_2 = 0;
+        else if (lvl_bb_3 === -1) lvl_bb_3 = 0;
+    }
+    syncTowerUi();
 }
+
+function mlDelTower(kind, idx) {
+    var arr = kind === "mb" ? [lvl_mb_1, lvl_mb_2, lvl_mb_3] : [lvl_bb_1, lvl_bb_2, lvl_bb_3];
+    arr[idx] = -1;
+    var compacted = arr.filter(function (v) { return v > -1; });
+    if (kind === "mb") {
+        lvl_mb_1 = compacted.length > 0 ? compacted[0] : -1;
+        lvl_mb_2 = compacted.length > 1 ? compacted[1] : -1;
+        lvl_mb_3 = compacted.length > 2 ? compacted[2] : -1;
+    } else {
+        lvl_bb_1 = compacted.length > 0 ? compacted[0] : -1;
+        lvl_bb_2 = compacted.length > 1 ? compacted[1] : -1;
+        lvl_bb_3 = compacted.length > 2 ? compacted[2] : -1;
+    }
+    syncTowerUi();
+}
+
+function mlStepTowerLvl(kind, idx, delta) {
+    var key = "lvl_" + kind + "_" + (idx + 1);
+    var cur = window[key];
+    if (cur < 0) return;
+    cur += delta;
+    if (cur > 7) cur = 0;
+    if (cur < 0) cur = 7;
+    window[key] = cur;
+    syncTowerUi();
+}
+
+//показать маг.башни
+function mb_add() { mlAddTower("mb"); }
+//добавить 2-ю маг.башню
+function mb_add_2() { mlAddTower("mb"); }
+//добавить 3-ю маг.башню (Элементали)
+function mb_add_3() { mlAddTower("mb"); }
 
 //показать башни
-function bb_add() {
-    document.getElementById("bb_add").style.display = 'none';
-    document.getElementById("bb1").style.display = 'inline-block';
-    limit_b++;
-    lvl_bb_1 = 0;
-    if (limit_b == 2) {
-        document.getElementById("plas_bb1").style.display = 'none';
-        document.getElementById("plas_mb1").style.display = 'none';
-    }
-    else {
-        document.getElementById("plas_bb1").style.display = 'inline-block';
-    }
-}
-
-//добавить башню
-function bb_add_2() {
-    document.getElementById("mb_add").style.display = 'none';
-    document.getElementById("bb2").style.display = 'inline-block';
-    document.getElementById("plas_bb1").style.display = 'none';
-    document.getElementById("del_bb1").style.display = 'none';
-    limit_b++;
-    lvl_bb_2 = 0;
-}
+function bb_add() { mlAddTower("bb"); }
+//добавить 2-ю башню
+function bb_add_2() { mlAddTower("bb"); }
+//добавить 3-ю башню (Элементали)
+function bb_add_3() { mlAddTower("bb"); }
 
 // показать укрепления
 function yb_add() {
@@ -4593,57 +4661,15 @@ function gate_delete() {
     flags_gate[num_volna] = false;
 }
 
-//удаление 1-й маг. башни
-function del_mb() {
-    limit_b--;
-    document.getElementById("plas_mb1").style.display = 'inline-block';
-    document.getElementById("mb1").style.display = 'none';
-    document.getElementById("mb_add").style.display = 'inline-block';
-    if (limit_b) {
-        document.getElementById("plas_bb1").style.display = 'inline-block';
-    }
-    lvl_mb_1 = 0;
-    $("#mb1_img").html(lvl_mb_1 + 1);
-    lvl_mb_1 = -1;
-}
+//удаление маг. башен
+function del_mb() { mlDelTower("mb", 0); }
+function del_mb_2() { mlDelTower("mb", 1); }
+function del_mb_3() { mlDelTower("mb", 2); }
 
-//удаление 2-й маг. башни
-function del_mb_2() {
-    limit_b--;
-    document.getElementById("del_mb1").style.display = 'inline-block';
-    document.getElementById("plas_mb1").style.display = 'inline-block';
-    document.getElementById("mb2").style.display = 'none';
-    document.getElementById("bb_add").style.display = 'inline-block';
-    lvl_mb_2 = 0;
-    $("#mb2_img").html(lvl_mb_2 + 1);
-    lvl_mb_2 = -1;
-}
-
-//удаление 1-й башни
-function del_bb() {
-    limit_b--;
-    document.getElementById("plas_bb1").style.display = 'inline-block';
-    document.getElementById("bb1").style.display = 'none';
-    document.getElementById("bb_add").style.display = 'inline-block';
-    if (limit_b) {
-        document.getElementById("plas_mb1").style.display = 'inline-block';
-    }
-    lvl_bb_1 = 0;
-    $("#bb1_img").html(lvl_bb_1 + 1);
-    lvl_bb_1 = -1;
-}
-
-//удаление 2-й башни 
-function del_bb_2() {
-    limit_b--;
-    document.getElementById("del_bb1").style.display = 'inline-block';
-    document.getElementById("plas_bb1").style.display = 'inline-block';
-    document.getElementById("bb2").style.display = 'none';
-    document.getElementById("mb_add").style.display = 'inline-block';
-    lvl_bb_2 = 0;
-    $("#bb2_img").html(lvl_bb_2 + 1);
-    lvl_bb_2 = -1;
-}
+//удаление башен
+function del_bb() { mlDelTower("bb", 0); }
+function del_bb_2() { mlDelTower("bb", 1); }
+function del_bb_3() { mlDelTower("bb", 2); }
 
 //скрытие бащен              !!!!!!!ДОРАБОТАТЬ очещение полей!!!!!!!!
 function yb_delete() {
@@ -4655,22 +4681,9 @@ function yb_delete() {
     }
 }
 
-//!!!!!!!!!!!!!!!!!ОПТИМИЗИРОВАТЬ!!!!!!!!!!!!педелать lvl_mb в масив из 2-хелементов!!!!
-//изменения уровня первой маг бишни вверх
-function mb1_lvl_w() {
-    lvl_mb_1++;
-    lvl_mb_1 = lvl_mb_1 > 7 ? 0 : lvl_mb_1;
-    $("#mb1_img").html(lvl_mb_1 + 1);
-    //document.getElementById("mb1_img").src = do_name_b("M",lvl_mb_1);
-}
-
-//изменения уровня первой маг бишни вниз
-function mb1_lvl_q() {
-    lvl_mb_1--;
-    lvl_mb_1 = lvl_mb_1 < 0 ? 7 : lvl_mb_1;
-    $("#mb1_img").html(lvl_mb_1 + 1);
-    //document.getElementById("mb1_img").src = do_name_b("M",lvl_mb_1);
-}
+//изменения уровней маг. башен
+function mb1_lvl_w() { mlStepTowerLvl("mb", 0, 1); }
+function mb1_lvl_q() { mlStepTowerLvl("mb", 0, -1); }
 
 
 function kz_lvl_w() {
@@ -4706,53 +4719,17 @@ function kz_lvl_q() {
 }
 
 
-//изменения уровня первой маг бишни вверх
-function mb2_lvl_w() {
-    lvl_mb_2++;
-    lvl_mb_2 = lvl_mb_2 > 7 ? 0 : lvl_mb_2;
-    $("#mb2_img").html(lvl_mb_2 + 1);
-    //document.getElementById("mb2_img").src = do_name_b("M",lvl_mb_2);
-}
+function mb2_lvl_w() { mlStepTowerLvl("mb", 1, 1); }
+function mb2_lvl_q() { mlStepTowerLvl("mb", 1, -1); }
+function mb3_lvl_w() { mlStepTowerLvl("mb", 2, 1); }
+function mb3_lvl_q() { mlStepTowerLvl("mb", 2, -1); }
 
-//изменения уровня первой маг бишни вниз
-function mb2_lvl_q() {
-    lvl_mb_2--;
-    lvl_mb_2 = lvl_mb_2 < 0 ? 7 : lvl_mb_2;
-    $("#mb2_img").html(lvl_mb_2 + 1);
-    //document.getElementById("mb2_img").src = do_name_b("M",lvl_mb_2);
-}
-
-//изменения уровня первой маг бишни вверх
-function bb1_lvl_w() {
-    lvl_bb_1++;
-    lvl_bb_1 = lvl_bb_1 > 7 ? 0 : lvl_bb_1;
-    $("#bb1_img").html(lvl_bb_1 + 1);
-    //document.getElementById("bb1_img").src = do_name_b("B",lvl_bb_1);
-}
-
-//изменения уровня первой маг бишни вниз
-function bb1_lvl_q() {
-    lvl_bb_1--;
-    lvl_bb_1 = lvl_bb_1 < 0 ? 7 : lvl_bb_1;
-    $("#bb1_img").html(lvl_bb_1 + 1);
-    //document.getElementById("bb1_img").src = do_name_b("B",lvl_bb_1);
-}
-
-//изменения уровня первой маг бишни вверх
-function bb2_lvl_w() {
-    lvl_bb_2++;
-    lvl_bb_2 = lvl_bb_2 > 7 ? 0 : lvl_bb_2;
-    $("#bb2_img").html(lvl_bb_2 + 1);
-    //document.getElementById("bb2_img").src = do_name_b("B",lvl_bb_2);
-}
-
-//изменения уровня первой маг бишни вниз
-function bb2_lvl_q() {
-    lvl_bb_2--;
-    lvl_bb_2 = lvl_bb_2 < 0 ? 7 : lvl_bb_2;
-    $("#bb2_img").html(lvl_bb_2 + 1);
-    //document.getElementById("bb2_img").src = do_name_b("B",lvl_bb_2);
-}
+function bb1_lvl_w() { mlStepTowerLvl("bb", 0, 1); }
+function bb1_lvl_q() { mlStepTowerLvl("bb", 0, -1); }
+function bb2_lvl_w() { mlStepTowerLvl("bb", 1, 1); }
+function bb2_lvl_q() { mlStepTowerLvl("bb", 1, -1); }
+function bb3_lvl_w() { mlStepTowerLvl("bb", 2, 1); }
+function bb3_lvl_q() { mlStepTowerLvl("bb", 2, -1); }
 
 //изменеие кол-ва укреплений по полям
 function change_yb(num) {
@@ -9893,26 +9870,16 @@ function se_info_mb(num) {
     unitu[2].limit_bonus(42, -90, false); //проверка лимита мин атаки
     unitu[2].limit_bonus(43, -90, false); //проверка лимита мин атаки
 
-    if (num) {
-        $("#mb_lvl").html(i18nT("calc.magicTowerLvl", "Маг.башня[{n}ур]", { n: lvl_mb_2 + 1 }));
-        unitu[2].nanas_damag_all(0);
-        var damag_na_zaw = unitu[2].ataks;
-        unitu[2].ataks = 0;
-        unitu[2].nanas_damag_all(1);
-        var sredn_damag = (damag_na_zaw + unitu[2].ataks) / 2;
-        unitu[2].ataks = 0;
-        var damag = Math.round(sredn_damag * db_mb_tmp[lvl_mb_2]);
-    }
-    else {
-        $("#mb_lvl").html(i18nT("calc.magicTowerLvl", "Маг.башня[{n}ур]", { n: lvl_mb_1 + 1 }));
-        unitu[2].nanas_damag_all(0);
-        var damag_na_zaw = unitu[2].ataks;
-        unitu[2].ataks = 0;
-        unitu[2].nanas_damag_all(1);
-        var sredn_damag = (damag_na_zaw + unitu[2].ataks) / 2;
-        unitu[2].ataks = 0;
-        var damag = Math.round(sredn_damag * db_mb_tmp[lvl_mb_1]);
-    }
+    var mbArr = [lvl_mb_1, lvl_mb_2, lvl_mb_3];
+    var mbLvl = mbArr[num] != null ? mbArr[num] : -1;
+    $("#mb_lvl").html(i18nT("calc.magicTowerLvl", "Маг.башня[{n}ур]", { n: (mbLvl > -1 ? mbLvl : 0) + 1 }));
+    unitu[2].nanas_damag_all(0);
+    var damag_na_zaw = unitu[2].ataks;
+    unitu[2].ataks = 0;
+    unitu[2].nanas_damag_all(1);
+    var sredn_damag = (damag_na_zaw + unitu[2].ataks) / 2;
+    unitu[2].ataks = 0;
+    var damag = Math.round(sredn_damag * db_mb_tmp[mbLvl > -1 ? mbLvl : 0]);
     var bonus = getSpanBonus(30);
     $("#mb_damage").html("<div class='attac_img'></div>" + damag + bonus);
 
@@ -9928,58 +9895,23 @@ function se_info_mb(num) {
 function se_info_bb(num) {
 
     kalk_bonusu();
-    if (num) {
-        $("#bb_lvl").html(i18nT("calc.towerLvl", "Башня[{n}ур]", { n: lvl_bb_2 + 1 }));
-        var damag = 0;
-        switch (unitu[2].min_max) {
-            case 0:
-                {
-                    damag = db_bb_tmp[lvl_bb_2][0];
-                    break;
-                }
-            case 1:
-                {
-                    damag = db_bb_tmp[lvl_bb_2][1];
-                    break;
-                }
-            case 2:
-                {
-                    damag = Math.round(Math.floor(Math.random() * (db_bb_tmp[lvl_bb_2][1] - db_bb_tmp[lvl_bb_2][0] + 1)) + db_bb_tmp[lvl_bb_2][0]);
-                    break;
-                }
-            case 3:
-                {
-                    damag = Math.round(db_bb_tmp[lvl_bb_2][0] + db_bb_tmp[lvl_bb_2][2] / 2);
-                    break;
-                }
-        }
-    }
-    else {
-
-        $("#bb_lvl").html(i18nT("calc.towerLvl", "Башня[{n}ур]", { n: lvl_bb_1 + 1 }));
-        var damag = 0;
-        switch (unitu[2].min_max) {
-            case 0:
-                {
-                    damag = db_bb_tmp[lvl_bb_1][0];
-                    break;
-                }
-            case 1:
-                {
-                    damag = db_bb_tmp[lvl_bb_1][1];
-                    break;
-                }
-            case 2:
-                {
-                    damag = Math.round(Math.floor(Math.random() * (db_bb_tmp[lvl_bb_1][1] - db_bb_tmp[lvl_bb_1][0] + 1)) + db_bb_tmp[lvl_bb_1][0]);
-                    break;
-                }
-            case 3:
-                {
-                    damag = Math.round(db_bb_tmp[lvl_bb_1][0] + db_bb_tmp[lvl_bb_1][2] / 2);
-                    break;
-                }
-        }
+    var bbArr = [lvl_bb_1, lvl_bb_2, lvl_bb_3];
+    var bbLvl = bbArr[num] != null && bbArr[num] > -1 ? bbArr[num] : 0;
+    $("#bb_lvl").html(i18nT("calc.towerLvl", "Башня[{n}ур]", { n: bbLvl + 1 }));
+    var damag = 0;
+    switch (unitu[2].min_max) {
+        case 0:
+            damag = db_bb_tmp[bbLvl][0];
+            break;
+        case 1:
+            damag = db_bb_tmp[bbLvl][1];
+            break;
+        case 2:
+            damag = Math.round(Math.floor(Math.random() * (db_bb_tmp[bbLvl][1] - db_bb_tmp[bbLvl][0] + 1)) + db_bb_tmp[bbLvl][0]);
+            break;
+        case 3:
+            damag = Math.round(db_bb_tmp[bbLvl][0] + db_bb_tmp[bbLvl][2] / 2);
+            break;
     }
     var bonus = getSpanBonus(44, true);
     $("#bb_damage").html("<div class='attac_img'></div>" + damag + bonus);
@@ -12243,8 +12175,19 @@ if ((heroes[2].dress[7] == 48 || heroes[3].dress[7] == 48 || heroes[4].dress[7] 
         //=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 
         var big_cukl = 0;
-        mbb = [lvl_mb_1, lvl_mb_2, lvl_bb_1, lvl_bb_2];
-        damag_bb = [0, 0, 0, 0]; //кастыль для заклятие "катапульта"
+        syncTowerUi();
+        mbb = [lvl_mb_1, lvl_mb_2, lvl_mb_3, lvl_bb_1, lvl_bb_2, lvl_bb_3];
+        damag_bb = [0, 0, 0, 0, 0, 0]; //кастыль для заклятие "катапульта"
+        var mlCalcBallistaDamage = function (lvl) {
+            var bonusPct = 100 + unitu[2].bonusu[44] + db_mb_bonus[spes];
+            switch (unitu[2].min_max) {
+                case 0: return (db_bb_tmp[lvl][0] / 100) * bonusPct;
+                case 1: return (db_bb_tmp[lvl][1] / 100) * bonusPct;
+                case 2: return (db_bb_tmp[lvl][0] + random_value(db_bb_tmp[lvl][2])) / 100 * bonusPct;
+                case 3: return (((db_bb_tmp[lvl][0] / 100) * bonusPct + (db_bb_tmp[lvl][1] / 100) * bonusPct) / 2.0);
+            }
+            return 0;
+        };
         do {
 
             if (big_cukl == 0) {
@@ -12264,7 +12207,7 @@ if ((heroes[2].dress[7] == 48 || heroes[3].dress[7] == 48 || heroes[4].dress[7] 
 
             //=-=-=-=кастыль катапульта   
             //расчет среднего дамага для маг.башен
-            if (mbb[0] > -1 || mbb[1] > -1) {
+            if (mbb[0] > -1 || mbb[1] > -1 || mbb[2] > -1) {
                 unitu[2].nanas_damag_all(0);
                 damag_na_zaw = unitu[2].ataks;
                 unitu[2].ataks = 0;
@@ -12277,70 +12220,18 @@ if ((heroes[2].dress[7] == 48 || heroes[3].dress[7] == 48 || heroes[4].dress[7] 
             damag_na_atk = 0;
             //расчет дамага башен +/-бонусы +/-плавающие бонусы
             //магические
-
-            if (mbb[0] > -1) {
-                damag_bb[0] = sredn_damag * db_mb_tmp[mbb[0]];
-                if (mbb[1] > -1) {
-                    damag_bb[1] = sredn_damag * db_mb_tmp[mbb[1]];
-                }
-                //подавление дамага башен бонусами
-                damag_bb[0] = ((damag_bb[0] / 100) * (100 + unitu[2].bonusu[30]));
-                damag_bb[1] = ((damag_bb[1] / 100) * (100 + unitu[2].bonusu[30]));
+            for (var ti = 0; ti < 3; ti++) {
+                damag_bb[ti] = mbb[ti] > -1
+                    ? ((sredn_damag * db_mb_tmp[mbb[ti]]) / 100) * (100 + unitu[2].bonusu[30])
+                    : 0;
             }
-
-
             //простые
-            if (mbb[2] > -1) {
-                switch (unitu[2].min_max) {
-                    case 0:
-                        {
-                            damag_bb[2] = (db_bb_tmp[mbb[2]][0] / 100) * (100 + unitu[2].bonusu[44] + db_mb_bonus[spes]);
-                            break;
-                        }
-                    case 1:
-                        {
-                            damag_bb[2] = (db_bb_tmp[mbb[2]][1] / 100) * (100 + unitu[2].bonusu[44] + db_mb_bonus[spes]);
-                            break;
-                        }
-                    case 2:
-                        {
-                            damag_bb[2] = (db_bb_tmp[mbb[2]][0] + random_value(db_bb_tmp[mbb[2]][2])) / 100 * (100 + unitu[2].bonusu[44] + db_mb_bonus[spes]);
-                            break;
-                        }
-                    case 3:
-                        {
-                            damag_bb[2] = (((db_bb_tmp[mbb[2]][0] / 100) * (100 + unitu[2].bonusu[44] + db_mb_bonus[spes]) + (db_bb_tmp[mbb[2]][1] / 100) * (100 + unitu[2].bonusu[44] + db_mb_bonus[spes])) / 2.0);
-                            break;
-                        }
-                }
-                if (mbb[3] > -1) {
-                    switch (unitu[3].min_max) {
-                        case 0:
-                            {
-                                damag_bb[3] = (db_bb_tmp[mbb[3]][0] / 100) * (100 + unitu[2].bonusu[44] + db_mb_bonus[spes]);
-                                break;
-                            }
-                        case 1:
-                            {
-                                damag_bb[3] = (db_bb_tmp[mbb[3]][1] / 100) * (100 + unitu[2].bonusu[44] + db_mb_bonus[spes]);
-                                break;
-                            }
-                        case 2:
-                            {
-                                damag_bb[3] = (db_bb_tmp[mbb[3]][0] + random_value(db_bb_tmp[mbb[3]][2])) / 100 * (100 + unitu[2].bonusu[44] + db_mb_bonus[spes]);
-                                break;
-                            }
-                        case 3:
-                            {
-                                damag_bb[3] = (((db_bb_tmp[mbb[3]][0] / 100) * (100 + unitu[2].bonusu[44] + db_mb_bonus[spes]) + (db_bb_tmp[mbb[3]][1] / 100) * (100 + unitu[2].bonusu[44] + db_mb_bonus[spes])) / 2.0);
-                                break;
-                            }
-                    }
-                }
+            for (var bi = 3; bi < 6; bi++) {
+                damag_bb[bi] = mbb[bi] > -1 ? mlCalcBallistaDamage(mbb[bi]) : 0;
             }
             num_b_kill = 0;
             //определяем у какой башни больший урон для "катапульты"
-            for (var perem = 1; perem < 4; perem++) {
+            for (var perem = 1; perem < 6; perem++) {
                 if (damag_bb[num_b_kill] <= damag_bb[perem]) {
                     num_b_kill = perem;
                 }
@@ -12355,11 +12246,13 @@ if ((heroes[2].dress[7] == 48 || heroes[3].dress[7] == 48 || heroes[4].dress[7] 
                 heroes[0].dress[0] == 10 && teretory == 7 ||
                 heroes[1].dress[0] == 10 && teretory == 7 ||
                 heroes[6].dress[0] == 10 && teretory == 7) {
-                mbb[num_b_kill]--;
+                if (mbb[num_b_kill] > -1) {
+                    mbb[num_b_kill]--;
+                }
             }
 
             //расчет среднего дамага для маг.башен
-            if (mbb[0] > -1 || mbb[1] > -1) {
+            if (mbb[0] > -1 || mbb[1] > -1 || mbb[2] > -1) {
                 unitu[2].nanas_damag_all(0);
                 damag_na_zaw = unitu[2].ataks;
                 unitu[2].ataks = 0;
@@ -12372,63 +12265,20 @@ if ((heroes[2].dress[7] == 48 || heroes[3].dress[7] == 48 || heroes[4].dress[7] 
             damag_na_atk = 0;
             //расчет дамага башен +/-бонусы +/-плавающие бонусы
             //магические
-
-            if (mbb[0] > -1) {
-                damag_na_atk += sredn_damag * db_mb_tmp[mbb[0]];
-                if (mbb[1] > -1) {
-                    damag_na_atk += sredn_damag * db_mb_tmp[mbb[1]];
+            var magicTowerRaw = 0;
+            for (var ti2 = 0; ti2 < 3; ti2++) {
+                if (mbb[ti2] > -1) {
+                    magicTowerRaw += sredn_damag * db_mb_tmp[mbb[ti2]];
                 }
-                //подавление дамага башен бонусами
-                damag_na_atk = ((damag_na_atk / 100) * (100 + unitu[2].bonusu[30]));
+            }
+            if (magicTowerRaw > 0) {
+                damag_na_atk += ((magicTowerRaw / 100) * (100 + unitu[2].bonusu[30]));
             }
 
             //простые
-            if (mbb[2] > -1) {
-                switch (unitu[2].min_max) {
-                    case 0:
-                        {
-                            damag_na_atk += (db_bb_tmp[mbb[2]][0] / 100) * (100 + unitu[2].bonusu[44] + db_mb_bonus[spes]);
-                            break;
-                        }
-                    case 1:
-                        {
-                            damag_na_atk += (db_bb_tmp[mbb[2]][1] / 100) * (100 + unitu[2].bonusu[44] + db_mb_bonus[spes]);
-                            break;
-                        }
-                    case 2:
-                        {
-                            damag_na_atk += (db_bb_tmp[mbb[2]][0] + random_value(db_bb_tmp[mbb[2]][2])) / 100 * (100 + unitu[2].bonusu[44] + db_mb_bonus[spes]);
-                            break;
-                        }
-                    case 3:
-                        {
-                            damag_na_atk += (((db_bb_tmpdb_bb_tmp[mbb[2]][0] / 100) * (100 + unitu[2].bonusu[44] + db_mb_bonus[spes]) + (db_bb_tmp[mbb[2]][1] / 100) * (100 + unitu[2].bonusu[44] + db_mb_bonus[spes])) / 2.0);
-                            break;
-                        }
-                }
-                if (mbb[3] > -1) {
-                    switch (unitu[3].min_max) {
-                        case 0:
-                            {
-                                damag_na_atk += (db_bb_tmp[mbb[3]][0] / 100) * (100 + unitu[2].bonusu[44] + db_mb_bonus[spes]);
-                                break;
-                            }
-                        case 1:
-                            {
-                                damag_na_atk += (db_bb_tmp[mbb[3]][1] / 100) * (100 + unitu[2].bonusu[44] + db_mb_bonus[spes]);
-                                break;
-                            }
-                        case 2:
-                            {
-                                damag_na_atk += (db_bb_tmp[mbb[3]][0] + random_value(db_bb_tmp[mbb[3]][2])) / 100 * (100 + unitu[2].bonusu[44] + db_mb_bonus[spes]);
-                                break;
-                            }
-                        case 3:
-                            {
-                                damag_na_atk += (((db_bb_tmp[mbb[3]][0] / 100) * (100 + unitu[2].bonusu[44] + db_mb_bonus[spes]) + (db_bb_tmp[mbb[3]][1] / 100) * (100 + unitu[2].bonusu[44] + db_mb_bonus[spes])) / 2.0);
-                                break;
-                            }
-                    }
+            for (var bi2 = 3; bi2 < 6; bi2++) {
+                if (mbb[bi2] > -1) {
+                    damag_na_atk += mlCalcBallistaDamage(mbb[bi2]);
                 }
             }
 

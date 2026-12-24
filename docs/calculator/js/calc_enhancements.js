@@ -83,8 +83,10 @@
       limit_b: typeof window.limit_b === "number" ? window.limit_b : 0,
       lvl_mb_1: typeof window.lvl_mb_1 === "number" ? window.lvl_mb_1 : -1,
       lvl_mb_2: typeof window.lvl_mb_2 === "number" ? window.lvl_mb_2 : -1,
+      lvl_mb_3: typeof window.lvl_mb_3 === "number" ? window.lvl_mb_3 : -1,
       lvl_bb_1: typeof window.lvl_bb_1 === "number" ? window.lvl_bb_1 : -1,
       lvl_bb_2: typeof window.lvl_bb_2 === "number" ? window.lvl_bb_2 : -1,
+      lvl_bb_3: typeof window.lvl_bb_3 === "number" ? window.lvl_bb_3 : -1,
       kol_vo_yb: Array.isArray(window.kol_vo_yb) ? clone(window.kol_vo_yb) : [0, 0, 0, 0, 0, 0, 0, 0],
       type_raz_: typeof window.type_raz_ === "number" ? window.type_raz_ : 0,
       num_volna: typeof window.num_volna === "number" ? window.num_volna : 0,
@@ -175,7 +177,7 @@
     }
 
     var env = data.env || {};
-    var scalarKeys = ["spes", "max_z", "teretory", "limit_b", "lvl_mb_1", "lvl_mb_2", "lvl_bb_1", "lvl_bb_2", "type_raz_", "num_volna", "ficha_ruinu", "othero", "kz", "gate_lvl", "type_server"];
+    var scalarKeys = ["spes", "max_z", "teretory", "limit_b", "lvl_mb_1", "lvl_mb_2", "lvl_mb_3", "lvl_bb_1", "lvl_bb_2", "lvl_bb_3", "type_raz_", "num_volna", "ficha_ruinu", "othero", "kz", "gate_lvl", "type_server"];
     for (var k = 0; k < scalarKeys.length; k++) {
       var key = scalarKeys[k];
       if (env[key] !== undefined) window[key] = env[key];
@@ -294,6 +296,10 @@
           }
         }
       }
+    }
+
+    if (typeof window.syncTowerUi === "function") {
+      try { window.syncTowerUi(); } catch (_) {}
     }
 
     if (window.MLKalkAncientRunes && typeof window.MLKalkAncientRunes.inject === "function") {
@@ -1037,6 +1043,9 @@
     injectSetFilters();
     injectItemSearches();
     injectRunePresets();
+    if (typeof window.syncTowerUi === "function") {
+      try { window.syncTowerUi(); } catch (_) {}
+    }
   }
 
   if (document.readyState === "loading") {

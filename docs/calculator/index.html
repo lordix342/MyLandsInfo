@@ -8,10 +8,10 @@
   <meta name="keywords" content="" />
 
   <title>...</title>
-  <link rel="stylesheet" href="css/kalkb.css?522">
-  <script type="text/javascript" src="../i18n.js?12"></script>
+  <link rel="stylesheet" href="css/kalkb.css?523">
+  <script type="text/javascript" src="../i18n.js?13"></script>
   <script type="text/javascript" src="js/db20.js?503"></script>
-  <script type="text/javascript" src="js/js20.js?514"></script>
+  <script type="text/javascript" src="js/js20.js?515"></script>
   <script type="text/javascript" src="js/jquery.js"></script>
   <script type="text/javascript" src="js/json.js"></script>
 
@@ -125,6 +125,7 @@
         </select>
       </div>
       <div id="bashni">
+        <span id="tower_limit_badge" class="ml-tower-limit">0/2</span>
         <div id="mb_add" onClick="mb_add()">
           Маг. башня <div class="plus"></div>
         </div>
@@ -160,11 +161,34 @@
                 </div>
               </td>
               <td>
+                <div id="plas_mb2" onClick="mb_add_3()">
+                  <div class="plus"></div>
+                </div>
                 <div class="_wq">
                   <div class="_w" onClick="mb2_lvl_w()"></div>
                   <div class="_q" onClick="mb2_lvl_q()"></div>
                 </div>
                 <div id="del_mb2" onClick="del_mb_2()">
+                  <div class='mines'></div>
+                </div>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div id="mb3" class="myb">
+          <table>
+            <tr>
+              <td>
+                <div class="mb_img" onmouseover="se_info_mb(2)" onmouseout="none_info_yb('info_mb')">
+                  <span class="num_for_y" id="mb3_img">1</span>
+                </div>
+              </td>
+              <td>
+                <div class="_wq">
+                  <div class="_w" onClick="mb3_lvl_w()"></div>
+                  <div class="_q" onClick="mb3_lvl_q()"></div>
+                </div>
+                <div id="del_mb3" onClick="del_mb_3()">
                   <div class='mines'></div>
                 </div>
               </td>
@@ -206,11 +230,34 @@
                 </div>
               </td>
               <td>
+                <div id="plas_bb2" onClick="bb_add_3()">
+                  <div class="plus"></div>
+                </div>
                 <div class="_wq">
                   <div class="_w" onClick="bb2_lvl_w()"></div>
                   <div class="_q" onClick="bb2_lvl_q()"></div>
                 </div>
                 <div id="del_bb2" onClick="del_bb_2()">
+                  <div class='mines'></div>
+                </div>
+              </td>
+            </tr>
+          </table>
+        </div>
+        <div id="bb3" class="myb">
+          <table>
+            <tr>
+              <td>
+                <div class="bb_img" onmouseover="se_info_bb(2)" onmouseout="none_info_yb('info_bb')">
+                  <span class="num_for_y" id="bb3_img">1</span>
+                </div>
+              </td>
+              <td>
+                <div class="_wq">
+                  <div class="_w" onClick="bb3_lvl_w()"></div>
+                  <div class="_q" onClick="bb3_lvl_q()"></div>
+                </div>
+                <div id="del_bb3" onClick="del_bb_3()">
                   <div class='mines'></div>
                 </div>
               </td>
@@ -318,7 +365,7 @@
 <script src="js/army_template.js?9"></script>
 <script src="js/lvl45_sets.js?20"></script>
 <script src="js/ancient_runes.js?2"></script>
-<script src="js/calc_enhancements.js?6"></script>
+<script src="js/calc_enhancements.js?7"></script>
 <div class="type_server" style="margin-left: 30px;">
     Тип сервера:
     <input type="radio" name="servak" id="servak-1" value="1" checked="checked"><label for="servak-1">
