@@ -340,6 +340,48 @@
       cursor: not-allowed;
     }
 
+    .step0-box {
+      border: 1px solid #d4a017;
+      background: linear-gradient(180deg, #fff8dc, #ffefc2);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+    }
+    .step0-box-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #854d0e;
+    }
+    .step0-box-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .step0-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #fffdf7;
+      border: 1px solid rgba(180, 130, 30, 0.45);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .step0-pill b {
+      color: #713f12;
+      font-weight: 800;
+    }
+    .step0-pill b.is-enemy { color: #991b1b; }
+
     /* Branch A / B / C cards */
     .branches {
       display: grid;
@@ -822,6 +864,50 @@
         }
       };
 
+      // Step 0 (base Perfect artifact) bonuses by slot and artifact level 1..5 (verified from artifacts_data.js)
+      var STEP0_BONUSES = {
+        0: [
+          { stat: "tower_attack", target: "self", unit: "%", vals: [25, 50, 100, 150, 200] },
+          { stat: "mission_mgmt", target: "self_global", unit: "", vals: [1, 3, 5, 9, 15] }
+        ],
+        1: [
+          { stat: "ruin_magic_item", target: "self", unit: "%", vals: [25, 50, 100, 150, 200] }
+        ],
+        4: [
+          { stat: "fort_kill_eff", target: "self", unit: "%", vals: [50, 100, 150, 200, 300] },
+          { stat: "troop_health", target: "self", unit: "%", vals: [3, 6, 9, 12, 15] }
+        ],
+        5: [
+          { stat: "hero_bag", target: "self", unit: "", vals: [3, 6, 9, 12, 15] }
+        ],
+        6: [
+          { stat: "incoming_attack_time", target: "self", unit: "%", vals: [5, 10, 15, 20, 30] }
+        ],
+        2: [
+          { stat: "magic_tower_attack", target: "self", unit: "%", vals: [5, 10, 15, 20, 25] }
+        ],
+        7: [
+          { stat: "hero_xp", target: "monsters", unit: "%", vals: [50, 100, 150, 200, 300] }
+        ],
+        3: [
+          { stat: "merc_attack", target: "enemy", unit: "%", vals: [-3, -6, -9, -12, -15] },
+          { stat: "max_defense_cap", target: "self", unit: "", vals: [1, 2, 3, 4, 5] }
+        ],
+        8: [
+          { stat: "troop_attack", target: "self", unit: "%", vals: [3, 6, 9, 12, 15] }
+        ],
+        9: [
+          { stat: "magic_tower_attack", target: "enemy", unit: "%", vals: [-3, -6, -9, -12, -15] }
+        ],
+        11: [
+          { stat: "espionage", target: "self_global", unit: "", vals: [1, 2, 3, 4, 5] },
+          { stat: "observation", target: "self_global", unit: "", vals: [1, 2, 3, 4, 5] }
+        ],
+        10: [
+          { stat: "troop_defense", target: "self", unit: "", vals: [3, 6, 9, 12, 15] }
+        ]
+      };
+
       // Paperdoll order matching runes.html / calculator
       var SLOT_ORDER = [0, 1, 4, 5, 6, 2, 7, 3, 8, 9, 11, 10];
       var SLOT_I18N_KEY = {
@@ -952,7 +1038,9 @@
           colCrystals: "Кристали",
           xLvl: "× рів.",
           sameLvlNote: "Артефактів того ж рівня: 2 · Сувоїв того ж рівня: 1",
-          pickBranchNote: "Активна лише одна гілка (A/B/C) на вибраному рівні вдосконалення (I–III).",
+          pickBranchNote: "Активна лише одна гілка (A/B/C) на вибраному рівні вдосконалення (I–III). Базовий бонус кроку 0 діє завжди.",
+          step0BonusTitle: "Базовий бонус досконалого (крок 0)",
+          refStep0Bonuses: "Бонуси досконалого артефакту (крок 0) по слотах і рівнях 1–5",
           targets: {
             self: "собі",
             self_global: "собі глобально",
@@ -985,7 +1073,12 @@
             magic_tower_attack: "Атака магічних веж",
             max_mana: "Максимальна мана",
             ruin_loot: "Отримувані ресурси при грабунку",
-            slaves_capture: "Захоплення рабів у резервацію клану"
+            slaves_capture: "Захоплення рабів у резервацію клану",
+            tower_attack: "Атака веж",
+            fort_kill_eff: "Ефективність знищення військ на укріпленнях",
+            merc_attack: "Атака найманців",
+            espionage: "Параметр науки «Шпигунство»",
+            observation: "Параметр науки «Спостереження»"
           },
           crystals: {
             emerald: "Смарагдовий кристал",
@@ -1048,7 +1141,9 @@
           colCrystals: "Кристаллы",
           xLvl: "× ур.",
           sameLvlNote: "Артефактов того же уровня: 2 · Свитков того же уровня: 1",
-          pickBranchNote: "Активна только одна ветка (A/B/C) на выбранном уровне усовершенствования (I–III).",
+          pickBranchNote: "Активна только одна ветка (A/B/C) на выбранном уровне усовершенствования (I–III). Базовый бонус ступени 0 действует всегда.",
+          step0BonusTitle: "Базовый бонус совершенного (ступень 0)",
+          refStep0Bonuses: "Бонусы совершенного артефакта (ступень 0) по слотам и уровням 1–5",
           targets: {
             self: "себе",
             self_global: "себе глобально",
@@ -1081,7 +1176,12 @@
             magic_tower_attack: "Атака магических башен",
             max_mana: "Максимальная мана",
             ruin_loot: "Получаемые ресурсы при грабеже",
-            slaves_capture: "Захват рабов в резервацию клана"
+            slaves_capture: "Захват рабов в резервацию клана",
+            tower_attack: "Атака башен",
+            fort_kill_eff: "Эффективность уничтожения войск на укреплениях",
+            merc_attack: "Атака наёмников",
+            espionage: "Параметр науки «Шпионаж»",
+            observation: "Параметр науки «Наблюдение»"
           },
           crystals: {
             emerald: "Изумрудный кристалл",
@@ -1144,7 +1244,9 @@
           colCrystals: "Crystals",
           xLvl: "× lvl",
           sameLvlNote: "Same-level artifacts: 2 · Same-level scrolls: 1",
-          pickBranchNote: "Only the chosen branch (A/B/C) is active at its improvement level (I–III).",
+          pickBranchNote: "Only the chosen branch (A/B/C) is active at its improvement level (I–III). The step 0 base bonus always applies.",
+          step0BonusTitle: "Perfect base bonus (step 0)",
+          refStep0Bonuses: "Perfect artifact bonuses (step 0) by slot and level 1–5",
           targets: {
             self: "self",
             self_global: "self global",
@@ -1177,7 +1279,12 @@
             magic_tower_attack: "Magic tower attack",
             max_mana: "Maximum mana",
             ruin_loot: "Resources looted",
-            slaves_capture: "Slaves captured to clan"
+            slaves_capture: "Slaves captured to clan",
+            tower_attack: "Tower attack",
+            fort_kill_eff: "Troop kill efficiency on fortifications",
+            merc_attack: "Mercenary attack",
+            espionage: "“Espionage” science parameter",
+            observation: "“Observation” science parameter"
           },
           crystals: {
             emerald: "Emerald crystal",
@@ -1473,6 +1580,22 @@
           costHtml = '<div class="cost-sections">' + boxes.join("") + '</div>';
         }
 
+        var step0Items = (STEP0_BONUSES[id] || []).map(function (b) {
+          var v = b.vals[cfg.lvl - 1];
+          var cls = b.target === "enemy" ? "is-enemy" : "";
+          return '<span class="step0-pill">' +
+            '<b class="' + cls + '">' + fmtVal(v, b.unit) + '</b> ' +
+            '<span>' + escapeHtml(t.stats[b.stat]) + '</span> ' +
+            '<span class="target-tag ' + targetClass(b.target) + '">' + escapeHtml(t.targets[b.target]) + '</span>' +
+          '</span>';
+        }).join("");
+        var step0BoxHtml = step0Items
+          ? '<div class="step0-box">' +
+              '<span class="step0-box-title">' + escapeHtml(t.step0BonusTitle) + ' · ' + escapeHtml(t.lvlShort + ' ' + cfg.lvl) + '</span>' +
+              '<div class="step0-box-items">' + step0Items + '</div>' +
+            '</div>'
+          : '';
+
         container.innerHTML =
           '<div class="slot-head">' +
             '<h2>' + escapeHtml(slotName(id)) + '</h2>' +
@@ -1483,6 +1606,7 @@
             '<div class="ctrl-group"><span class="ctrl-label">' + escapeHtml(t.fromTier) + '</span><div class="seg">' + fromBtns + '</div></div>' +
             '<div class="ctrl-group"><span class="ctrl-label">' + escapeHtml(t.toTier) + '</span><div class="seg">' + toBtns + '</div></div>' +
           '</div>' +
+          step0BoxHtml +
           '<div class="branches">' + branchCards + '</div>' +
           '<h4 style="margin:0 0 7px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.03em;">' + escapeHtml(t.costSlot) + '</h4>' +
           costHtml +
@@ -1529,6 +1653,19 @@
           var cfg = state.slots[id];
           if (!cfg) return;
           configuredCount++;
+          // Always include Step 0 (Perfect artifact) base bonuses for configured slots (to >= 0)
+          if (cfg.to >= 0) {
+            (STEP0_BONUSES[id] || []).forEach(function (b) {
+              var skey = b.stat + "|" + b.target + "|" + b.unit;
+              var sval = b.vals[cfg.lvl - 1];
+              if (!bonusMap[skey]) {
+                bonusMap[skey] = { stat: b.stat, target: b.target, unit: b.unit, amount: 0, count: 0 };
+                bonusOrder.push(skey);
+              }
+              bonusMap[skey].amount += sval;
+              bonusMap[skey].count++;
+            });
+          }
           if (cfg.to >= 1) {
             var def = SLOT_BRANCHES[id][cfg.branch];
             var key = def.stat + "|" + def.target + "|" + def.unit;
@@ -1649,7 +1786,18 @@
           return '<tr><td class="left"><b>' + t.lvlShort + ' ' + lv + '</b></td>' + cells + '<td style="background:#f5e6c4;">' + miniCrystals(total, UP_CRYSTALS) + '</td></tr>';
         }).join("");
 
-        // 4) Step 0 costs
+        // 4) Step 0 bonuses & costs
+        var s0BonusRows = SLOT_ORDER.map(function (id) {
+          var list = STEP0_BONUSES[id] || [];
+          var cells = [0, 1, 2, 3, 4].map(function (idx) {
+            return '<td>' + list.map(function (b) { return fmtVal(b.vals[idx], b.unit); }).join(" / ") + '</td>';
+          }).join("");
+          var effDesc = list.map(function (b) {
+            return escapeHtml(t.stats[b.stat]) + ' <span class="target-tag ' + targetClass(b.target) + '">' + escapeHtml(t.targets[b.target]) + '</span>';
+          }).join('<br/>');
+          return '<tr><td class="left"><b>' + escapeHtml(slotName(id)) + '</b></td><td class="left">' + effDesc + '</td>' + cells + '</tr>';
+        }).join("");
+
         var s0Rows = [1, 2, 3, 4, 5].map(function (lv) {
           return '<tr><td class="left"><b>' + t.lvlShort + ' ' + lv + '</b></td><td>' + miniCrystals(STEP0_COSTS[lv].crystals, BASE_CRYSTALS) + '</td></tr>';
         }).join("");
@@ -1670,6 +1818,9 @@
           '<div><h3>' + escapeHtml(t.refUpCrystals) + '</h3>' +
             '<table class="ref-table"><thead><tr><th class="left"></th><th>I</th><th>II</th><th>III</th><th>Σ I–III</th></tr></thead><tbody>' + upRows + '</tbody></table>' +
             legend(UP_CRYSTALS) +
+          '</div>' +
+          '<div><h3>' + escapeHtml(t.refStep0Bonuses) + '</h3>' +
+            '<table class="ref-table"><thead><tr><th class="left">' + escapeHtml(t.colSlot) + '</th><th class="left">' + escapeHtml(t.colEffect) + '</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody>' + s0BonusRows + '</tbody></table>' +
           '</div>' +
           '<div><h3>' + escapeHtml(t.refStep0) + '</h3>' +
             '<table class="ref-table"><thead><tr><th class="left"></th><th>' + escapeHtml(t.colCrystals) + '</th></tr></thead><tbody>' + s0Rows + '</tbody></table>' +
