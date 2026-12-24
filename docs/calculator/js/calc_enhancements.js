@@ -489,8 +489,8 @@
     { key: "rad",   idx: 4, regIcon: "r",  ancIcon: "rp",  ancBonus: "+6% HP (all)" },
     { key: "tyr",   idx: 5, regIcon: "t",  ancIcon: "tp",  ancBonus: "-6% atk (monsters)" },
     { key: "gifu",  idx: 6, regIcon: "x",  ancIcon: "xp",  ancBonus: "+4% atk (all)" },
-    { key: "hegl",  idx: 7, regIcon: "h",  ancIcon: "hp",  ancBonus: "-4% atk (enemy)" },
-    { key: "yar",   idx: 8, regIcon: "ia", ancIcon: "iap", ancBonus: "-3% mission time" }
+    { key: "yar",   idx: 8, regIcon: "ia", ancIcon: "iap", ancBonus: "-3% mission time" },
+    { key: "hegl",  idx: 7, regIcon: "h",  ancIcon: "hp",  ancBonus: "-4% atk (enemy)" }
   ];
   var RUNE_ICON_BASE = "../wp-content/assets/shared/artifacts/rune/";
 
@@ -692,11 +692,15 @@
     var panel = document.getElementById("select_rynu_" + slot + "_" + heroIdx);
     if (!panel) return;
 
-    // Sync ancient inputs
+    // Sync ancient inputs and active stone glow
     var inputs = panel.querySelectorAll(".ml-anc-count");
     for (var i = 0; i < inputs.length; i++) {
       var idx = Number(inputs[i].getAttribute("data-inp"));
-      inputs[i].value = String(anc[idx] || 0);
+      var val = anc[idx] || 0;
+      inputs[i].value = String(val);
+      if (inputs[i].parentNode && inputs[i].parentNode.classList) {
+        inputs[i].parentNode.classList.toggle("is-active", val > 0);
+      }
     }
 
     // Build visual status summary
@@ -817,10 +821,12 @@
 
     var row = document.createElement("div");
     row.className = "ml-anc-row";
-    RUNE_META.forEach(function (meta) {
+    RUNE_META.forEach(function (meta, pos) {
+      if (pos > 0) row.appendChild(document.createTextNode(" "));
       var blk = document.createElement("span");
       blk.className = "ml-anc-block";
       var img = document.createElement("img");
+      img.className = "ml-anc-img";
       img.src = RUNE_ICON_BASE + meta.ancIcon + ".png";
       img.alt = "★" + meta.key;
       img.title = "★ " + ((window.MLI18N && MLI18N.t) ? MLI18N.t("rune." + meta.key) : meta.key) + ": " + meta.ancBonus;

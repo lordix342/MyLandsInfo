@@ -5296,49 +5296,48 @@ p {
 }
 
 .ml-anc-section {
-  margin: 6px 4px 4px;
-  padding: 4px;
-  border-top: 1px dashed rgba(109, 40, 217, 0.45);
-  background: rgba(109, 40, 217, 0.06);
-  border-radius: 4px;
+  margin: 4px 0 6px;
+  padding: 6px 0 2px;
+  border-top: 1px dashed rgba(109, 40, 217, 0.35);
+  background: rgba(109, 40, 217, 0.04);
 }
 
 .ml-anc-title {
   font-size: 11px;
   font-weight: 700;
   color: #5b21b6;
-  margin: 0 0 4px 4px;
+  margin: 0 0 2px 6px;
 }
 
 .ml-anc-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
+  display: block;
 }
 
 .ml-anc-block {
   width: 54px;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
+  display: inline-block;
+  margin: 4px;
+  vertical-align: top;
 }
 
-.ml-anc-block img {
-  width: 34px;
-  height: 36px;
-  object-fit: contain;
+.ml-anc-block .ml-anc-img {
+  width: 54px;
+  height: 58px;
+  display: block;
+  object-fit: none;
+  object-position: center;
+  filter: grayscale(1) saturate(0) brightness(1.02) contrast(0.92);
+  opacity: 0.92;
+  transition: filter 0.15s ease, opacity 0.15s ease;
+}
+
+.ml-anc-block.is-active .ml-anc-img {
+  filter: none;
+  opacity: 1;
 }
 
 .ml-anc-count {
-  width: 48px;
-  margin: 0 !important;
-  text-align: center;
-  font-size: 11px;
-  border: 1px solid #7c3aed;
-  border-radius: 3px;
-  background: #faf5ff;
-  color: #3b0764;
+  width: 54px;
 }
 
 .ml-calc-toast {
