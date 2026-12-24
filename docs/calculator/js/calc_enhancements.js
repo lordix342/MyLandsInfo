@@ -136,6 +136,7 @@
         rynu: clone(h.rynu || []),
         rynu_ancient: clone(h.rynu_ancient || Array(12).fill(0)),
         rynu_anc: clone(h.rynu_anc || Array.from({ length: 12 }, function () { return [0, 0, 0, 0, 0, 0, 0, 0, 0]; })),
+        perf_imp: clone(h.perf_imp || Array.from({ length: 12 }, function () { return { branch: "", tier: 0 }; })),
         efects_change: clone(h.efects_change || []),
         magick: clone(h.magick || [])
       } : null);
@@ -274,6 +275,7 @@
         if (Array.isArray(hData.rynu)) h.rynu = clone(hData.rynu);
         h.rynu_ancient = Array.isArray(hData.rynu_ancient) ? clone(hData.rynu_ancient) : Array(12).fill(0);
         h.rynu_anc = Array.isArray(hData.rynu_anc) ? clone(hData.rynu_anc) : Array.from({ length: 12 }, function () { return [0, 0, 0, 0, 0, 0, 0, 0, 0]; });
+        h.perf_imp = Array.isArray(hData.perf_imp) ? clone(hData.perf_imp) : Array.from({ length: 12 }, function () { return { branch: "", tier: 0 }; });
         if (Array.isArray(hData.efects_change)) h.efects_change = clone(hData.efects_change);
         if (Array.isArray(hData.magick)) h.magick = clone(hData.magick);
 
@@ -304,6 +306,9 @@
 
     if (window.MLKalkAncientRunes && typeof window.MLKalkAncientRunes.inject === "function") {
       try { window.MLKalkAncientRunes.inject(); } catch (_) {}
+    }
+    if (window.MLKalkPerfectImp && typeof window.MLKalkPerfectImp.inject === "function") {
+      try { window.MLKalkPerfectImp.inject(); } catch (_) {}
     }
 
     var beginBtn = document.getElementById("begin");

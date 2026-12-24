@@ -588,6 +588,193 @@ body {
     color: #166534;
     border-color: #16a34a;
   }
+
+.perf_imp_btn {
+    position: absolute;
+    top: 17px;
+    right: 0;
+    min-width: 16px;
+    height: 15px;
+    padding: 0 2px;
+    box-sizing: border-box;
+    cursor: pointer;
+    font: 700 9px/15px sans-serif;
+    text-align: center;
+    border-radius: 2px;
+    color: #d6c297;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 4;
+    user-select: none;
+  }
+
+.perf_imp_btn:hover {
+    color: #fff;
+    box-shadow: 0 0 0 1px #f4d27a;
+  }
+
+.perf_imp_btn.is-active {
+    color: #fff;
+    min-width: 19px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.65);
+  }
+.perf_imp_btn.br-A { background: #0369a1; }
+.perf_imp_btn.br-B { background: #15803d; }
+.perf_imp_btn.br-C { background: #6d28d9; }
+
+.ml-perf-popover {
+    position: absolute;
+    z-index: 9990;
+    width: 274px;
+    max-width: calc(100vw - 16px);
+    background: #f8e9c8;
+    border: 2px solid #8f6e33;
+    border-radius: 8px;
+    padding: 9px 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    color: #2f2413;
+    font: 12px/1.35 Arial, sans-serif;
+    box-sizing: border-box;
+  }
+
+.ml-pp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+
+.ml-pp-close {
+    border: 0;
+    background: transparent;
+    color: #5b451f;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+  }
+
+.ml-pp-lvl {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #e9d3a3;
+    border: 1px solid #b38f50;
+    font-size: 10px;
+    font-weight: 700;
+  }
+.ml-pp-lvl.is-empty {
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+.ml-pp-warn {
+    font-size: 10px;
+    color: #92400e;
+    background: #fef3c7;
+    border: 1px solid #f59e0b;
+    border-radius: 5px;
+    padding: 4px 6px;
+    margin-bottom: 6px;
+  }
+
+.ml-pp-tiers {
+    display: flex;
+    border: 1px solid #b38f50;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fff4de;
+    margin-bottom: 7px;
+  }
+
+.ml-pp-tier {
+    flex: 1 1 0;
+    border: 0;
+    border-right: 1px solid rgba(179, 143, 80, 0.45);
+    background: transparent;
+    padding: 5px 4px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #2f2413;
+    cursor: pointer;
+  }
+.ml-pp-tier:last-child { border-right: 0; }
+.ml-pp-tier.is-active {
+    background: #b38f50;
+    color: #fff;
+  }
+
+.ml-pp-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+.ml-pp-card {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-align: left;
+    padding: 6px 8px;
+    border: 1px solid rgba(179, 143, 80, 0.6);
+    border-radius: 6px;
+    background: #fffaf0;
+    color: #2f2413;
+    cursor: pointer;
+  }
+.ml-pp-card:hover { border-color: #d4a017; }
+.ml-pp-card.is-selected {
+    border: 2px solid #d4a017;
+    background: #fff2c6;
+  }
+
+.ml-pp-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+.ml-pp-br {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 999px;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+  }
+.ml-pp-br.br-A { background: #0369a1; }
+.ml-pp-br.br-B { background: #15803d; }
+.ml-pp-br.br-C { background: #6d28d9; }
+
+.ml-pp-tag {
+    font-size: 10px;
+    padding: 1px 5px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+.ml-pp-tag.is-combat { background: #dcfce7; color: #166534; }
+.ml-pp-tag.is-off { background: #e5e7eb; color: #4b5563; }
+
+.ml-pp-stat { font-size: 11px; font-weight: 700; }
+.ml-pp-val { font-size: 12px; color: #5c3d0c; }
+
+.ml-pp-foot {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 6px;
+  }
+
+.ml-pp-clear {
+    border: 1px solid #b38f50;
+    background: #fff4de;
+    color: #991b1b;
+    padding: 3px 9px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
   
   #profa_rem {
     width: 95px;

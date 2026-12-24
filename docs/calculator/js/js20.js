@@ -2658,6 +2658,7 @@ function Heroes(numb) {
     this.dress_old = Array(12).fill(0);//одежда [номер одежды, какой комплект]
     this.rynu_ancient = Array(12).fill(0);//древние руны на слоте
     this.rynu_anc = Array.from({ length: 12 }, function () { return [0, 0, 0, 0, 0, 0, 0, 0, 0]; });//количество античных рун по типам
+    this.perf_imp = Array.from({ length: 12 }, function () { return { branch: "", tier: 0 }; });//усовершенствования совершенных артефактов
     this.rynu =  //[номер шмотки][
         // [фео, ур, торн, ио, рад, тир, гифу, хегль,йар]
         // [ужас, Атака войск противника, Своя атака, Атака маг башен противника, здоровье противника, свое здоровье, защита своих, предел максимальной защиты ]
@@ -2732,6 +2733,12 @@ Heroes.prototype.rewrite = function (old) {
     }
     else {
         this.rynu_anc = old.rynu_anc;
+    }
+    if (old.perf_imp == undefined) {
+        this.perf_imp = Array.from({ length: 12 }, function () { return { branch: "", tier: 0 }; });
+    }
+    else {
+        this.perf_imp = old.perf_imp;
     }
 
     if (old.rynu == undefined) {
@@ -2889,6 +2896,7 @@ Heroes.prototype.cleen = function () {
     this.dress_old = Array(12).fill(0);//одежда [номер одежды, какой комплект]
     this.rynu_ancient = Array(12).fill(0);
     this.rynu_anc = Array.from({ length: 12 }, function () { return [0, 0, 0, 0, 0, 0, 0, 0, 0]; });
+    this.perf_imp = Array.from({ length: 12 }, function () { return { branch: "", tier: 0 }; });
 
     this.rynu =  //[номер шмотки][
         // [фео, ур, торн, ио, рад, тир, гифу, хегль,йар]
@@ -4163,6 +4171,9 @@ Heroes.prototype.to_dress_one = function (num_dress, num) {
         }
 
         set_rynu_by_info(this.number, num_dress);
+        if (window.MLKalkPerfectImp && typeof window.MLKalkPerfectImp.syncSlot === "function") {
+            window.MLKalkPerfectImp.syncSlot(this.number, num_dress);
+        }
 
 
  
@@ -4241,9 +4252,15 @@ Heroes.prototype.no_dress = function (num_dress, num) {
     if (this.rynu_anc) {
         this.rynu_anc[num_dress] = [0, 0, 0, 0, 0, 0, 0, 0, 0];
     }
+    if (this.perf_imp) {
+        this.perf_imp[num_dress] = { branch: "", tier: 0 };
+    }
     var ancientBtn = $("#ancient_rune_" + num_dress + "_" + this.number);
     ancientBtn.addClass("ancient_rune").removeClass("ancient_rune_vkl");
     set_rynu_by_info(this.number, num_dress);
+    if (window.MLKalkPerfectImp && typeof window.MLKalkPerfectImp.syncSlot === "function") {
+        window.MLKalkPerfectImp.syncSlot(this.number, num_dress);
+    }
 
 }
 
@@ -9429,7 +9446,9 @@ if (komplekt47_5 == 3) {
                 }
             }
 
-            
+            if (typeof window.mlApplyPerfectImprovements === "function") {
+                window.mlApplyPerfectImprovements(i, tmpBonus, tmpBonusSouz, tmpBonusVrag);
+            }
         }
 
 
