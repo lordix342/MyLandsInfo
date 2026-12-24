@@ -5199,27 +5199,43 @@ p {
 }
 
 .ml-item-search-bar {
-  position: absolute;
-  bottom: 8px;
-  left: 192px;
-  width: 240px;
+  position: absolute !important;
+  bottom: 10px !important;
+  left: 196px !important;
+  width: 240px !important;
+  height: 28px !important;
+  display: block !important;
   z-index: 6;
   background: transparent;
   padding: 0;
   border: 0;
+  margin: 0;
 }
 
 .ml-item-search-bar .ml-item-search {
-  height: 26px;
+  width: 100% !important;
+  height: 28px !important;
+  box-sizing: border-box;
   font-size: 12px;
-  padding: 2px 8px;
+  padding: 3px 10px;
+  margin: 0;
   background: #fffdf7;
+  border: 1px solid #9f7c40;
+  border-radius: 5px;
+  color: #2f2413;
+  outline: none;
+}
+
+.ml-item-search-bar .ml-item-search:focus {
+  border-color: #6b4e1e;
+  box-shadow: 0 0 0 2px rgba(212, 160, 23, 0.25);
 }
 
 .ml-rune-preset-bar {
-  padding: 4px 6px 2px;
-  border-bottom: 1px solid rgba(179, 143, 80, 0.4);
+  padding: 5px 6px 4px;
+  border-bottom: 1px solid rgba(179, 143, 80, 0.45);
   margin-bottom: 4px;
+  background: rgba(255, 244, 222, 0.65);
 }
 
 .ml-rune-preset-select {
@@ -5227,6 +5243,102 @@ p {
   box-sizing: border-box;
   font-size: 11px;
   max-width: 100%;
+}
+
+.ml-rune-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #2f2413;
+}
+
+.ml-rune-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.ml-rune-badge.is-normal {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.ml-rune-badge.is-ancient {
+  background: #6d28d9;
+  color: #fff;
+}
+
+.ml-rune-badge.is-hybrid {
+  background: linear-gradient(90deg, #0369a1 0%, #6d28d9 100%);
+  color: #fff;
+}
+
+.ml-rune-status-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(179, 143, 80, 0.35);
+}
+
+.ml-rune-status-item img {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+}
+
+.ml-anc-section {
+  margin: 6px 4px 4px;
+  padding: 4px;
+  border-top: 1px dashed rgba(109, 40, 217, 0.45);
+  background: rgba(109, 40, 217, 0.06);
+  border-radius: 4px;
+}
+
+.ml-anc-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #5b21b6;
+  margin: 0 0 4px 4px;
+}
+
+.ml-anc-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ml-anc-block {
+  width: 54px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.ml-anc-block img {
+  width: 34px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.ml-anc-count {
+  width: 48px;
+  margin: 0 !important;
+  text-align: center;
+  font-size: 11px;
+  border: 1px solid #7c3aed;
+  border-radius: 3px;
+  background: #faf5ff;
+  color: #3b0764;
 }
 
 .ml-calc-toast {

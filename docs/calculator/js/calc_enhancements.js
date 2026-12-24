@@ -24,7 +24,6 @@
       "calc.runePresetGroupAncient": "Ancient",
       "calc.runePresetGroupHybrid": "Hybrid",
       "calc.runePresetHint": "Rune word preset",
-      "calc.hybridNote": "Hybrid word: mixed regular & ancient runes (slot flag set by majority).",
       "calc.apply": "Apply"
     };
     var s = fallbacks[key] || key;
@@ -133,6 +132,7 @@
         dress_alximick: clone(h.dress_alximick || Array(12).fill(0)),
         rynu: clone(h.rynu || []),
         rynu_ancient: clone(h.rynu_ancient || Array(12).fill(0)),
+        rynu_anc: clone(h.rynu_anc || Array.from({ length: 12 }, function () { return [0, 0, 0, 0, 0, 0, 0, 0, 0]; })),
         efects_change: clone(h.efects_change || []),
         magick: clone(h.magick || [])
       } : null);
@@ -270,6 +270,7 @@
         if (Array.isArray(hData.dress_alximick)) h.dress_alximick = clone(hData.dress_alximick);
         if (Array.isArray(hData.rynu)) h.rynu = clone(hData.rynu);
         h.rynu_ancient = Array.isArray(hData.rynu_ancient) ? clone(hData.rynu_ancient) : Array(12).fill(0);
+        h.rynu_anc = Array.isArray(hData.rynu_anc) ? clone(hData.rynu_anc) : Array.from({ length: 12 }, function () { return [0, 0, 0, 0, 0, 0, 0, 0, 0]; });
         if (Array.isArray(hData.efects_change)) h.efects_change = clone(hData.efects_change);
         if (Array.isArray(hData.magick)) h.magick = clone(hData.magick);
 
@@ -448,7 +449,7 @@
         var picker = document.getElementById("select_shmotka_" + slot + "_" + n);
         if (!picker || picker.querySelector(".ml-item-search-bar")) continue;
 
-        var bar = document.createElement("div");
+        var bar = document.createElement("span");
         bar.className = "ml-item-search-bar";
         var input = document.createElement("input");
         input.type = "search";
@@ -480,10 +481,23 @@
   // Rune index mapping in calculator (matches ryna_count_<idx>_<slot>_<n>):
   // 0:feo, 1:ur, 2:thorn, 3:io, 4:rad, 5:tyr, 6:gifu, 7:hegl, 8:yar
   var RUNE_IDX = { feo: 0, ur: 1, thorn: 2, io: 3, rad: 4, tyr: 5, gifu: 6, hegl: 7, yar: 8 };
+  var RUNE_META = [
+    { key: "feo",   idx: 0, regIcon: "f",  ancIcon: "fp",  ancBonus: "+30% XP (monsters)" },
+    { key: "ur",    idx: 1, regIcon: "u",  ancIcon: "up",  ancBonus: "+12% XP" },
+    { key: "thorn", idx: 2, regIcon: "th", ancIcon: "thp", ancBonus: "+6 def (monsters)" },
+    { key: "io",    idx: 3, regIcon: "eo", ancIcon: "eop", ancBonus: "+4 def (all)" },
+    { key: "rad",   idx: 4, regIcon: "r",  ancIcon: "rp",  ancBonus: "+6% HP (all)" },
+    { key: "tyr",   idx: 5, regIcon: "t",  ancIcon: "tp",  ancBonus: "-6% atk (monsters)" },
+    { key: "gifu",  idx: 6, regIcon: "x",  ancIcon: "xp",  ancBonus: "+4% atk (all)" },
+    { key: "hegl",  idx: 7, regIcon: "h",  ancIcon: "hp",  ancBonus: "-4% atk (enemy)" },
+    { key: "yar",   idx: 8, regIcon: "ia", ancIcon: "iap", ancBonus: "-3% mission time" }
+  ];
+  var RUNE_ICON_BASE = "../wp-content/assets/shared/artifacts/rune/";
 
-  // Work bonus index mapping in ryna_work_count_<idx>_<slot>_<n>:
+  // Work bonus index mapping in ryna_work_count_<idx>_<slot>_<n> / hero.rynu[slot][1]:
   // 0:fear, 1:attack_enemy, 2:attack_all, 3:tower_attack_enemy,
-  // 4:health_enemy, 5:health_all, 6:defense_all, 7:defense_cap
+  // 4:health_enemy, 5:health_all, 6:defense_all, 7:defense_cap,
+  // 9:defense_enemy, 10:attack_all_ally, 72:defense_all_ally, 73:health_all_ally, 74:defense_cap_ally
   var RUNE_PRESETS = {
     0: {
       normal: [
@@ -505,7 +519,7 @@
         { runes: ["gifu", "hegl", "hegl"], work: { 1: -18 }, label: "Атака всіх військ (діє на противника) -18%" }
       ],
       ancient: [
-        { runes: ["rad", "tyr", "yar"], work: {}, label: "Максимальна мана +3500 / реген +250" }
+        { runes: ["rad:ancient", "tyr:ancient", "yar:ancient"], work: {}, label: "Максимальна мана +3500 / реген +250" }
       ],
       hybrid: []
     },
@@ -516,7 +530,7 @@
         { runes: ["io", "yar"], work: {}, label: "Шанс провалу ворожого закляття 54%" }
       ],
       ancient: [
-        { runes: ["gifu", "yar"], work: {}, label: "Провал закляття +60% / вежі +12%" }
+        { runes: ["gifu:ancient", "yar:ancient"], work: {}, label: "Провал закляття +60% / вежі +12%" }
       ],
       hybrid: []
     },
@@ -529,7 +543,7 @@
         { runes: ["feo", "ur", "thorn", "io"], work: {}, label: "Шанс пошкодити кожну будівлю +60%" }
       ],
       ancient: [
-        { runes: ["feo", "rad", "gifu", "hegl"], work: { 2: 36, 4: -24 }, label: "Атака +36% (собі/союз.) / HP ворога -24%" }
+        { runes: ["feo:ancient", "rad:ancient", "gifu:ancient", "hegl:ancient"], work: { 10: 36, 4: -24 }, label: "Атака +36% (собі/союз.) / HP ворога -24%" }
       ],
       hybrid: []
     },
@@ -544,7 +558,7 @@
         { runes: ["gifu", "yar", "yar", "yar", "hegl"], work: { 5: 55, 1: -12 }, label: "HP +55% / атака ворога -12%" }
       ],
       ancient: [
-        { runes: ["io", "yar", "yar", "yar", "hegl"], work: { 7: 36, 4: -24 }, label: "Межа захисту +36 / HP ворога -24%" }
+        { runes: ["io:ancient", "yar:ancient", "yar:ancient", "yar:ancient", "hegl:ancient"], work: { 7: 36, 4: -24 }, label: "Межа захисту +36 / HP ворога -24%" }
       ],
       hybrid: []
     },
@@ -553,8 +567,8 @@
         { runes: ["thorn", "rad", "tyr"], work: {}, label: "Шанс знайти магічний предмет +120%" }
       ],
       ancient: [
-        { runes: ["ur", "gifu"], work: {}, label: "Сумка +12 / Алхімія +12%" },
-        { runes: ["feo", "thorn", "yar"], work: {}, label: "Маг. предмет +240% / Досвід +240%" }
+        { runes: ["ur:ancient", "gifu:ancient"], work: {}, label: "Сумка +12 / Алхімія +12%" },
+        { runes: ["feo:ancient", "thorn:ancient", "yar:ancient"], work: {}, label: "Маг. предмет +240% / Досвід +240%" }
       ],
       hybrid: []
     },
@@ -565,11 +579,11 @@
         { runes: ["tyr", "gifu", "gifu", "hegl"], work: {}, label: "Вартість місій -36%" }
       ],
       ancient: [
-        { runes: ["tyr", "yar"], work: {}, label: "Тривалість місії -12% / вартість -12%" },
-        { runes: ["thorn", "rad", "gifu", "yar"], work: {}, label: "Вхідні атаки +36% / дальність +6" }
+        { runes: ["tyr:ancient", "yar:ancient"], work: {}, label: "Тривалість місії -12% / вартість -12%" },
+        { runes: ["thorn:ancient", "rad:ancient", "gifu:ancient", "yar:ancient"], work: {}, label: "Вхідні атаки +36% / дальність +6" }
       ],
       hybrid: [
-        { runes: ["tyr", "gifu:ancient", "yar"], work: {}, ancientMajority: 0, label: "Тривалість місії -15% / вхідні атаки +36%" }
+        { runes: ["tyr", "gifu:ancient", "yar"], work: {}, label: "Тривалість місії -15% / вхідні атаки +36%" }
       ]
     },
     7: {
@@ -579,7 +593,7 @@
         { runes: ["io", "tyr"], work: {}, label: "Регенерація мани героя +360 / год" }
       ],
       ancient: [
-        { runes: ["ur", "yar"], work: {}, label: "Спостереження +4 / Шпигунство +4" }
+        { runes: ["ur:ancient", "yar:ancient"], work: {}, label: "Спостереження +4 / Шпигунство +4" }
       ],
       hybrid: []
     },
@@ -595,28 +609,28 @@
         { runes: ["feo", "feo", "rad", "tyr"], work: { 3: -12 }, label: "Атака магічних веж (діє на противника) -12%" }
       ],
       ancient: [
-        { runes: ["thorn", "io", "yar", "yar"], work: { 6: 30, 3: -12 }, label: "Захист +30 (собі/союз.) / маг. вежі -12%" }
+        { runes: ["thorn:ancient", "io:ancient", "yar:ancient", "yar:ancient"], work: { 72: 30, 3: -12 }, label: "Захист +30 (собі/союз.) / маг. вежі -12%" }
       ],
       hybrid: [
-        { runes: ["yar", "yar", "yar:ancient", "yar:ancient", "yar:ancient"], work: { 6: 36, 7: 12, 3: -12 }, ancientMajority: 1, label: "Захист +36 / межа +12 / маг. вежі -12%" }
+        { runes: ["yar", "yar", "yar:ancient", "yar:ancient", "yar:ancient"], work: { 6: 36, 7: 12, 3: -12 }, label: "Захист +36 / межа +12 / маг. вежі -12%" }
       ]
     },
     9: {
       normal: [
-        { runes: ["feo", "rad", "yar"], work: { 2: 18 }, label: "Атака всіх військ (діє на себе і союзника) +18%" }
+        { runes: ["feo", "rad", "yar"], work: { 10: 18 }, label: "Атака всіх військ (діє на себе і союзника) +18%" }
       ],
       ancient: [
-        { runes: ["tyr", "gifu"], work: { 2: 24 }, label: "Посилення атаки +24% / переслідувачі +36%" }
+        { runes: ["tyr:ancient", "gifu:ancient"], work: { 2: 24, 11: 36 }, label: "Посилення атаки +24% / переслідувачі +36%" }
       ],
       hybrid: []
     },
     10: {
       normal: [
-        { runes: ["feo", "feo", "feo", "io"], work: { 5: 12 }, label: "Здоров'я всіх військ (діє на себе і союзника) +12%" },
-        { runes: ["tyr", "yar", "hegl", "hegl"], work: { 5: 36 }, label: "Здоров'я всіх військ (діє на себе і союзника) +36%" }
+        { runes: ["feo", "feo", "feo", "io"], work: { 73: 12 }, label: "Здоров'я всіх військ (діє на себе і союзника) +12%" },
+        { runes: ["tyr", "yar", "hegl", "hegl"], work: { 73: 36 }, label: "Здоров'я всіх військ (діє на себе і союзника) +36%" }
       ],
       ancient: [
-        { runes: ["feo", "io", "yar", "hegl"], work: { 7: 18 }, label: "Межа максимального захисту собі і союзнику +18" }
+        { runes: ["feo:ancient", "io:ancient", "yar:ancient", "hegl:ancient"], work: { 74: 18 }, label: "Межа максимального захисту собі і союзнику +18" }
       ],
       hybrid: []
     },
@@ -626,13 +640,24 @@
         { runes: ["feo", "thorn", "rad", "rad"], work: {}, label: "Грабунок монстрів +24%" }
       ],
       ancient: [
-        { runes: ["tyr", "tyr", "tyr"], work: {}, label: "Грабунок в руїні +48% / досвід +120%" }
+        { runes: ["tyr:ancient", "tyr:ancient", "tyr:ancient"], work: {}, label: "Грабунок в руїні +48% / досвід +120%" }
       ],
       hybrid: [
-        { runes: ["gifu", "gifu", "yar:ancient"], work: {}, ancientMajority: 0, label: "Грабунок в руїні +60% / захист ворога -24" }
+        { runes: ["gifu", "gifu", "yar:ancient"], work: { 9: -24 }, label: "Грабунок в руїні +60% / захист ворога -24" }
       ]
     }
   };
+
+  function ensureAncArray(hero, slot) {
+    if (!hero) return [0, 0, 0, 0, 0, 0, 0, 0, 0];
+    if (!Array.isArray(hero.rynu_anc)) {
+      hero.rynu_anc = Array.from({ length: 12 }, function () { return [0, 0, 0, 0, 0, 0, 0, 0, 0]; });
+    }
+    if (!Array.isArray(hero.rynu_anc[slot])) {
+      hero.rynu_anc[slot] = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+    }
+    return hero.rynu_anc[slot];
+  }
 
   function runeShortName(entry) {
     var parts = entry.split(":");
@@ -643,11 +668,94 @@
   }
 
   function syncAncientRuneBtn(heroIdx, slot) {
-    var on = !!(window.heroes && window.heroes[heroIdx] && window.heroes[heroIdx].rynu_ancient && window.heroes[heroIdx].rynu_ancient[slot]);
+    var hero = window.heroes && window.heroes[heroIdx];
+    var hasAnc = false;
+    if (hero && hero.rynu_anc && hero.rynu_anc[slot]) {
+      for (var i = 0; i < 9; i++) {
+        if ((hero.rynu_anc[slot][i] || 0) > 0) { hasAnc = true; break; }
+      }
+    }
+    var on = hasAnc || !!(hero && hero.rynu_ancient && hero.rynu_ancient[slot]);
     var btn = document.getElementById("ancient_rune_" + slot + "_" + heroIdx);
     if (btn) {
       btn.className = on ? "ancient_rune_vkl" : "ancient_rune";
     }
+  }
+
+  function syncRuneUi(heroIdx, slot) {
+    var hero = window.heroes && window.heroes[heroIdx];
+    if (!hero || !hero.rynu || !hero.rynu[slot]) return;
+    var reg = hero.rynu[slot][0];
+    var anc = ensureAncArray(hero, slot);
+    var slotAnc = !!(hero.rynu_ancient && hero.rynu_ancient[slot]);
+
+    var panel = document.getElementById("select_rynu_" + slot + "_" + heroIdx);
+    if (!panel) return;
+
+    // Sync ancient inputs
+    var inputs = panel.querySelectorAll(".ml-anc-count");
+    for (var i = 0; i < inputs.length; i++) {
+      var idx = Number(inputs[i].getAttribute("data-inp"));
+      inputs[i].value = String(anc[idx] || 0);
+    }
+
+    // Build visual status summary
+    var regTotal = 0;
+    var ancTotal = 0;
+    var chips = [];
+    for (var r = 0; r < RUNE_META.length; r++) {
+      var meta = RUNE_META[r];
+      var rc = reg[meta.idx] || 0;
+      var ac = anc[meta.idx] || 0;
+      if (ac === 0 && slotAnc && rc > 0) {
+        ancTotal += rc;
+        chips.push(
+          '<span class="ml-rune-status-item" title="★' + meta.key + '">' +
+            '<img src="' + RUNE_ICON_BASE + meta.ancIcon + '.png" alt="">' +
+            '<b>×' + rc + '</b></span>'
+        );
+      } else {
+        if (rc > 0) {
+          regTotal += rc;
+          chips.push(
+            '<span class="ml-rune-status-item" title="' + meta.key + '">' +
+              '<img src="' + RUNE_ICON_BASE + meta.regIcon + '.png" alt="">' +
+              '<b>×' + rc + '</b></span>'
+          );
+        }
+        if (ac > 0) {
+          ancTotal += ac;
+          chips.push(
+            '<span class="ml-rune-status-item" title="★' + meta.key + '">' +
+              '<img src="' + RUNE_ICON_BASE + meta.ancIcon + '.png" alt="">' +
+              '<b>×' + ac + '</b></span>'
+          );
+        }
+      }
+    }
+
+    var statusEl = panel.querySelector(".ml-rune-status");
+    if (statusEl) {
+      if (!regTotal && !ancTotal) {
+        statusEl.innerHTML = "";
+        statusEl.style.display = "none";
+      } else {
+        statusEl.style.display = "flex";
+        var modeClass = "is-normal";
+        var modeText = t("calc.runeModeNormal");
+        if (regTotal > 0 && ancTotal > 0) {
+          modeClass = "is-hybrid";
+          modeText = t("calc.runeModeHybrid");
+        } else if (ancTotal > 0) {
+          modeClass = "is-ancient";
+          modeText = t("calc.runeModeAncient");
+        }
+        statusEl.innerHTML =
+          '<span class="ml-rune-badge ' + modeClass + '">' + modeText + '</span>' +
+          chips.join("");
+      }
+    }
+    syncAncientRuneBtn(heroIdx, slot);
   }
 
   function applyRunePreset(heroIdx, slot, mode, presetIdx) {
@@ -657,16 +765,24 @@
     var hero = window.heroes && window.heroes[heroIdx];
     if (!hero || !hero.rynu || !hero.rynu[slot]) return;
 
-    // Reset counts and work bonuses in this slot
-    var counts = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+    var regCounts = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+    var ancCounts = [0, 0, 0, 0, 0, 0, 0, 0, 0];
     for (var i = 0; i < preset.runes.length; i++) {
-      var key = preset.runes[i].split(":")[0];
+      var parts = preset.runes[i].split(":");
+      var key = parts[0];
+      var isAnc = parts[1] === "ancient" || mode === "ancient";
       var rIdx = RUNE_IDX[key];
-      if (rIdx !== undefined) counts[rIdx] += 1;
+      if (rIdx === undefined) continue;
+      if (isAnc) ancCounts[rIdx] += 1;
+      else regCounts[rIdx] += 1;
     }
 
     for (var r = 0; r < 9; r++) {
-      hero.rynu[slot][0][r] = counts[r];
+      hero.rynu[slot][0][r] = regCounts[r];
+    }
+    var ancArr = ensureAncArray(hero, slot);
+    for (var a = 0; a < 9; a++) {
+      ancArr[a] = ancCounts[a];
     }
     for (var w = 0; w < hero.rynu[slot][1].length; w++) {
       hero.rynu[slot][1][w] = 0;
@@ -679,26 +795,79 @@
     }
 
     if (!hero.rynu_ancient) hero.rynu_ancient = Array(12).fill(0);
-    if (mode === "ancient") {
-      hero.rynu_ancient[slot] = 1;
-    } else if (mode === "hybrid") {
-      hero.rynu_ancient[slot] = preset.ancientMajority ? 1 : 0;
-      showToast(t("calc.hybridNote"), false);
-    } else {
-      hero.rynu_ancient[slot] = 0;
-    }
-    syncAncientRuneBtn(heroIdx, slot);
+    // Per-rune ancient counts live in rynu_anc; keep legacy whole-slot toggle off so any manual regular rune stays regular.
+    hero.rynu_ancient[slot] = 0;
 
     if (typeof window.set_rynu_by_info === "function") {
       window.set_rynu_by_info(heroIdx, slot);
+    } else {
+      syncRuneUi(heroIdx, slot);
     }
+  }
+
+  function injectAncientRuneRow(panel, n, slot) {
+    if (panel.querySelector(".ml-anc-section")) return;
+    var sec = document.createElement("div");
+    sec.className = "ml-anc-section";
+
+    var titleEl = document.createElement("div");
+    titleEl.className = "ml-anc-title";
+    titleEl.textContent = t("calc.ancientRunesRow");
+    sec.appendChild(titleEl);
+
+    var row = document.createElement("div");
+    row.className = "ml-anc-row";
+    RUNE_META.forEach(function (meta) {
+      var blk = document.createElement("span");
+      blk.className = "ml-anc-block";
+      var img = document.createElement("img");
+      img.src = RUNE_ICON_BASE + meta.ancIcon + ".png";
+      img.alt = "★" + meta.key;
+      img.title = "★ " + ((window.MLI18N && MLI18N.t) ? MLI18N.t("rune." + meta.key) : meta.key) + ": " + meta.ancBonus;
+
+      var inp = document.createElement("input");
+      inp.type = "text";
+      inp.className = "listbox_nw ml-anc-count";
+      inp.value = "0";
+      inp.setAttribute("data-num", String(n));
+      inp.setAttribute("data-smotka", String(slot));
+      inp.setAttribute("data-inp", String(meta.idx));
+      inp.addEventListener("click", function (e) { e.stopPropagation(); });
+      inp.addEventListener("input", function () {
+        var h = window.heroes && window.heroes[n];
+        if (!h) return;
+        var arr = ensureAncArray(h, slot);
+        var val = parseInt(inp.value, 10);
+        arr[meta.idx] = isNaN(val) || val < 0 ? 0 : val;
+        // Once explicit per-rune ancient counts are entered, disable legacy whole-slot toggle so reg+anc stay exact
+        if (h.rynu_ancient && arr[meta.idx] > 0) {
+          h.rynu_ancient[slot] = 0;
+        }
+        if (typeof window.check_show_ryna_one === "function") {
+          window.check_show_ryna_one(slot, n);
+        }
+        syncRuneUi(n, slot);
+      });
+
+      blk.appendChild(img);
+      blk.appendChild(inp);
+      row.appendChild(blk);
+    });
+    sec.appendChild(row);
+
+    // Insert right before the "Эффекты от рунных слов и заточек:" h5 heading
+    var heading = panel.querySelector("h5");
+    if (heading) panel.insertBefore(sec, heading);
+    else panel.appendChild(sec);
   }
 
   function injectRunePresets() {
     for (var n = 0; n < 7; n++) {
       for (var slot = 0; slot < 12; slot++) {
         var panel = document.getElementById("select_rynu_" + slot + "_" + n);
-        if (!panel || panel.querySelector(".ml-rune-preset-bar")) continue;
+        if (!panel) continue;
+        injectAncientRuneRow(panel, n, slot);
+        if (panel.querySelector(".ml-rune-preset-bar")) continue;
         var slotData = RUNE_PRESETS[slot];
         if (!slotData) continue;
 
@@ -715,20 +884,20 @@
         sel.appendChild(defOpt);
 
         [
-          ["normal", "calc.runePresetGroupNormal"],
-          ["ancient", "calc.runePresetGroupAncient"],
-          ["hybrid", "calc.runePresetGroupHybrid"]
-        ].forEach(function (pair) {
-          var mode = pair[0];
+          ["normal", "calc.runePresetGroupNormal", ""],
+          ["ancient", "calc.runePresetGroupAncient", "[" + t("calc.runeTagAncient") + "] "],
+          ["hybrid", "calc.runePresetGroupHybrid", "[" + t("calc.runeTagHybrid") + "] "]
+        ].forEach(function (triple) {
+          var mode = triple[0];
           var items = slotData[mode] || [];
           if (!items.length) return;
           var grp = document.createElement("optgroup");
-          grp.label = t(pair[1]);
+          grp.label = t(triple[1]);
           items.forEach(function (item, idx) {
             var opt = document.createElement("option");
             opt.value = mode + ":" + idx;
             var runeTxt = item.runes.map(runeShortName).join("+");
-            opt.textContent = runeTxt + " — " + tEffect(item.label);
+            opt.textContent = triple[2] + runeTxt + " — " + tEffect(item.label);
             grp.appendChild(opt);
           });
           sel.appendChild(grp);
@@ -743,8 +912,25 @@
           };
         })(n, slot, sel));
 
+        var status = document.createElement("div");
+        status.className = "ml-rune-status";
+        status.style.display = "none";
+
         bar.appendChild(sel);
+        bar.appendChild(status);
         panel.insertBefore(bar, panel.firstChild);
+
+        // Keep status updated whenever regular rune inputs change
+        panel.querySelectorAll(".ryna_count").forEach((function (hIdx, sIdx) {
+          return function (regInp) {
+            if (regInp._mlStatusBound) return;
+            regInp._mlStatusBound = true;
+            regInp.addEventListener("keyup", function () { syncRuneUi(hIdx, sIdx); });
+            regInp.addEventListener("input", function () { syncRuneUi(hIdx, sIdx); });
+          };
+        })(n, slot));
+
+        syncRuneUi(n, slot);
       }
     }
   }
@@ -761,9 +947,11 @@
     var allBtns = document.querySelectorAll('.ml-lvl-btn[data-lvl="0"]');
     for (var k = 0; k < allBtns.length; k++) allBtns[k].textContent = t("calc.allLevels");
 
-    // Rebuild rune preset selects so language updates
+    // Rebuild rune preset selects & ancient rune titles so language updates
     var oldBars = document.querySelectorAll(".ml-rune-preset-bar");
     for (var b = 0; b < oldBars.length; b++) oldBars[b].parentNode.removeChild(oldBars[b]);
+    var ancTitles = document.querySelectorAll(".ml-anc-title");
+    for (var a = 0; a < ancTitles.length; a++) ancTitles[a].textContent = t("calc.ancientRunesRow");
     injectRunePresets();
   }
 
@@ -795,6 +983,7 @@
   window.MLKalkEnhancements = {
     exportBattleJson: exportBattleJson,
     applyBattleState: applyBattleState,
-    refreshLabels: refreshLabels
+    refreshLabels: refreshLabels,
+    syncRuneUi: syncRuneUi
   };
 })();

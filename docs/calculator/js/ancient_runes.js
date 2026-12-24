@@ -26,8 +26,15 @@
           btn.setAttribute("onclick", "vkl_ancient_rune(" + slot + "," + n + ")");
           worn.appendChild(btn);
         }
-        var on = window.heroes && heroes[n] && heroes[n].rynu_ancient && heroes[n].rynu_ancient[slot];
-        syncClass(btn, !!on);
+        var h = window.heroes && heroes[n];
+        var hasAnc = false;
+        if (h && h.rynu_anc && h.rynu_anc[slot]) {
+          for (var ai = 0; ai < 9; ai++) {
+            if ((h.rynu_anc[slot][ai] || 0) > 0) { hasAnc = true; break; }
+          }
+        }
+        var on = hasAnc || !!(h && h.rynu_ancient && h.rynu_ancient[slot]);
+        syncClass(btn, on);
       }
     }
   }

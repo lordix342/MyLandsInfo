@@ -2652,6 +2652,7 @@ function Heroes(numb) {
     this.dress_alximick = Array(12).fill(0);//одежда [номер одежды, какой комплект]
     this.dress_old = Array(12).fill(0);//одежда [номер одежды, какой комплект]
     this.rynu_ancient = Array(12).fill(0);//древние руны на слоте
+    this.rynu_anc = Array.from({ length: 12 }, function () { return [0, 0, 0, 0, 0, 0, 0, 0, 0]; });//количество античных рун по типам
     this.rynu =  //[номер шмотки][
         // [фео, ур, торн, ио, рад, тир, гифу, хегль,йар]
         // [ужас, Атака войск противника, Своя атака, Атака маг башен противника, здоровье противника, свое здоровье, защита своих, предел максимальной защиты ]
@@ -2720,6 +2721,12 @@ Heroes.prototype.rewrite = function (old) {
     }
     else {
         this.rynu_ancient = old.rynu_ancient;
+    }
+    if (old.rynu_anc == undefined) {
+        this.rynu_anc = Array.from({ length: 12 }, function () { return [0, 0, 0, 0, 0, 0, 0, 0, 0]; });
+    }
+    else {
+        this.rynu_anc = old.rynu_anc;
     }
 
     if (old.rynu == undefined) {
@@ -2876,6 +2883,7 @@ Heroes.prototype.cleen = function () {
     this.skils = Array(24).fill(0);
     this.dress_old = Array(12).fill(0);//одежда [номер одежды, какой комплект]
     this.rynu_ancient = Array(12).fill(0);
+    this.rynu_anc = Array.from({ length: 12 }, function () { return [0, 0, 0, 0, 0, 0, 0, 0, 0]; });
 
     this.rynu =  //[номер шмотки][
         // [фео, ур, торн, ио, рад, тир, гифу, хегль,йар]
@@ -4224,6 +4232,9 @@ Heroes.prototype.no_dress = function (num_dress, num) {
     this.rynu[num_dress] = [[0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]];
     if (this.rynu_ancient) {
         this.rynu_ancient[num_dress] = 0;
+    }
+    if (this.rynu_anc) {
+        this.rynu_anc[num_dress] = [0, 0, 0, 0, 0, 0, 0, 0, 0];
     }
     var ancientBtn = $("#ancient_rune_" + num_dress + "_" + this.number);
     ancientBtn.addClass("ancient_rune").removeClass("ancient_rune_vkl");
@@ -8640,13 +8651,13 @@ if (komplekt47_5 == 3) {
                 if (heroes[i].dress[km] != -1) {
                     //SEBE
                     //опыт +10
-                    if (heroes[i].rynu[km][0][1] > 0) {
+                    if (rynuHas(heroes[i], km, 1)) {
                         var tmp = rynuSolo(heroes[i], km, 1);
                         tmpBonus[34] += tmp;
                     }
 
                     //защита всех +3
-                    if (heroes[i].rynu[km][0][3] > 0) {
+                    if (rynuHas(heroes[i], km, 3)) {
                         var tmp = rynuSolo(heroes[i], km, 3);
                         for (var m = 0; m < 8; m++) {
                             tmpBonus[m] += tmp;
@@ -8654,7 +8665,7 @@ if (komplekt47_5 == 3) {
                     }
 
                     //здоровье всех +5
-                    if (heroes[i].rynu[km][0][4] > 0) {
+                    if (rynuHas(heroes[i], km, 4)) {
                         var tmp = rynuSolo(heroes[i], km, 4);
                         for (var m = 0; m < 8; m++) {
                             tmpBonus[16 + m] += tmp;
@@ -8679,7 +8690,7 @@ if (komplekt47_5 == 3) {
                         tmpBonus[24] += heroes[i].rynu[km][1][7];
                     }
                     //атака всех +3
-                    if (heroes[i].rynu[km][0][6] > 0) {
+                    if (rynuHas(heroes[i], km, 6)) {
                         var tmp = rynuSolo(heroes[i], km, 6);
                         for (var m = 0; m < 8; m++) {
                             tmpBonus[8 + m] += tmp;
@@ -8698,13 +8709,13 @@ if (komplekt47_5 == 3) {
                     //SEBE PROTIV MONSTROV i это не КЗ
                     if (unitu[i].type_vrag == 4 && (((i == 0 || i == 1 || i == 6) && !kz) || (i == 2 || i == 3 || i == 4 || i == 5))) {
                         //опыт +25
-                        if (heroes[i].rynu[km][0][0] > 0) {
+                        if (rynuHas(heroes[i], km, 0)) {
                             var tmp = rynuSolo(heroes[i], km, 0);
                             tmpBonus[34] += tmp;
                         }
 
                         //защита всех +5
-                        if (heroes[i].rynu[km][0][2] > 0) {
+                        if (rynuHas(heroes[i], km, 2)) {
                             var tmp = rynuSolo(heroes[i], km, 2);
                             for (var m = 0; m < 8; m++) {
                                 tmpBonus[m] += tmp;
@@ -8712,7 +8723,7 @@ if (komplekt47_5 == 3) {
                         }
                         //на врага
                         //атака всех монстров -5
-                        if (heroes[i].rynu[km][0][5] > 0) {
+                        if (rynuHas(heroes[i], km, 5)) {
                             var tmp = rynuSolo(heroes[i], km, 5);
                             for (var m = 0; m < 8; m++) {
                                 tmpBonusVrag[8 + m] += tmp;
@@ -9350,7 +9361,7 @@ if (komplekt47_5 == 3) {
 
                     //VRAGU
                     //атака всех -3
-                    if (heroes[i].rynu[km][0][7] > 0) {
+                    if (rynuHas(heroes[i], km, 7)) {
                         var tmp = rynuSolo(heroes[i], km, 7);
                         for (var m = 0; m < 8; m++) {
                             tmpBonusVrag[8 + m] += tmp;
@@ -10865,19 +10876,19 @@ function hide_menu_rynu(num_smotka, num_hero) {
 }
 
 function check_show_ryna_one(num_smotka, num_hero) {
-    if (heroes[num_hero].rynu[num_smotka][0][0] > 0 ||
-        heroes[num_hero].rynu[num_smotka][0][1] > 0 ||
-        heroes[num_hero].rynu[num_smotka][0][2] > 0 ||
-        heroes[num_hero].rynu[num_smotka][0][3] > 0 ||
-        heroes[num_hero].rynu[num_smotka][0][4] > 0 ||
-        heroes[num_hero].rynu[num_smotka][0][5] > 0 ||
-        heroes[num_hero].rynu[num_smotka][0][6] > 0 ||
-        heroes[num_hero].rynu[num_smotka][0][7] > 0 ||
-        heroes[num_hero].rynu[num_smotka][0][8] > 0 ||
-        heroes[num_hero].rynu[num_smotka][0][9] > 0 ||
-        heroes[num_hero].rynu[num_smotka][0][10] > 0 ||
-        heroes[num_hero].rynu[num_smotka][0][11] > 0
-    ) {
+    var hasAny = false;
+    var hero = heroes[num_hero];
+    if (hero && hero.rynu && hero.rynu[num_smotka]) {
+        for (var ri = 0; ri < 12; ri++) {
+            if ((hero.rynu[num_smotka][0][ri] || 0) > 0) { hasAny = true; break; }
+        }
+    }
+    if (!hasAny && hero && hero.rynu_anc && hero.rynu_anc[num_smotka]) {
+        for (var ai = 0; ai < 9; ai++) {
+            if ((hero.rynu_anc[num_smotka][ai] || 0) > 0) { hasAny = true; break; }
+        }
+    }
+    if (hasAny) {
         $("#rynu_label_" + num_smotka + "_" + num_hero).removeClass('rynu_label').addClass('rynu_label_vkl');
     }
     else {
@@ -10900,6 +10911,15 @@ textboxes.forEach(textbox => {
 for (let i = 0; i <= 8; i++) {
     heroes[num_hero].rynu[num_smotka][0][i] = 0;
 }
+if (heroes[num_hero].rynu_anc) {
+    heroes[num_hero].rynu_anc[num_smotka] = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+}
+if (heroes[num_hero].rynu_ancient) {
+    heroes[num_hero].rynu_ancient[num_smotka] = 0;
+}
+document.querySelectorAll('.ml-anc-count[data-num="' + num_hero + '"][data-smotka="' + num_smotka + '"]').forEach(el => {
+    el.value = '0';
+});
 
 //Очищаем Рунные слова / заточки доп.бонусы
 for (let i = 0; i <= 100; i++) {
@@ -10912,18 +10932,30 @@ textboxes.forEach(textbox => {
 for (let i = 0; i <= 100; i++) {
     heroes[num_hero].rynu[num_smotka][1][i] = 0;
 }
+if (window.MLKalkEnhancements && typeof window.MLKalkEnhancements.syncRuneUi === "function") {
+    window.MLKalkEnhancements.syncRuneUi(num_hero, num_smotka);
+}
 
 }
 
 
+function rynuHas(hero, slot, idx) {
+    var reg = hero && hero.rynu && hero.rynu[slot] ? (hero.rynu[slot][0][idx] || 0) : 0;
+    var anc = hero && hero.rynu_anc && hero.rynu_anc[slot] ? (hero.rynu_anc[slot][idx] || 0) : 0;
+    return reg > 0 || anc > 0;
+}
+
 function rynuSolo(hero, slot, idx) {
-    var n = hero && hero.rynu && hero.rynu[slot] ? hero.rynu[slot][0][idx] : 0;
-    if (!n) return 0;
-    var ancient = hero.rynu_ancient && hero.rynu_ancient[slot];
-    var table = ancient
-        ? [30, 12, 6, 4, 6, -6, 4, -4, -3]
-        : [25, 10, 5, 3, 5, -5, 3, -3, -2];
-    return n * table[idx];
+    var reg = hero && hero.rynu && hero.rynu[slot] ? (hero.rynu[slot][0][idx] || 0) : 0;
+    var anc = hero && hero.rynu_anc && hero.rynu_anc[slot] ? (hero.rynu_anc[slot][idx] || 0) : 0;
+    var slotAnc = hero && hero.rynu_ancient && hero.rynu_ancient[slot];
+    var regTbl = [25, 10, 5, 3, 5, -5, 3, -3, -2];
+    var ancTbl = [30, 12, 6, 4, 6, -6, 4, -4, -3];
+    // Backward compatibility: if slot-wide ancient toggle is on without per-rune ancient counts
+    if (anc === 0 && slotAnc) {
+        return reg * ancTbl[idx];
+    }
+    return reg * regTbl[idx] + anc * ancTbl[idx];
 }
 
 function vkl_ancient_rune(num_smotka, num_hero) {
@@ -10938,6 +10970,9 @@ function vkl_ancient_rune(num_smotka, num_hero) {
     }
     else {
         div.addClass("ancient_rune").removeClass("ancient_rune_vkl");
+    }
+    if (window.MLKalkEnhancements && typeof window.MLKalkEnhancements.syncRuneUi === "function") {
+        window.MLKalkEnhancements.syncRuneUi(num_hero, num_smotka);
     }
 }
 
@@ -10955,6 +10990,9 @@ function set_rynu_by_info(numberHero, num_dress) {
 
     //init label on smotka
     check_show_ryna_one(num_dress, numberHero);
+    if (window.MLKalkEnhancements && typeof window.MLKalkEnhancements.syncRuneUi === "function") {
+        window.MLKalkEnhancements.syncRuneUi(numberHero, num_dress);
+    }
 }
 /*
 
