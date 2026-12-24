@@ -10939,6 +10939,36 @@ if (window.MLKalkEnhancements && typeof window.MLKalkEnhancements.syncRuneUi ===
 }
 
 
+var ML_MAX_RUNES_PER_SLOT = 5;
+
+function mlRuneOtherTotal(hero, slot, kind, skipIdx) {
+    var total = 0;
+    if (hero && hero.rynu && hero.rynu[slot] && hero.rynu[slot][0]) {
+        for (var i = 0; i < 9; i++) {
+            if (kind === "reg" && i === skipIdx) continue;
+            total += Math.max(0, parseInt(hero.rynu[slot][0][i], 10) || 0);
+        }
+    }
+    if (hero && hero.rynu_anc && hero.rynu_anc[slot]) {
+        for (var j = 0; j < 9; j++) {
+            if (kind === "anc" && j === skipIdx) continue;
+            total += Math.max(0, parseInt(hero.rynu_anc[slot][j], 10) || 0);
+        }
+    }
+    return total;
+}
+
+function mlClampRuneCount(hero, slot, kind, idx, rawVal) {
+    var parsed = Math.max(0, parseInt(rawVal, 10) || 0);
+    var other = mlRuneOtherTotal(hero, slot, kind, idx);
+    var maxAllowed = Math.max(0, ML_MAX_RUNES_PER_SLOT - other);
+    return {
+        value: parsed > maxAllowed ? maxAllowed : parsed,
+        limited: parsed > maxAllowed,
+        maxAllowed: maxAllowed
+    };
+}
+
 function rynuHas(hero, slot, idx) {
     var reg = hero && hero.rynu && hero.rynu[slot] ? (hero.rynu[slot][0][idx] || 0) : 0;
     var anc = hero && hero.rynu_anc && hero.rynu_anc[slot] ? (hero.rynu_anc[slot][idx] || 0) : 0;
@@ -11114,6 +11144,7 @@ function load() {
 
     $('.creat_one_bonus,.ryna_count,.ryna_work_count').bind('focus', function () {
         var thisObj = $(this);
+        if (thisObj.prop('readonly')) return;
         if ($.trim(thisObj.val()) == 0) {
             thisObj.val('');
         }
@@ -11175,22 +11206,43 @@ function load() {
         thisObj.val(val);
     });
 
-    $('.ryna_count').bind('keyup', function () {
+    $('.ryna_count').bind('input keyup', function (e) {
         var thisObj = $(this);
-        var val = $.trim(thisObj.val()).replace(/[^\d,-]/gi, '');
+        var raw = $.trim(thisObj.val()).replace(/[^\d]/gi, '');
         var num = thisObj.data('num');
         var inp = thisObj.data('inp');
         var numSmotka = thisObj.data('smotka');
-        if (val == '' || val == '-' || parseInt(val) == 0) {
-            thisObj.val(0);
-            heroes[num].rynu[numSmotka][0][inp] = 0;
+        var hero = heroes[num];
+        if (!hero || !hero.rynu || !hero.rynu[numSmotka]) return;
+        if (raw === '') {
+            hero.rynu[numSmotka][0][inp] = 0;
+            thisObj.parent().find('.ryna_img').removeClass('ryna_img_vkl_' + inp).addClass('ryna_img_' + inp);
+            check_show_ryna_one(numSmotka, num);
+            if (window.MLKalkEnhancements && typeof window.MLKalkEnhancements.syncRuneUi === "function") {
+                window.MLKalkEnhancements.syncRuneUi(num, numSmotka);
+            }
+            return;
+        }
+        var res = mlClampRuneCount(hero, numSmotka, "reg", inp, raw);
+        var clamped = res.value;
+        hero.rynu[numSmotka][0][inp] = clamped;
+        if (clamped === 0) {
             thisObj.parent().find('.ryna_img').removeClass('ryna_img_vkl_' + inp).addClass('ryna_img_' + inp);
         }
         else {
             thisObj.parent().find('.ryna_img').removeClass('ryna_img_' + inp).addClass('ryna_img_vkl_' + inp);
-            heroes[num].rynu[numSmotka][0][inp] = parseInt(val);
         }
-        thisObj.val(val);
+        var nextStr = String(clamped);
+        if (thisObj.val() !== nextStr) {
+            thisObj.val(nextStr);
+        }
+        check_show_ryna_one(numSmotka, num);
+        if (window.MLKalkEnhancements && typeof window.MLKalkEnhancements.syncRuneUi === "function") {
+            window.MLKalkEnhancements.syncRuneUi(num, numSmotka);
+        }
+        if (res.limited && e && e.originalEvent && window.MLKalkEnhancements && typeof window.MLKalkEnhancements.notifyRuneLimit === "function") {
+            window.MLKalkEnhancements.notifyRuneLimit();
+        }
     });
 
     $('.ryna_work_count').bind('keyup', function () {

@@ -24,6 +24,7 @@
       "calc.runePresetGroupAncient": "Ancient",
       "calc.runePresetGroupHybrid": "Hybrid",
       "calc.runePresetHint": "Rune word preset",
+      "calc.runeLimitToast": "Maximum {max} runes per artifact",
       "calc.apply": "Apply"
     };
     var s = fallbacks[key] || key;
@@ -682,6 +683,38 @@
     }
   }
 
+  var MAX_RUNES_PER_SLOT = 5;
+  var lastRuneLimitToastAt = 0;
+
+  function notifyRuneLimit() {
+    var now = Date.now();
+    if (now - lastRuneLimitToastAt < 1200) return;
+    lastRuneLimitToastAt = now;
+    showToast(t("calc.runeLimitToast", { max: MAX_RUNES_PER_SLOT }), true);
+  }
+
+  function applyRuneInputLocks(panel, isFull) {
+    var allInputs = panel.querySelectorAll(".ryna_count, .ml-anc-count");
+    for (var i = 0; i < allInputs.length; i++) {
+      var el = allInputs[i];
+      var val = parseInt(el.value, 10) || 0;
+      var lock = isFull && val === 0;
+      el.readOnly = lock;
+      el.classList.toggle("is-rune-locked", lock);
+      if (lock) {
+        if (!el.hasAttribute("data-orig-title")) {
+          el.setAttribute("data-orig-title", el.getAttribute("title") || "");
+        }
+        el.setAttribute("title", t("calc.runeLimitToast", { max: MAX_RUNES_PER_SLOT }));
+      } else if (el.hasAttribute("data-orig-title")) {
+        var orig = el.getAttribute("data-orig-title");
+        if (orig) el.setAttribute("title", orig);
+        else el.removeAttribute("title");
+        el.removeAttribute("data-orig-title");
+      }
+    }
+  }
+
   function syncRuneUi(heroIdx, slot) {
     var hero = window.heroes && window.heroes[heroIdx];
     if (!hero || !hero.rynu || !hero.rynu[slot]) return;
@@ -692,12 +725,15 @@
     var panel = document.getElementById("select_rynu_" + slot + "_" + heroIdx);
     if (!panel) return;
 
-    // Sync ancient inputs and active stone glow
+    // Sync ancient inputs and active stone glow (preserve empty string while actively focused)
     var inputs = panel.querySelectorAll(".ml-anc-count");
     for (var i = 0; i < inputs.length; i++) {
       var idx = Number(inputs[i].getAttribute("data-inp"));
       var val = anc[idx] || 0;
-      inputs[i].value = String(val);
+      var isFocusedEmpty = (document.activeElement === inputs[i] && inputs[i].value === "" && val === 0);
+      if (!isFocusedEmpty) {
+        inputs[i].value = String(val);
+      }
       if (inputs[i].parentNode && inputs[i].parentNode.classList) {
         inputs[i].parentNode.classList.toggle("is-active", val > 0);
       }
@@ -738,9 +774,12 @@
       }
     }
 
+    var totalRunes = regTotal + ancTotal;
+    applyRuneInputLocks(panel, totalRunes >= MAX_RUNES_PER_SLOT);
+
     var statusEl = panel.querySelector(".ml-rune-status");
     if (statusEl) {
-      if (!regTotal && !ancTotal) {
+      if (!totalRunes) {
         statusEl.innerHTML = "";
         statusEl.style.display = "none";
       } else {
@@ -754,8 +793,12 @@
           modeClass = "is-ancient";
           modeText = t("calc.runeModeAncient");
         }
+        var cntClass = totalRunes > MAX_RUNES_PER_SLOT
+          ? "is-over"
+          : (totalRunes === MAX_RUNES_PER_SLOT ? "is-full" : "");
         statusEl.innerHTML =
           '<span class="ml-rune-badge ' + modeClass + '">' + modeText + '</span>' +
+          '<span class="ml-rune-counter ' + cntClass + '">' + totalRunes + '/' + MAX_RUNES_PER_SLOT + '</span>' +
           chips.join("");
       }
     }
@@ -839,12 +882,45 @@
       inp.setAttribute("data-smotka", String(slot));
       inp.setAttribute("data-inp", String(meta.idx));
       inp.addEventListener("click", function (e) { e.stopPropagation(); });
-      inp.addEventListener("input", function () {
+      inp.addEventListener("focus", function () {
+        if (inp.readOnly) return;
+        if (inp.value.trim() === "0") inp.value = "";
+      });
+      inp.addEventListener("blur", function () {
+        if (inp.value.trim() === "") inp.value = "0";
+      });
+      var handleAncChange = function (e) {
         var h = window.heroes && window.heroes[n];
         if (!h) return;
         var arr = ensureAncArray(h, slot);
-        var val = parseInt(inp.value, 10);
-        arr[meta.idx] = isNaN(val) || val < 0 ? 0 : val;
+        var raw = String(inp.value || "").replace(/[^\d]/g, "");
+        if (raw === "") {
+          arr[meta.idx] = 0;
+          if (typeof window.check_show_ryna_one === "function") {
+            window.check_show_ryna_one(slot, n);
+          }
+          syncRuneUi(n, slot);
+          return;
+        }
+        var clampedRes;
+        if (typeof window.mlClampRuneCount === "function") {
+          clampedRes = window.mlClampRuneCount(h, slot, "anc", meta.idx, raw);
+        } else {
+          var other = 0;
+          if (h.rynu && h.rynu[slot] && h.rynu[slot][0]) {
+            for (var ri = 0; ri < 9; ri++) other += Math.max(0, parseInt(h.rynu[slot][0][ri], 10) || 0);
+          }
+          for (var ai = 0; ai < 9; ai++) {
+            if (ai === meta.idx) continue;
+            other += Math.max(0, parseInt(arr[ai], 10) || 0);
+          }
+          var parsed = Math.max(0, parseInt(raw, 10) || 0);
+          var maxA = Math.max(0, MAX_RUNES_PER_SLOT - other);
+          clampedRes = { value: parsed > maxA ? maxA : parsed, limited: parsed > maxA };
+        }
+        arr[meta.idx] = clampedRes.value;
+        var nextStr = String(clampedRes.value);
+        if (inp.value !== nextStr) inp.value = nextStr;
         // Once explicit per-rune ancient counts are entered, disable legacy whole-slot toggle so reg+anc stay exact
         if (h.rynu_ancient && arr[meta.idx] > 0) {
           h.rynu_ancient[slot] = 0;
@@ -853,7 +929,12 @@
           window.check_show_ryna_one(slot, n);
         }
         syncRuneUi(n, slot);
-      });
+        if (clampedRes.limited && (!e || e.isTrusted !== false)) {
+          notifyRuneLimit();
+        }
+      };
+      inp.addEventListener("input", handleAncChange);
+      inp.addEventListener("keyup", handleAncChange);
 
       blk.appendChild(img);
       blk.appendChild(inp);
@@ -926,16 +1007,6 @@
         bar.appendChild(status);
         panel.insertBefore(bar, panel.firstChild);
 
-        // Keep status updated whenever regular rune inputs change
-        panel.querySelectorAll(".ryna_count").forEach((function (hIdx, sIdx) {
-          return function (regInp) {
-            if (regInp._mlStatusBound) return;
-            regInp._mlStatusBound = true;
-            regInp.addEventListener("keyup", function () { syncRuneUi(hIdx, sIdx); });
-            regInp.addEventListener("input", function () { syncRuneUi(hIdx, sIdx); });
-          };
-        })(n, slot));
-
         syncRuneUi(n, slot);
       }
     }
@@ -990,6 +1061,7 @@
     exportBattleJson: exportBattleJson,
     applyBattleState: applyBattleState,
     refreshLabels: refreshLabels,
-    syncRuneUi: syncRuneUi
+    syncRuneUi: syncRuneUi,
+    notifyRuneLimit: notifyRuneLimit
   };
 })();

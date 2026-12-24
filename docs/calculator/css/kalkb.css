@@ -5279,6 +5279,34 @@ p {
   color: #fff;
 }
 
+.ml-rune-counter {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  background: #f1e3bf;
+  color: #4b3818;
+  border: 1px solid rgba(159, 124, 64, 0.55);
+}
+
+.ml-rune-counter.is-full {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #d97706;
+}
+
+.ml-rune-counter.is-over {
+  background: #fee2e2;
+  color: #991b1b;
+  border-color: #dc2626;
+}
+
+.is-rune-locked {
+  opacity: 0.5;
+  cursor: not-allowed !important;
+}
+
 .ml-rune-status-item {
   display: inline-flex;
   align-items: center;
