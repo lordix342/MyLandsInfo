@@ -937,11 +937,11 @@
     var oldTag = t("calc.slotOldTag");
     for (var n = 0; n < 7; n++) {
       var doll = document.getElementById("fon_gero_" + n);
-      if (doll && !doll.querySelector(".ml-doll-legend")) {
+      if (doll && doll.parentNode && !doll.parentNode.querySelector(".ml-doll-legend")) {
         var leg = document.createElement("div");
         leg.className = "ml-doll-legend";
         leg.textContent = t("calc.slotLegend");
-        doll.appendChild(leg);
+        doll.parentNode.insertBefore(leg, doll.nextSibling);
       }
       for (var slot = 0; slot < 12; slot++) {
         var worn = document.getElementById("shmotka_" + slot + "_" + n);

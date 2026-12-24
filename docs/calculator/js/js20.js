@@ -4951,6 +4951,17 @@ function see_hero_settings(num, doo) {
             box.style.top = "";
             box.classList.add("is-modal-open");
             box.style.display = "block";
+            if (!box.querySelector(".ml-hero-close")) {
+                var clsBtn = document.createElement("button");
+                clsBtn.type = "button";
+                clsBtn.className = "ml-hero-close";
+                clsBtn.textContent = "×";
+                clsBtn.addEventListener("click", function (e) {
+                    e.stopPropagation();
+                    see_hero_settings(num, 0);
+                });
+                box.appendChild(clsBtn);
+            }
         }
         if (!backdrop) {
             backdrop = document.createElement("div");

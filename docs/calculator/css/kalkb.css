@@ -5609,7 +5609,7 @@ p {
   height: 260px;
 }
 
-/* Enlarged hero modal & spacious 3-column paperdoll (keeps 50x50 sprites untouched) */
+/* Enlarged hero modal & spacious 3-column paperdoll (60x60 visual sprites via scale(1.2), zero bleed) */
 .ml-hero-backdrop {
   display: none;
   position: fixed;
@@ -5619,105 +5619,143 @@ p {
 }
 
 .hero_setting {
-  width: 644px;
-  height: 576px;
+  width: 684px;
+  height: 586px;
+  box-sizing: border-box;
+  overflow: visible;
 }
 
 .hero_setting.is-modal-open {
   position: fixed !important;
-  top: calc(50% + 16px) !important;
+  top: calc(50% + 18px) !important;
   left: 50% !important;
   transform: translate(-50%, -50%) !important;
   z-index: 200 !important;
-  max-width: calc(100vw - 16px);
-  max-height: calc(100vh - 54px);
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+  overflow: visible !important;
 }
 
 .hero_bar {
-  width: 644px !important;
+  width: 684px !important;
+  height: 32px !important;
+  top: -36px !important;
+  left: -4px !important;
+  box-sizing: border-box;
+}
+
+.ml-hero-close {
+  position: absolute;
+  top: -31px;
+  right: 4px;
+  z-index: 18;
+  width: 24px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid #d4a017;
+  border-radius: 4px;
+  background: #5c3718;
+  color: #fff4de;
+  font: 700 15px/20px Arial, sans-serif;
+  text-align: center;
+  cursor: pointer;
+}
+.ml-hero-close:hover {
+  background: #8a511e;
 }
 
 .left_hero_setting {
-  width: 334px;
+  position: relative;
+  display: block;
+  width: 408px;
+  height: 100%;
+  box-sizing: border-box;
 }
 
 .right_hero_setting {
-  width: 288px;
-  padding: 6px 8px 6px 8px;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  float: none;
+  width: 268px;
+  padding: 10px 6px;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: flex-start;
+  overflow-y: auto;
 }
 
 .cleen_hero {
-  left: 289px;
+  top: 4px;
+  left: 360px;
 }
 
-.hero_box_2 { left: 342px; }
-.hero_box_3 { left: 394px; }
-.hero_box_4 { left: 446px; }
-.hero_box_5 { left: 498px; }
+.hero_box   { top: -31px; height: 19px; left: 4px; }
+.hero_box_2 { top: -31px; height: 19px; left: 412px; }
+.hero_box_3 { top: -31px; height: 19px; left: 468px; }
+.hero_box_4 { top: -31px; height: 19px; left: 524px; }
+.hero_box_5 { top: -31px; height: 19px; left: 580px; }
 
-.hero_icon_2 { left: 352px; }
-.hero_icon_3 { left: 400px; }
-.hero_icon_4 { left: 452px; }
-.hero_icon_5 { left: 504px; }
+.hero_icon   { top: -27px; left: 12px; }
+.hero_icon_2 { top: -27px; left: 422px; }
+.hero_icon_3 { top: -27px; left: 477px; }
+.hero_icon_4 { top: -27px; left: 531px; }
+.hero_icon_5 { top: -27px; left: 586px; }
 
 .update_hero {
-  left: 340px;
-  width: 300px;
-  height: 570px;
+  left: 412px;
+  width: 266px;
+  height: 576px;
 }
 
 .update_hero_art_complect_list {
-  left: 338px;
-  width: 300px;
-  height: 570px;
+  left: 410px;
+  width: 266px;
+  height: 576px;
 }
 
 .magic_to_hero_select,
 #magic_to_hero_select_0,
 #magic_to_hero_select_1,
 #magic_to_hero_select_6 {
-  width: 642px;
-  height: 570px;
+  width: 678px;
+  height: 576px;
 }
 
 .to_del_dress {
-  left: 20px;
-  width: 118px;
+  left: 16px;
+  width: 140px;
   bottom: 8px;
 }
 
 .save_hero {
-  left: 158px;
-  width: 156px;
+  left: 174px;
+  width: 214px;
   bottom: 8px;
 }
 
 .fon_hero {
   position: relative;
-  margin: 4px auto 0;
-  width: 320px;
-  height: 414px;
+  margin: 6px auto 0;
+  width: 392px;
+  height: 368px;
   background: linear-gradient(180deg, rgba(190, 155, 96, 0.25), rgba(168, 130, 72, 0.28)) !important;
   border: 1px solid #9f7c40;
   border-radius: 6px;
 }
 
 .ml-doll-legend {
-  position: absolute;
-  left: 4px;
-  right: 4px;
-  bottom: 3px;
-  font: 600 10px/1.2 Arial, sans-serif;
+  position: static;
+  margin: 6px 8px 0;
+  font: 600 10.5px/1.3 Arial, sans-serif;
   color: #4f3a18;
   text-align: center;
-  background: rgba(255, 244, 222, 0.72);
-  border: 1px solid rgba(159, 124, 64, 0.4);
+  background: rgba(255, 244, 222, 0.78);
+  border: 1px solid rgba(159, 124, 64, 0.45);
   border-radius: 4px;
-  padding: 2px 4px;
+  padding: 3px 6px;
   pointer-events: none;
 }
 
@@ -5740,27 +5778,29 @@ p {
   background-color: rgba(102, 66, 34, 0.48);
   box-sizing: content-box;
   border-radius: 2px;
+  transform: scale(1.2);
+  transform-origin: top left;
 }
 
-/* Left column */
-.shmotka_1  { top: 44px;  left: 30px; }
-.shmotka_9  { top: 121px; left: 30px; }
-.shmotka_2  { top: 198px; left: 30px; }
-.shmotka_3  { top: 275px; left: 30px; }
+/* Left column (visual x = 6..126) */
+.shmotka_1  { top: 40px;  left: 36px; }
+.shmotka_9  { top: 112px; left: 36px; }
+.shmotka_2  { top: 184px; left: 36px; }
+.shmotka_3  { top: 256px; left: 36px; }
 
-/* Center column */
-.shmotka_0  { top: 6px;   left: 135px; }
-.shmotka_4  { top: 83px;  left: 135px; }
-.shmotka_5  { top: 160px; left: 135px; }
-.shmotka_10 { top: 237px; left: 135px; }
-.shmotka_6  { top: 314px; left: 135px; }
+/* Center column (visual x = 136..256) */
+.shmotka_0  { top: 6px;   left: 166px; }
+.shmotka_4  { top: 78px;  left: 166px; }
+.shmotka_5  { top: 150px; left: 166px; }
+.shmotka_10 { top: 222px; left: 166px; }
+.shmotka_6  { top: 294px; left: 166px; }
 
-/* Right column */
-.shmotka_7  { top: 83px;  left: 240px; }
-.shmotka_11 { top: 160px; left: 240px; }
-.shmotka_8  { top: 237px; left: 240px; }
+/* Right column (visual x = 266..386) */
+.shmotka_7  { top: 78px;  left: 296px; }
+.shmotka_11 { top: 150px; left: 296px; }
+.shmotka_8  { top: 222px; left: 296px; }
 
-/* Uniform crisp slot side controls (Left: Runes, Sharpening, Ancient runes | Right: Crystal, Improvement, Ancient art) */
+/* Symmetrical 3+3 buttons flush with 50x50 artifact (visually 26x19 buttons flanking 60x60 art) */
 .rynu_label,
 .rynu_label_vkl,
 .sharp_label,
@@ -5773,62 +5813,59 @@ p {
 .old_dress,
 .old_dress_vkl {
   position: absolute;
+  width: 22px;
+  min-width: 22px;
+  height: 16px;
   box-sizing: border-box;
-  border-radius: 3px;
+  border-radius: 2px;
   cursor: pointer;
   border: 1px solid rgba(255, 244, 222, 0.35);
   transition: box-shadow 0.12s ease, filter 0.12s ease;
 }
 
-/* Left edge: Runes (top), Sharpening (mid), Ancient runes A (bottom) */
+/* Left edge: Runes (top), Sharpening (mid), Ancient runes A (bot) */
 .rynu_label,
 .rynu_label_vkl {
   top: 0;
-  left: -26px;
-  width: 24px;
-  height: 22px;
-  background: rgba(28, 22, 14, 0.72) url("../../wp-content/assets/shared/artifacts/rune/f.png") center / 19px 19px no-repeat;
+  left: -25px;
+  background: rgba(28, 22, 14, 0.74) url("../../wp-content/assets/shared/artifacts/rune/f.png") center / 14px 14px no-repeat;
 }
 .rynu_label {
-  filter: grayscale(1) brightness(0.88);
+  filter: grayscale(1) brightness(0.9);
 }
 .rynu_label_vkl {
   background-color: #1e3a5f;
   border-color: #38bdf8;
   filter: none;
-  box-shadow: 0 0 6px rgba(56, 189, 248, 0.55);
+  box-shadow: 0 0 5px rgba(56, 189, 248, 0.55);
 }
 
 .sharp_label,
 .sharp_label_vkl {
-  top: 24px;
-  left: -26px;
-  width: 24px;
-  height: 22px;
-  background: rgba(28, 22, 14, 0.72) url("../../wp-content/assets/shared/slots/scroll_1.png") center / 18px 18px no-repeat;
+  top: 17px;
+  left: -25px;
+  background: rgba(28, 22, 14, 0.74) url("../../wp-content/assets/shared/slots/scroll_1.png") center / 14px 14px no-repeat;
 }
 .sharp_label {
-  filter: grayscale(1) brightness(0.88);
+  filter: grayscale(1) brightness(0.9);
 }
 .sharp_label_vkl {
   background-color: #78350f;
   border-color: #f59e0b;
   filter: none;
-  box-shadow: 0 0 6px rgba(245, 158, 11, 0.55);
+  box-shadow: 0 0 5px rgba(245, 158, 11, 0.55);
 }
 
 .ancient_rune,
 .ancient_rune_vkl {
-  top: 48px;
-  left: -26px;
-  width: 24px;
-  height: 17px;
-  font: 700 10px/15px sans-serif;
+  top: 34px;
+  left: -25px;
+  font: 700 9px/14px sans-serif;
   text-align: center;
 }
 .ancient_rune {
   color: #d6c297;
-  background: rgba(28, 22, 14, 0.72);
+  background: rgba(28, 22, 14, 0.74);
 }
 .ancient_rune_vkl {
   color: #fff;
@@ -5836,44 +5873,37 @@ p {
   border-color: #c4b5fd;
 }
 
-/* Right edge: Crystal/Alchemist (top), Improvement P (mid), Ancient artifact Др (bottom) */
+/* Right edge: Crystal (top), Improvement P (mid), Ancient artifact Др (bot) */
 .alximick,
 .alximick_vkl {
   top: 0;
-  left: 52px;
-  width: 24px;
-  height: 16px;
-  background: rgba(28, 22, 14, 0.72) url("../../wp-content/assets/shared/artifacts/blue_crystal.png") center / 14px 14px no-repeat;
+  left: 53px;
+  background: rgba(28, 22, 14, 0.74) url("../../wp-content/assets/shared/artifacts/blue_crystal.png") center / 13px 13px no-repeat;
 }
 .alximick {
-  filter: grayscale(1) brightness(0.85);
+  filter: grayscale(1) brightness(0.88);
 }
 .alximick_vkl {
   background-color: #0c4a6e;
   border-color: #38bdf8;
   filter: none;
-  box-shadow: 0 0 6px rgba(56, 189, 248, 0.55);
+  box-shadow: 0 0 5px rgba(56, 189, 248, 0.55);
 }
 
 .perf_imp_btn {
-  top: 18px;
-  left: 52px;
+  top: 17px;
+  left: 53px;
   right: auto;
-  width: 24px;
-  min-width: 24px;
-  height: 16px;
-  font: 700 10px/14px sans-serif;
+  font: 700 9px/14px sans-serif;
   text-align: center;
   color: #d6c297;
-  background: rgba(28, 22, 14, 0.72);
+  background: rgba(28, 22, 14, 0.74);
 }
 
 .old_dress,
 .old_dress_vkl {
-  top: 36px;
-  left: 52px;
-  width: 24px;
-  height: 16px;
+  top: 34px;
+  left: 53px;
   font: 700 9px/14px sans-serif;
   text-align: center;
   background-image: none;
@@ -5884,7 +5914,7 @@ p {
 }
 .old_dress {
   color: #d6c297;
-  background: rgba(28, 22, 14, 0.72);
+  background: rgba(28, 22, 14, 0.74);
 }
 .old_dress_vkl {
   color: #fff7d6;
