@@ -5673,18 +5673,19 @@ p {
 
 .right_hero_setting {
   position: absolute;
-  top: 0;
-  right: 0;
+  top: 0 !important;
+  left: 408px !important;
+  right: auto !important;
   bottom: 0;
   float: none;
-  width: 268px;
+  width: 268px !important;
   padding: 10px 6px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  overflow-y: auto;
+  overflow: visible !important;
 }
 
 .cleen_hero {
