@@ -273,7 +273,7 @@ window.MLKalkLvl45Data = {"effects":{"19200":[{"buffType":"PARTIAL_RETREAT","tar
     ids.push(idx);
   }
 
-  var ART45 = "url('img/ArtifactSets45.png?4')";
+  var ART45 = "url('img/ArtifactSets45.png?5')";
   var ART45_ROWS = data.sets.length + Object.keys(extraArtRows).length;
 
   function artBg(idx, slot, size) {
@@ -344,7 +344,11 @@ window.MLKalkLvl45Data = {"effects":{"19200":[{"buffType":"PARTIAL_RETREAT","tar
       return a.lv - b.lv || a.idx - b.idx;
     });
     if (kind === "name") {
-      for (i = 0; i < rows.length; i++) parent.appendChild(rows[i].el);
+      var br = parent.querySelector("br");
+      for (i = 0; i < rows.length; i++) {
+        if (br && br.parentNode === parent) parent.insertBefore(rows[i].el, br);
+        else parent.appendChild(rows[i].el);
+      }
       return;
     }
     var marker = parent.querySelector("br") || parent.querySelector("button");
@@ -375,6 +379,7 @@ window.MLKalkLvl45Data = {"effects":{"19200":[{"buffType":"PARTIAL_RETREAT","tar
       el.style.top = (TOP + Math.floor(n / COLS) * PITCH) + "px";
       n += 1;
     }
+    // Snap every button onto the bottom tail below the 8-row grid.
     var btns = picker.querySelectorAll("button");
     for (i = 0; i < btns.length; i++) {
       btns[i].style.position = "absolute";
@@ -443,7 +448,7 @@ window.MLKalkLvl45Data = {"effects":{"19200":[{"buffType":"PARTIAL_RETREAT","tar
         var rs;
         for (rs = 0; rs < 12; rs++) heroes[n].create_list_dress_one(rs);
       }
-      var list = document.getElementById("complect_dres_" + n);
+      var list = document.getElementById("update_art_list_" + n) || document.getElementById("complect_dres_" + n);
       if (list && isArr(data.legacySetPatches)) {
         for (i = 0; i < data.legacySetPatches.length; i++) {
           var legacy = data.legacySetPatches[i];
@@ -469,7 +474,9 @@ window.MLKalkLvl45Data = {"effects":{"19200":[{"buffType":"PARTIAL_RETREAT","tar
           name.className = "name_select_dress";
           name.id = "name_select_dress_" + idx + "_" + n;
           name.setAttribute("onclick", "heroes[" + n + "].to_dress(" + idx + ")");
-          name.textContent = window.db_dress[idx][13];
+          var setLabel = window.db_dress[idx][13];
+          var labelText = Array.isArray(setLabel) ? setLabel[0] : String(setLabel || "");
+          name.innerHTML = "<div class='plus'></div> " + labelText;
           name.title = window.db_dress[idx][12][0];
           insertByLevel(list, name, idx, ".name_select_dress", "name");
         }

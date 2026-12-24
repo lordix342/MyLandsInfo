@@ -401,7 +401,7 @@
 
   function injectSetFilters() {
     for (var n = 0; n < 7; n++) {
-      var box = document.getElementById("complect_dres_" + n);
+      var box = document.getElementById("update_art_list_" + n) || document.getElementById("complect_dres_" + n);
       if (!box || box.querySelector(".ml-picker-bar")) continue;
 
       var bar = document.createElement("div");
@@ -468,7 +468,7 @@
           };
         })(picker, input));
         bar.appendChild(input);
-        picker.insertBefore(bar, picker.firstChild);
+        picker.appendChild(bar);
       }
     }
   }

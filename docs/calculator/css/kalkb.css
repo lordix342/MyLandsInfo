@@ -994,8 +994,8 @@ body {
     position: absolute;
     /* overflow: scroll; */
     width: 609px;
-    /* 7 cell rows: level 4-5 sets add a row on top of the stock 6. */
-    height: 555px;
+    /* 8 cell rows: level 4-5 sets + Elementals (64 items total). */
+    height: 622px;
     top: -2px;
     margin-left: -18px;
   }
@@ -5199,12 +5199,21 @@ p {
 }
 
 .ml-item-search-bar {
-  position: sticky;
-  top: 0;
+  position: absolute;
+  bottom: 8px;
+  left: 192px;
+  width: 240px;
   z-index: 6;
-  background: rgba(248, 233, 200, 0.96);
-  padding: 3px 4px;
-  border-bottom: 1px solid #b38f50;
+  background: transparent;
+  padding: 0;
+  border: 0;
+}
+
+.ml-item-search-bar .ml-item-search {
+  height: 26px;
+  font-size: 12px;
+  padding: 2px 8px;
+  background: #fffdf7;
 }
 
 .ml-rune-preset-bar {

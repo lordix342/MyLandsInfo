@@ -10,7 +10,7 @@ const OUT = "docs/calculator/img/slots45.png";
 
 const PITCH = 67; // vertical distance between cell rows
 const GRID_END = 402; // first y after the 6th cell row
-const EXTRA_ROWS = 1;
+const EXTRA_ROWS = 2;
 
 const src = PNG.sync.read(Buffer.from(await Deno.readFile(SRC)));
 const tail = src.height - GRID_END;
