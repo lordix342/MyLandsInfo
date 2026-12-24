@@ -1743,7 +1743,7 @@ body {
   }
   
   .first_img {
-    background: url("../img/_first2.png?413") no-repeat;
+    background: url("../img/_first2.png?414") no-repeat;
    /* cursor: pointer; */
   }
   
@@ -5117,4 +5117,166 @@ body {
 p {
   margin-bottom: 1rem;
   margin-top: 0;
+}
+
+/* MyLands Info: JSON I/O, set/item search, rune presets & mobile layout */
+.ml-battle-io {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: 10px;
+  vertical-align: middle;
+}
+
+.ml-io-btn {
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+.ml-picker-bar {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  background: #f3e5bb;
+  border-bottom: 1px solid #b38f50;
+  padding: 4px;
+  margin-bottom: 4px;
+}
+
+.ml-set-search,
+.ml-item-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 3px 6px;
+  border: 1px solid #b38f50;
+  border-radius: 4px;
+  background: #fffdf7;
+  font-size: 12px;
+  color: #2f2413;
+}
+
+.ml-lvl-group {
+  display: flex;
+  gap: 3px;
+  margin-top: 4px;
+}
+
+.ml-lvl-btn {
+  flex: 1 1 auto;
+  border: 1px solid #b38f50;
+  background: #fff4de;
+  color: #2f2413;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 4px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.ml-lvl-btn.is-active {
+  background: #b38f50;
+  color: #fff;
+}
+
+.ml-item-search-bar {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  background: rgba(248, 233, 200, 0.96);
+  padding: 3px 4px;
+  border-bottom: 1px solid #b38f50;
+}
+
+.ml-rune-preset-bar {
+  padding: 4px 6px 2px;
+  border-bottom: 1px solid rgba(179, 143, 80, 0.4);
+  margin-bottom: 4px;
+}
+
+.ml-rune-preset-select {
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 11px;
+  max-width: 100%;
+}
+
+.ml-calc-toast {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 9999;
+  background: #2f2413;
+  color: #fff4de;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid #b38f50;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  max-width: calc(100vw - 32px);
+}
+
+.ml-calc-toast.is-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ml-calc-toast.is-error {
+  background: #7f1d1d;
+  border-color: #ef4444;
+}
+
+.complect_dres {
+  width: 245px;
+  height: 260px;
+}
+
+@media (max-width: 820px) {
+  html,
+  body {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #calk {
+    min-width: 0;
+    padding: 0 4px 24px;
+  }
+
+  #volnu,
+  .type_server,
+  #setting_razshet,
+  #rez_faiting {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 4px 6px;
+    font-size: 13px;
+  }
+
+  #volnu .ml-battle-io {
+    display: flex;
+    margin-left: 0;
+    margin-top: 6px;
+  }
+
+  #main_mlgame_div,
+  #attackers-root,
+  #defenders-root {
+    width: 100% !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .type_server label {
+    display: inline-block;
+    margin-right: 8px;
+  }
+
+  .fon_hero_div {
+    max-width: calc(100vw - 16px);
+    overflow: auto;
+  }
 }

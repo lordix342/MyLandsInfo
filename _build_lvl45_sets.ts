@@ -4,9 +4,10 @@
 // localeStrings), so wording, pluralisation and value formatting match what the
 // wiki/heropedia shows. Combat-relevant buffs are additionally emitted as
 // structured rows the calculator engine can add to its bonus lanes.
-const SRC = "_data/sets_lvl45_MILITARY.json";
+const SRC = "_data/sets_lvl45_OPER8.json";
 const CFG = "_data/heroconfig_MILITARY.json";
-const OUT = "offline-mlkalk/calculator/js/lvl45_sets.js";
+const CFG_OPER8 = "_data/heroconfig_OPER8.json";
+const OUT = "docs/calculator/js/lvl45_sets.js";
 const RUNTIME = "_lvl45_runtime.js";
 
 // Calculator slot order for db_dress rows.
@@ -39,6 +40,8 @@ const NEW_KEYS = [
   "DEATHKNIGHT",
   "WATERDRAGON",
   "MINOTAUR",
+  "ROCKGOLEM",
+  "PHOENIX",
 ];
 
 // Legacy slot that already exists in db20.js and has working sprite tiles.
@@ -69,10 +72,13 @@ type Effect = {
 // ---------------------------------------------------------------- locale text
 
 const cfg = JSON.parse(await Deno.readTextFile(CFG));
+const cfgOper8 = JSON.parse(await Deno.readTextFile(CFG_OPER8))["game.service.FHeroConfig"];
 // Buff templates live in localeStrings, artifact/spell names in clientTexts.
 const L = new Map<string, string>([
   ...(cfg.localeStrings?.["@"] ?? []),
   ...(cfg.clientTexts?.["@"] ?? []),
+  ...(cfgOper8?.localeStrings?.M ?? []),
+  ...(cfgOper8?.clientTexts?.M ?? []),
 ]);
 const missing = new Set<string>();
 

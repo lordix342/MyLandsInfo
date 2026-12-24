@@ -1,85 +1,36 @@
-# Artifact update notes (battle calculator)
+# Artifact & Set Update Notes (docs-only pipeline)
 
-## Current state
+This project publishes directly from the repository root (`index.html` + `docs/`). The legacy `offline-mlkalk/` copy and offline PHP server scripts have been removed.
 
-- Local calculator data (`offline-mlkalk/db20.js`) is behind current Heropedia set catalog.
-- Comparison script: `compare-heropedia-sets.ps1`
-- Last diff result: **15 missing set IDs**.
+## Active Data & Build Pipeline
 
-Missing IDs:
+1. **Game config dumps** (`_data/`, gitignored raw files):
+   - `_data/heroconfig_MILITARY.json`
+   - `_data/heroconfig_HEROIC.json`
+   - `_data/heroconfig_OPER8.json` (Operative server, includes Elementals sets)
+   - Distilled JSONs committed in `_data/`: `sets_lvl45_MILITARY.json`, `sets_lvl45_HEROIC.json`, `sets_lvl45_OPER8.json`.
 
-- `LEGIONARY`
-- `MUSKETER`
-- `SNAKE`
-- `WASP`
-- `MANDRAKE`
-- `MAG`
-- `GHOST`
-- `MEDUZE`
-- `SPIDER`
-- `ARCHANGEL`
-- `ILFAR`
-- `WIZARD`
-- `DEATHKNIGHT`
-- `WATERDRAGON`
-- `MINOTAUR`
+2. **Battle calculator level 4–5 sets**:
+   - `_build_art45.ts` builds `docs/calculator/img/ArtifactSets45.png` from `docs/calculator/img/ArtifactAssets.png`.
+     - `ORDER` contains the 15 new sets (`SNAKE`, `WASP`, `MANDRAKE`, `MAG`, `GHOST`, `MEDUZE`, `SPIDER`, `ARCHANGEL`, `ILFAR`, `WIZARD`, `DEATHKNIGHT`, `WATERDRAGON`, `MINOTAUR`, `ROCKGOLEM`, `PHOENIX`), with `MUSKETER` **always last** (`row = data.sets.length`).
+   - `_build_lvl45_sets.ts` + `_lvl45_runtime.js` build `docs/calculator/js/lvl45_sets.js` from `_data/sets_lvl45_OPER8.json` and locale templates.
+     - `ROCKGOLEM` (level 4, *Доспехи геоменталя*) and `PHOENIX` (level 5, *Огненный феникс*) are the Elementals racial sets from `OPER8`.
 
-## Heropedia extraction (step 1 completed)
+3. **Artifacts catalog tab**:
+   - `mlgame_artifact_sets.json` stores set order, artifact codes, and localized names (currently 62 sets).
+   - `scripts/build-artifacts-data.ts` builds `docs/artifacts_data.js` and crops icons into `docs/wp-content/assets/shared/artifacts/`.
+     - Sets found only on `HEROIC`, `MILITARY`, or `OPER8` receive a server badge in `docs/artifacts.html`.
 
-Source used for authoritative set catalog: [MyLands Wiki — Artefacts](https://ru.mlgame.org/wiki-ru/Wiki.jsp?page=Artefacts) and live Heropedia data (`viewType=ARTIFACTS`).
+## Rebuild commands (Deno)
 
-For each missing set, live declarations were confirmed in Heropedia with 11-12 ancient artifacts and passive keys present.
+```powershell
+deno run --allow-read --allow-write _build_art45.ts
+deno run --allow-read --allow-write _build_lvl45_sets.ts
+deno run --allow-read --allow-write --allow-net scripts/build-artifacts-data.ts
+```
 
-Quick validation snapshot:
+## Notes
 
-- `LEGIONARY` -> `Легионер` (`LEGIONARY3_ITEM_PASSIVE_ANCIENT`)
-- `MUSKETER` -> `Мушкетер короля` (`MUSKETER4_FINGER_PASSIVE_ANCIENT`)
-- `SNAKE` -> `Укротитель змей` (`SNAKE4_NECK_PASSIVE_ANCIENT`)
-- `WASP` -> `Дикий шершень` (`WASP4_FINGER_PASSIVE_ANCIENT`)
-- `MANDRAKE` -> `Хранитель леса` (`MANDRAKE4_RIGHT_HAND_PASSIVE_ANCIENT`)
-- `MAG` -> `Ученик Архимага` (`MAG4_RIGHT_HAND_PASSIVE_ANCIENT`)
-- `GHOST` -> `Повелитель духов` (`GHOST4_LEGS_PASSIVE_ANCIENT`)
-- `MEDUZE` -> `Горгона Медуза` (`MEDUZE4_ITEM_PASSIVE_ANCIENT`)
-- `SPIDER` -> `Повелитель Арахнид` (`SPIDER5_LEGS_PASSIVE_ANCIENT`)
-- `ARCHANGEL` -> `Архангел` (`ARCHANGEL5_LEGS_PASSIVE_ANCIENT`)
-- `ILFAR` -> `Доспехи ифрита` (`ILFAR5_NECK_PASSIVE_ANCIENT`)
-- `WIZARD` -> `Мастер-джин` (`WIZARD5_WAIST_PASSIVE_ANCIENT`)
-- `DEATHKNIGHT` -> `Рыцарь смерти` (`DEATHKNIGHT5_THIGH_PASSIVE_ANCIENT`)
-- `WATERDRAGON` -> `Морской эльф` (`WATERDRAGON5_RIGHT_HAND_PASSIVE_ANCIENT`)
-- `MINOTAUR` -> `Доспехи минотавра` (`MINOTAUR5_CHEST_PASSIVE_ANCIENT`)
-
-## Why direct auto-add is unsafe
-
-For battle calculations, each artifact effect must map to exact calculator bonus/formula logic in `js20.js`.
-Adding only text descriptions (without bonus IDs/formulas) will render UI entries but produce incorrect or missing combat effects.
-
-## What is already prepared
-
-- `offline-mlkalk/custom_set_overrides.js` added and connected in `offline-mlkalk/kalklb.php`.
-- This file allows safe extension via patch objects, without editing core `db20.js` every time.
-- `MUSKETER` prototype is now integrated into calculator slot `13` (replacing an inactive set slot) with battle-relevant ancient effects:
-  - enemy scavenger health `-48%`
-  - enemy ranger attack `-54%`
-  - self melee health `+60%`
-  - self melee persecution `+90%`
-  - self melee attack `+60%`
-  - self melee defense `+48`
-  - healers resurrect `+48%`
-  - self+ally melee attack `+30%`
-
-## MUSKETER implementation scope
-
-- Implemented with a custom runtime effect hook (`window.MLKalkApplyCustomSetEffect`) used by `Units.prototype.plus_bonus`.
-- Non-battle economy/passive effects for MUSKETER (science, bag, mission time, etc.) are displayed in tooltip text but intentionally not injected into battle formula paths.
-- The inactive-slot replacement keeps UI stable (no HTML list rework required) while enabling practical testing in current interface.
-
-## Required to finalize full implementation
-
-For each missing set artifact, provide authoritative mapping:
-
-- artifact slot + level
-- exact passive/active effect
-- calculator bonus ID or formula branch in `js20.js`
-- set 9/12 bonus behavior
-
-Once this mapping is available, we can add full support with deterministic combat output.
+- `custom_set_overrides.js` is superseded by `lvl45_sets.js`.
+- Active spell cloaks (e.g. `ARCHANGEL`, `ILFAR`, `WIZARD`, `PHOENIX`) use `BUFF_INFECTION` rather than passive stat lines.
+- Check `docs/calculator/index.html` and `docs/artifacts.html` cache-busting query strings after rebuilding.

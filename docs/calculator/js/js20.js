@@ -1,6 +1,22 @@
 //=====================
 //глoбальные переменные
 //=====================
+function mlRaceFaction(t) {
+    if (t === 0 || t === 1 || t === 6 || t === 8) return 1; // Light: Knights, Light Elves, Wizards, Elementals
+    if (t === 2 || t === 3 || t === 5 || t === 7) return 2; // Dark: Demons, Dark Elves, Undead, Chimeras
+    return 0; // Monsters
+}
+function mlIsEnemyFaction(a, b) {
+    var fa = mlRaceFaction(a), fb = mlRaceFaction(b);
+    return fa !== 0 && fb !== 0 && fa !== fb;
+}
+function mlIsSameFaction(a, b) {
+    var fa = mlRaceFaction(a), fb = mlRaceFaction(b);
+    return fa !== 0 && fa === fb;
+}
+function mlIsSameFactionOtherRace(a, b) {
+    return a !== b && mlIsSameFaction(a, b);
+}
 var skill_ost_mech = [0,0,0,0,0,0,0];
 var skill_presledovanie_assasina = [0,0,0,0,0,0,0];
 var skill_hp_mamonta = [0,0,0,0,0,0,0];
@@ -296,13 +312,7 @@ Units.prototype.plus_bonus = function (num_b, num_ras, num_vraga) {
         //катыль бонус считается только при атаке против вражеской фракции
         if (num_b == 982 || num_b == 983 || num_b == 984 || num_b == 985 || num_b == 986 || num_b == 1557 || num_b == 1558 || num_b == 1605 || num_b == 1606 || num_b == 1607 || num_b == 1608) {
             if (this.number < 2 || this.number == 6) {
-                if (this.type != unitu[2].type && (
-                    (this.type == 0 && (unitu[2].type != 1 && unitu[2].type !=6 && unitu[2].type != 4)) ||
-                    (this.type == 1 && (unitu[2].type != 0 && unitu[2].type !=6 && unitu[2].type != 4)) ||
-                    (this.type == 2 && (unitu[2].type != 3 && unitu[2].type !=5 && unitu[2].type != 4)) ||
-                    (this.type == 3 && (unitu[2].type != 2 && unitu[2].type !=5 && unitu[2].type != 4)) ||
-                    (this.type == 5 && (unitu[2].type != 2 && unitu[2].type !=3 && unitu[2].type != 4)) ||
-                    (this.type == 6 && (unitu[2].type != 1 && unitu[2].type !=0 && unitu[2].type != 4)))) {
+                if (mlIsEnemyFaction(this.type, unitu[2].type)) {
                     flagCheckKastul = true;
 
                     this_number = this.number;
@@ -315,13 +325,7 @@ Units.prototype.plus_bonus = function (num_b, num_ras, num_vraga) {
                 }
             }
             else {
-                if (this.type != unitu[0].type && (
-                    (this.type == 0 && (unitu[2].type != 1 && unitu[2].type !=6 && unitu[2].type != 4)) ||
-                    (this.type == 1 && (unitu[2].type != 0 && unitu[2].type !=6 && unitu[2].type != 4)) ||
-                    (this.type == 2 && (unitu[2].type != 3 && unitu[2].type !=5 && unitu[2].type != 4)) ||
-                    (this.type == 3 && (unitu[2].type != 2 && unitu[2].type !=5 && unitu[2].type != 4)) ||
-                    (this.type == 5 && (unitu[2].type != 2 && unitu[2].type !=3 && unitu[2].type != 4)) ||
-                    (this.type == 6 && (unitu[2].type != 1 && unitu[2].type !=0 && unitu[2].type != 4)))) {
+                if (mlIsEnemyFaction(this.type, unitu[0].type)) {
                     flagCheckKastul = true;
                     this_number = this.number;
                     this_type = this.type;
@@ -1370,7 +1374,7 @@ Units.prototype.get_num = function (num, num2) {
     this.qq[num2] = isNaN(this.qq[num2]) ? 0 : this.qq[num2];
     $("#input_" + num + "_" + num2).val(this.qq[num2]);
     if (!ficha_ruinu || this.number == 2 || this.number == 3 || this.number == 4 || this.number == 5) {
-        switch (ficha_ruinu - 1) {
+        switch (ficha_ruinu - 2) {
             case 7: {
                 this.qq[0] = this.qq[0];
                 this.qq[1] = this.qq[1];
@@ -1891,7 +1895,7 @@ Units.prototype.change_type = function (byl) {
         document.getElementById("input_otst_" + this.number).value = 100;
     }
     if (this.number == 2 && heroes[2].class_hero == 3) {
-        if (document.getElementById("type_" + this.number).selectedIndex == 9) {
+        if (document.getElementById("type_" + this.number).selectedIndex == 10) {
             heroes[2].skils[0] = 5;
             heroes[2].skils[1] = 5;
             heroes[2].skils[2] = 5;
@@ -1921,7 +1925,7 @@ Units.prototype.change_type = function (byl) {
             document.getElementById("skils_" + iks + "_" + this.number).innerHTML = "<br/>" + "<br/>" + heroes[2].skils[iks] + "/5";
         }
     }
-    if (this.type > 7) {
+    if (this.type > 8) {
         ficha_ruinu = this.type;
         this.type = 4;
         //скрываем ненужные войска и обнуляем их
@@ -1940,7 +1944,7 @@ Units.prototype.change_type = function (byl) {
         //            $('.raynd_'+km+'_3,.raynd_'+km+'_4,.raynd_'+km+'_5').hide();
         //        }
 
-        switch (ficha_ruinu - 1) {
+        switch (ficha_ruinu - 2) {
             case 7: {
                 this.lvl[0] = 0;
                 this.lvl[1] = 0;
@@ -3312,7 +3316,7 @@ Heroes.prototype.update_hero_image = function (class_hero, profa, m_zh, num) {
     if (np2) np2.style.display = 'inline-block';
 
     if (this.class_hero == 8) {
-        if (document.getElementById("type_" + this.number).selectedIndex == 9) {
+        if (document.getElementById("type_" + this.number).selectedIndex == 10) {
             this.skils[0] = 4;
             this.skils[1] = 4;
             this.skils[2] = 4;
@@ -5939,7 +5943,7 @@ unitu[i].type - это номер выбранной рассы
 */
 //alert("Выводим ID территории, если ее поменять " + db_teretory[teretory][1])
         //стандартные бонусы тереторий
-        if (db_teretory[teretory][1] == unitu[i].type && !unitu[i].red || db_teretory[teretory][1] == 3 && unitu[i].type == 5  && !unitu[i].red || db_teretory[teretory][1] == 1 && unitu[i].type == 6  && !unitu[i].red || db_teretory[teretory][1] == 2 && unitu[i].type == 7  && !unitu[i].red) {
+        if (db_teretory[teretory][1] == unitu[i].type && !unitu[i].red || db_teretory[teretory][1] == 3 && unitu[i].type == 5  && !unitu[i].red || db_teretory[teretory][1] == 1 && unitu[i].type == 6  && !unitu[i].red || db_teretory[teretory][1] == 2 && unitu[i].type == 7  && !unitu[i].red || db_teretory[teretory][1] == 0 && unitu[i].type == 8 && !unitu[i].red) {
 
             j = 0;
             do {
@@ -9659,13 +9663,13 @@ function se_info(num, num_unit) {
 
 
         //бонусы фракционки
-        if ((!unitu[0].type && unitu[2].type == 1 || !unitu[2].type && unitu[0].type == 1 || unitu[0].type == 0 && unitu[2].type == 6 || unitu[0].type == 1 && unitu[2].type == 6 || unitu[0].type == 6 && unitu[2].type == 0 || unitu[0].type == 6 && unitu[2].type == 1 || unitu[0].type == 2 && unitu[2].type == 3 || unitu[0].type == 3 && unitu[2].type == 2 || unitu[0].type == 2 && unitu[2].type == 5 || unitu[0].type == 5 && unitu[2].type == 2 || unitu[0].type == 3 && unitu[2].type == 5 || unitu[0].type == 5 && unitu[2].type == 3 ) && !unitu[2].red) {
+        if (mlIsSameFactionOtherRace(unitu[0].type, unitu[2].type) && !unitu[2].red) {
             unitu[0].bonus_damag_add_all(-25);
         }
-        if ((!unitu[1].type && unitu[2].type == 1 || !unitu[2].type && unitu[1].type == 1 || unitu[1].type == 0 && unitu[2].type == 6 || unitu[1].type == 1 && unitu[2].type == 6 || unitu[1].type == 6 && unitu[2].type == 0 || unitu[1].type == 6 && unitu[2].type == 1 || unitu[1].type == 2 && unitu[2].type == 3 || unitu[1].type == 3 && unitu[2].type == 2 || unitu[1].type == 2 && unitu[2].type == 5 || unitu[1].type == 5 && unitu[2].type == 2 || unitu[1].type == 3 && unitu[2].type == 5 || unitu[1].type == 5 && unitu[2].type == 3 ) && !unitu[2].red) {
+        if (mlIsSameFactionOtherRace(unitu[1].type, unitu[2].type) && !unitu[2].red) {
             unitu[1].bonus_damag_add_all(-25);
         }
-        if ((!unitu[6].type && unitu[2].type == 1 || !unitu[2].type && unitu[6].type == 1 || unitu[6].type == 0 && unitu[2].type == 6 || unitu[6].type == 1 && unitu[2].type == 6 || unitu[6].type == 6 && unitu[2].type == 0 || unitu[6].type == 6 && unitu[2].type == 1 || unitu[6].type == 2 && unitu[2].type == 3 || unitu[6].type == 3 && unitu[2].type == 2 || unitu[6].type == 2 && unitu[2].type == 5 || unitu[6].type == 5 && unitu[2].type == 2 || unitu[6].type == 3 && unitu[2].type == 5 || unitu[6].type == 5 && unitu[2].type == 3 ) && !unitu[2].red) {
+        if (mlIsSameFactionOtherRace(unitu[6].type, unitu[2].type) && !unitu[2].red) {
             unitu[6].bonus_damag_add_all(-25);
         }
         //бонусы защиты от укреплений
@@ -11600,11 +11604,14 @@ function rashet() {
 
  
         //бонусы фракционки
-        if ((!unitu[0].type && unitu[2].type == 1 || !unitu[2].type && unitu[0].type == 1 || !unitu[0].type && unitu[2].type == 6 || !unitu[2].type && unitu[0].type == 6  || unitu[0].type == 2 && unitu[2].type == 3 || unitu[0].type == 3 && unitu[2].type == 2 || unitu[0].type == 2 && unitu[2].type == 5 || unitu[0].type == 5 && unitu[2].type == 2 || unitu[0].type == 3 && unitu[2].type == 5 || unitu[0].type == 5 && unitu[2].type == 3 ) && !unitu[2].red) {
+        if (mlIsSameFactionOtherRace(unitu[0].type, unitu[2].type) && !unitu[2].red) {
             unitu[0].bonus_damag_add_all(-25);
         }
-        if ((!unitu[1].type && unitu[2].type == 1 || !unitu[2].type && unitu[1].type == 1 || !unitu[1].type && unitu[2].type == 6 || !unitu[2].type && unitu[1].type == 6  || unitu[1].type == 2 && unitu[2].type == 3 || unitu[1].type == 3 && unitu[2].type == 2 || unitu[1].type == 2 && unitu[2].type == 5 || unitu[1].type == 5 && unitu[2].type == 2 || unitu[1].type == 3 && unitu[2].type == 5 || unitu[1].type == 5 && unitu[2].type == 3 ) && !unitu[2].red) {
+        if (mlIsSameFactionOtherRace(unitu[1].type, unitu[2].type) && !unitu[2].red) {
             unitu[1].bonus_damag_add_all(-25);
+        }
+        if (mlIsSameFactionOtherRace(unitu[6].type, unitu[2].type) && !unitu[2].red) {
+            unitu[6].bonus_damag_add_all(-25);
         }
 
         //бонусы защиты от укреплений
@@ -14425,19 +14432,7 @@ if (xilu[6] > 0) {
             unitu[6].ataks = isNaN(unitu[6].ataks) ? 0 : Math.round(unitu[6].ataks);
 
             //определение является ли рейтин отрецательным для 1-го атакующего
-            if (unitu[0].type == unitu[2].type && !unitu[2].red ||
-               !unitu[0].type && unitu[2].type == 1 && !unitu[2].red || 
-                unitu[0].type == 1 && !unitu[2].type && !unitu[2].red ||
-                unitu[0].type == 0 && unitu[2].type == 6 && !unitu[2].red ||
-                unitu[0].type == 6 && unitu[2].type == 0 && !unitu[2].red ||
-                unitu[0].type == 1 && unitu[2].type == 6 && !unitu[2].red ||
-                unitu[0].type == 6 && unitu[2].type == 1 && !unitu[2].red ||
-                unitu[0].type == 3 && unitu[2].type == 2 && !unitu[2].red ||
-                unitu[0].type == 2 && unitu[2].type == 3 && !unitu[2].red ||
-                unitu[0].type == 5 && unitu[2].type == 3 && !unitu[2].red ||
-                unitu[0].type == 3 && unitu[2].type == 5 && !unitu[2].red ||
-                unitu[0].type == 5 && unitu[2].type == 2 && !unitu[2].red ||
-                unitu[0].type == 2 && unitu[2].type == 5 && !unitu[2].red ) {
+            if (mlIsSameFaction(unitu[0].type, unitu[2].type) && !unitu[2].red) {
                 //снижение отрецательной бонусом
                 unitu[0].ataks += unitu[0].ataks / 100 * unitu[0].bonusu[27];  //Проверить!!!!!!!!!!!!!!!!!!!!!!!!!!!!! - на -
                 unitu[0].ataks = isNaN(unitu[0].ataks) ? 0 : Math.round(unitu[0].ataks);
@@ -14452,18 +14447,7 @@ if (xilu[6] > 0) {
 
             }
             //определение является ли рейтин отрецательным для 2-го атакующего
-            if (unitu[1].type == unitu[2].type && !unitu[2].red || !unitu[1].type && unitu[2].type == 1 && !unitu[2].red ||
-                unitu[1].type == 1 && !unitu[2].type && !unitu[2].red ||
-                unitu[1].type == 0 && unitu[2].type == 6 && !unitu[2].red ||
-                unitu[1].type == 6 && unitu[2].type == 0 && !unitu[2].red ||
-                unitu[1].type == 1 && unitu[2].type == 6 && !unitu[2].red ||
-                unitu[1].type == 6 && unitu[2].type == 1 && !unitu[2].red ||
-                unitu[1].type == 3 && unitu[2].type == 2 && !unitu[2].red || 
-                unitu[1].type == 2 && unitu[2].type == 3 && !unitu[2].red ||
-                unitu[1].type == 5 && unitu[2].type == 3 && !unitu[2].red ||
-                unitu[1].type == 3 && unitu[2].type == 5 && !unitu[2].red ||
-                unitu[1].type == 5 && unitu[2].type == 2 && !unitu[2].red ||
-                unitu[1].type == 2 && unitu[2].type == 5 && !unitu[2].red ) {
+            if (mlIsSameFaction(unitu[1].type, unitu[2].type) && !unitu[2].red) {
                 //снижение отрецательной бонусом
                 unitu[1].ataks += unitu[1].ataks / 100 * unitu[1].bonusu[27];
                 unitu[1].ataks = isNaN(unitu[1].ataks) ? 0 : Math.round(unitu[1].ataks);
@@ -14478,18 +14462,7 @@ if (xilu[6] > 0) {
             }
 
             //определение является ли рейтин отрецательным для 3-го атакующего
-            if (unitu[6].type == unitu[2].type && !unitu[2].red || !unitu[6].type && unitu[2].type == 1 && !unitu[2].red ||
-                unitu[6].type == 1 && !unitu[2].type && !unitu[2].red ||
-                unitu[6].type == 0 && unitu[2].type == 6 && !unitu[2].red ||
-                unitu[6].type == 6 && unitu[2].type == 0 && !unitu[2].red ||
-                unitu[6].type == 1 && unitu[2].type == 6 && !unitu[2].red ||
-                unitu[6].type == 6 && unitu[2].type == 1 && !unitu[2].red ||
-                unitu[6].type == 3 && unitu[2].type == 2 && !unitu[2].red || 
-                unitu[6].type == 2 && unitu[2].type == 3 && !unitu[2].red ||
-                unitu[6].type == 5 && unitu[2].type == 3 && !unitu[2].red ||
-                unitu[6].type == 3 && unitu[2].type == 5 && !unitu[2].red ||
-                unitu[6].type == 5 && unitu[2].type == 2 && !unitu[2].red ||
-                unitu[6].type == 2 && unitu[2].type == 5 && !unitu[2].red ) {
+            if (mlIsSameFaction(unitu[6].type, unitu[2].type) && !unitu[2].red) {
                 //снижение отрецательной бонусом
                 unitu[6].ataks += unitu[6].ataks / 100 * unitu[6].bonusu[27];
                 unitu[6].ataks = isNaN(unitu[6].ataks) ? 0 : Math.round(unitu[6].ataks);

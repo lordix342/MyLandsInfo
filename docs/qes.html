@@ -6,6 +6,7 @@
     background-color: #f4e0b6;
 ">
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!--
 <link rel='stylesheet' id='starter-init-css'  href='http://mlblog.info/wp-content/themes/starter/css/init.css?ver=2023-04' type='text/css' media='all' />
@@ -53,6 +54,15 @@
 .quest_body_helper {float: left; margin: 0 5px 5px 0;}
 .quest_body_icon {float: right; margin: 0 0 5px 5px;}
 .quest_body_text {padding: 5px; display: inline-block; width: 700px; max-width:95%;}
+@media (max-width: 720px) {
+  .quest_header {height: auto; min-height: 30px; line-height: 22px; overflow: hidden; padding: 4px 0;}
+  .quest_header_title {float: none; display: inline-block; max-width: calc(100% - 10px); word-break: break-word;}
+  .quest_header_server IMG, .quest_header_icons IMG, .quest_header_icon IMG {height: 18px;}
+  .quest_body_text {width: 100%; max-width: 100%; box-sizing: border-box;}
+  .quest_pre {flex: 0 0 10px; width: 10px;}
+  .quest_pre IMG {width: 10px;}
+  .quest {width: auto !important; flex: 1 1 0; min-width: 0;}
+}
 .quest_body_rewserver {display: block; text-decoration: underline; margin-top: 10px; line-height: 25px; font-weight: bold;}
 .quest_body_reward {display: block; line-height: 25px;}
 .quest_body_bg {display: block; font-weight: bold; margin: 10px 0 5px;}
@@ -15341,6 +15351,7 @@ DIV[data-content="personal-quests"] {display: block; width: 100%; border: 1px so
 			<span class='quest_body_rewserver'>Награда на серверах: шахтерский, боевой, экономический, тактический</span><span class='quest_body_reward'> <span class='subspell'>Подарок<span><object  data="/wp-content/shared/hero/gold_prison.png" width="60" height="60"><param name="movie" value="/wp-content/shared/hero/gold_prison.png"><param name="quality" value="high"></object></span></span>  на  360 дней<br></span><span class='quest_body_reward'>Случайный свиток  5  уровня<br></span><span class='quest_body_reward'>Случайный свиток  5  уровня<br></span>
 		</div>
 	</div></div></div><div class='quest-children-holder'></div></div>
+	<div style="display:none !important" data-hidden-categories="true">
 	<br><hr>
 	<h3 data-i18n="quests.social">Квесты социальных сетей</h3>
 	<button class="accordion"><i data-i18n="quests.show">Отобразить квесты:</i></button><div class="panel">
@@ -18356,6 +18367,7 @@ DIV[data-content="personal-quests"] {display: block; width: 100%; border: 1px so
     
 
     </div></div></div>
+	</div>
 	<br><hr>
 	<h3 data-i18n="quests.newChains"> Новые цепочки квестов</h3>
 	<button class="accordion"><i data-i18n="quests.show">Отобразить квесты:</i></button><div class="panel">
@@ -26047,6 +26059,7 @@ DIV[data-content="personal-quests"] {display: block; width: 100%; border: 1px so
 	  var visibleCount = 0;
 
 	  for (var i = 0; i < holders.length; i++) {
+		if (holders[i].closest("[data-hidden-categories]")) continue;
 		var titleEl = holders[i].querySelector(".quest_header_title");
 		var title = titleEl ? titleEl.textContent.toLowerCase() : "";
 		var match = !query || title.indexOf(query) !== -1;
@@ -26057,6 +26070,7 @@ DIV[data-content="personal-quests"] {display: block; width: 100%; border: 1px so
 	  }
 
 	  for (i = 0; i < acc.length; i++) {
+		if (acc[i].closest("[data-hidden-categories]")) continue;
 		var panel = acc[i].nextElementSibling;
 		var heading = sectionHeading(acc[i]);
 		var panelHolders = panel.querySelectorAll(".quest-holder");

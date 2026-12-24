@@ -5,8 +5,8 @@
 import { Buffer } from "node:buffer";
 import { PNG } from "npm:pngjs";
 
-const SRC = "offline-mlkalk/calculator/img/slots.png";
-const OUT = "offline-mlkalk/calculator/img/slots45.png";
+const SRC = "docs/calculator/img/slots.png";
+const OUT = "docs/calculator/img/slots45.png";
 
 const PITCH = 67; // vertical distance between cell rows
 const GRID_END = 402; // first y after the 6th cell row

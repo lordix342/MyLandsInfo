@@ -13,16 +13,26 @@
       font-family: Arial, sans-serif;
       background: #f4e0b6;
       color: #222;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
     }
     .topbar {
       position: sticky;
       top: 0;
       z-index: 10;
       display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
       gap: 8px;
       padding: 10px;
       border-bottom: 1px solid #cfb68f;
       background: #f8e9c8;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 0 0 auto;
     }
     .tab-btn {
       border: 1px solid #b38f50;
@@ -32,6 +42,8 @@
       border-radius: 8px;
       cursor: pointer;
       font-weight: 600;
+      white-space: nowrap;
+      flex: 0 0 auto;
     }
     .tab-btn.active {
       background: #b38f50;
@@ -39,7 +51,8 @@
     }
     .panel {
       display: none;
-      height: calc(100vh - 60px);
+      flex: 1 1 auto;
+      min-height: 0;
     }
     .panel.active {
       display: block;
@@ -54,6 +67,7 @@
       margin-left: auto;
       display: flex;
       gap: 6px;
+      flex: 0 0 auto;
     }
     .lang-btn {
       border: 1px solid #b38f50;
@@ -64,13 +78,29 @@
       cursor: pointer;
       font-weight: 700;
       min-width: 44px;
+      flex: 0 0 auto;
     }
     .lang-btn.is-active {
       background: #b38f50;
       color: #fff;
     }
+    @media (max-width: 640px) {
+      .topbar {
+        gap: 6px;
+        padding: 6px 8px;
+      }
+      .tab-btn {
+        padding: 8px 10px;
+        font-size: 13px;
+      }
+      .lang-btn {
+        padding: 8px 9px;
+        font-size: 12px;
+        min-width: 38px;
+      }
+    }
   </style>
-  <script src="docs/i18n.js?8"></script>
+  <script src="docs/i18n.js?10"></script>
 </head>
 <body>
   <div class="topbar">
@@ -90,7 +120,7 @@
   </section>
 
   <section id="battle" class="panel">
-    <iframe src="docs/calculator/index.html?v=13" data-i18n-title="iframe.battle" title="Battle Calculator"></iframe>
+    <iframe src="docs/calculator/index.html?v=14" data-i18n-title="iframe.battle" title="Battle Calculator"></iframe>
   </section>
 
   <section id="runes" class="panel">

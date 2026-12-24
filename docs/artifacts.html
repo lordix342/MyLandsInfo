@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title data-i18n="tab.arts">Артефакти</title>
-  <script src="i18n.js?8"></script>
-  <script src="artifacts_data.js?3"></script>
+  <script src="i18n.js?9"></script>
+  <script src="artifacts_data.js?4"></script>
   <style>
     :root {
       --parchment: #f4e0b6;
@@ -331,6 +331,37 @@
     .tip .up-cost {
       margin-top: 2px;
     }
+
+    @media (max-width: 720px) {
+      .toolbar {
+        padding: 8px 10px;
+        gap: 6px;
+      }
+      .toolbar h1 {
+        font-size: 16px;
+        flex: 1 1 100%;
+        margin: 0;
+      }
+      .search {
+        flex: 1 1 100%;
+        max-width: 100%;
+      }
+      .btn-group {
+        flex-wrap: wrap;
+      }
+      main,
+      .set-card,
+      table {
+        max-width: 100%;
+      }
+      main {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      table {
+        min-width: 560px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -439,7 +470,7 @@
           html += "<section class='set'><div class='set-head'>" +
             "<span class='set-name' data-s='" + set._i + "'>" + esc(set.name) + "</span>" +
             "<span class='badge'>" + esc(t("arts.level", { n: set.level })) + "</span>" +
-            (set.servers ? "<span class='badge'>" + esc(t("arts.onlyServer", { server: set.servers })) + "</span>" : "") +
+            (set.servers ? "<span class='badge'>" + esc(t("arts.onlyServer", { server: t("arts.server." + set.servers) === "arts.server." + set.servers ? set.servers : t("arts.server." + set.servers) })) + "</span>" : "") +
             "<span class='set-total'>" + esc(t("arts.setTotal")) + ": " + esc(t("arts.setRegular")) + " <b>" + money(sum(set.items, "sell")) +
             "</b> · " + esc(t("arts.setAncient")) + " <b class='anc'>" + money(sum(set.items, "ancient")) + "</b></span>" +
             "</div><div class='items'>" + g.items.map(function (it) { return itemHtml(set, it); }).join("") + "</div></section>";

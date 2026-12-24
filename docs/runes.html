@@ -514,6 +514,34 @@
       color: #6b572e;
       font-weight: 600;
     }
+
+    @media (max-width: 780px) {
+      .layout {
+        height: auto;
+      }
+      .page {
+        flex-direction: column;
+        padding: 10px;
+        gap: 12px;
+      }
+      .hero-pane {
+        flex: 0 0 auto;
+        width: 100%;
+        box-sizing: border-box;
+        align-items: center;
+      }
+      .rune-pane {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px;
+      }
+      .rune-mode {
+        flex-wrap: wrap;
+      }
+      .combo-card {
+        flex-wrap: wrap;
+      }
+    }
   </style>
 </head>
 <body>

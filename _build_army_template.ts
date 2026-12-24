@@ -1,8 +1,8 @@
 // Builds calculator/js/army_template.js from one canonical army panel
 // (army_5) and rewrites index.html to render all 7 panels from that template.
 
-const HTML_PATH = "D:/MyLands/Quests/offline-mlkalk/calculator/index.html";
-const OUT_JS = "D:/MyLands/Quests/offline-mlkalk/calculator/js/army_template.js";
+const HTML_PATH = "D:/MyLands/Quests/docs/calculator/index.html";
+const OUT_JS = "D:/MyLands/Quests/docs/calculator/js/army_template.js";
 const html = await Deno.readTextFile(HTML_PATH);
 
 function sliceBetween(src: string, startNeedle: string, endNeedle: string): { start: number; end: number; text: string } {

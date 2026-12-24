@@ -1,4 +1,4 @@
-// Builds offline-mlkalk/artifacts_data.js for artifacts.html.
+// Builds docs/artifacts_data.js for artifacts.html.
 // Prices: _data/heroconfig_MILITARY.json (+ HEROIC to mark server-specific sets).
 // Names/sets: mlgame_artifact_sets.json. Pictures: cut from the game's ArtifactAssets
 // atlas (positions from the heropedia assets manifest), server files as a fallback.
@@ -11,7 +11,7 @@ import { PNG } from "npm:pngjs";
 
 type Obj = Record<string, unknown>;
 
-const SITE = "offline-mlkalk";
+const SITE = "docs";
 const ART_DIR = `${SITE}/wp-content/assets/shared/artifacts`;
 const REMOTE = "https://ru.mlgame.org/shared/artifacts/";
 const DOWNLOAD = !Deno.args.includes("--no-download");
@@ -65,16 +65,24 @@ function collect(file: string) {
     const o = v as Obj;
     if (typeof o["@id"] === "string") byId.set(o["@id"] as string, o);
     if (o["@c"] === "game.model.heroes.artifacts.ArtifactDeclaration") arts.push(o);
+    if (o["game.model.heroes.artifacts.ArtifactDeclaration"]) arts.push(o["game.model.heroes.artifacts.ArtifactDeclaration"] as Obj);
     for (const k in o) walk(o[k]);
   };
   walk(root);
   const deref = (x: unknown) => {
     const o = x as Obj | null;
-    return o && typeof o["@ref"] === "string" ? byId.get(o["@ref"] as string) ?? null : o;
+    if (!o) return null;
+    const ref = typeof o["@ref"] === "string" ? (byId.get(o["@ref"] as string) ?? null) : o;
+    if (ref && ref["game.model.heroes.Cost"]) return ref["game.model.heroes.Cost"] as Obj;
+    return ref;
   };
   const out = new Map<string, { level: number; part: string; twoHanded: boolean; pearl: number; buyOut: number }>();
   for (const a of arts) {
-    const part = Array.isArray(a.part) ? String(a.part[1]) : String(a.part);
+    const part = Array.isArray(a.part)
+      ? String(a.part[1])
+      : (a.part && typeof a.part === "object")
+        ? String(Object.values(a.part as Obj)[0])
+        : String(a.part);
     out.set(String(a.name), {
       level: Number(a.level),
       part,
@@ -110,6 +118,7 @@ async function pool<T>(items: T[], n: number, fn: (x: T) => Promise<void>) {
 
 const military = collect("_data/heroconfig_MILITARY.json");
 const heroic = collect("_data/heroconfig_HEROIC.json");
+const oper8 = collect("_data/heroconfig_OPER8.json");
 const meta = JSON.parse(Deno.readTextFileSync("mlgame_artifact_sets.json"));
 const texts = meta.texts as Record<string, string>;
 
@@ -234,6 +243,7 @@ for (const s of setOrder) {
   const base = s.codes.filter((c) => !c.endsWith("_ANCIENT"));
   const inMil = base.some((c) => military.has(c));
   const inHer = base.some((c) => heroic.has(c));
+  const inOper = base.some((c) => oper8.has(c));
   const set: SetOut = {
     key: s.key,
     name: texts[`SET_${s.key}_NAME`] ?? s.key,
@@ -241,10 +251,11 @@ for (const s of setOrder) {
     items: [],
   };
   if (inMil !== inHer) set.servers = inMil ? "MILITARY" : "HEROIC";
+  else if (!inMil && !inHer && inOper) set.servers = "OPER8";
   for (const code of base) {
-    const a = military.get(code) ?? heroic.get(code);
+    const a = military.get(code) ?? heroic.get(code) ?? oper8.get(code);
     if (!a) continue;
-    const anc = military.get(code + "_ANCIENT") ?? heroic.get(code + "_ANCIENT");
+    const anc = military.get(code + "_ANCIENT") ?? heroic.get(code + "_ANCIENT") ?? oper8.get(code + "_ANCIENT");
     const item: Item = {
       slot: a.part,
       code,
@@ -343,7 +354,7 @@ sets.sort((a, b) => a.level - b.level || setOrder.findIndex((s) => s.key === a.k
 
 const total = sets.reduce((n, s) => n + s.items.length, 0);
 const noImg = sets.flatMap((s) => s.items.filter((i) => !i.img).map((i) => i.code));
-const payload = { source: "heroconfig (MILITARY/HEROIC)", generated: new Date().toISOString().slice(0, 10), sets };
+const payload = { source: "heroconfig (MILITARY/HEROIC/OPER8)", generated: new Date().toISOString().slice(0, 10), sets };
 await Deno.writeTextFile(`${SITE}/artifacts_data.js`, "window.ML_ARTIFACTS = " + JSON.stringify(payload) + ";\n");
 
 console.log(`sets ${sets.length}, artifacts ${total}, cut from atlas ${cropped}, downloaded ${downloaded}, without picture ${noImg.length}: ${noImg.join(" ")}`);

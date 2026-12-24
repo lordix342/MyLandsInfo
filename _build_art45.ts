@@ -1,8 +1,8 @@
 import { Buffer } from "node:buffer";
 import { PNG } from "npm:pngjs";
 
-const SRC = "offline-mlkalk/calculator/img/ArtifactAssets.png";
-const OUT = "offline-mlkalk/calculator/img/ArtifactSets45.png";
+const SRC = "docs/calculator/img/ArtifactAssets.png";
+const OUT = "docs/calculator/img/ArtifactSets45.png";
 
 // heropedia display order -> calculator slot
 // 0 BACK, 1 CHEST, 2 FINGER, 3 HEAD, 4 ITEM, 5 WEAPON, 6 LEGS,
@@ -27,12 +27,14 @@ const SETS: Record<string, (number[] | null)[]> = {
   // From assets.*.json / ArtifactAssets atlas:
   // shared/artifacts/4/musketer/{back,wear,ring,helmet,item,weapon,footwear,necklace,weapon_offhand,thigh,belt,wrist}.png
   MUSKETER: [[436, 441], [250, 440], [312, 440], [1056, 436], [1118, 436], [1180, 436], [1242, 436], [1304, 436], [1366, 436], [1428, 436], [1614, 386], [1676, 386]],
+  ROCKGOLEM: [[1388, 1312], [1387, 1188], [1387, 1126], [1387, 1064], [1387, 1002], [1387, 940], [1387, 878], [1387, 816], [1387, 754], [1380, 506], [1380, 444], [1380, 382]],
+  PHOENIX: [[1504, 258], [1504, 196], [1504, 134], [1504, 72], [1504, 10], [1566, 444], [1628, 444], [1690, 444], [1752, 444], [1814, 444], [1876, 444], [1938, 444]],
 };
 
 const ORDER = [
   "SNAKE", "WASP", "MANDRAKE", "MAG", "GHOST", "MEDUZE",
   "SPIDER", "ARCHANGEL", "ILFAR", "WIZARD", "DEATHKNIGHT", "WATERDRAGON", "MINOTAUR",
-  "MUSKETER",
+  "ROCKGOLEM", "PHOENIX", "MUSKETER",
 ];
 
 const TILE = 50;
