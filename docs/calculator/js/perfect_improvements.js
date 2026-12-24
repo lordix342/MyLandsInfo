@@ -490,15 +490,15 @@
     el.style.display = "block";
 
     var rect = anchorEl.getBoundingClientRect();
-    var popW = el.offsetWidth || 260;
-    var popH = el.offsetHeight || 220;
-    var left = rect.right + 8 + window.scrollX;
+    var popW = el.offsetWidth || 274;
+    var popH = el.offsetHeight || 240;
+    var left = rect.right + 8;
     if (rect.right + 8 + popW > window.innerWidth - 8) {
-      left = Math.max(8 + window.scrollX, rect.left - popW - 8 + window.scrollX);
+      left = Math.max(8, rect.left - popW - 8);
     }
-    var top = rect.top + window.scrollY;
+    var top = rect.top;
     if (rect.top + popH > window.innerHeight - 8) {
-      top = Math.max(8 + window.scrollY, window.innerHeight - popH - 8 + window.scrollY);
+      top = Math.max(8, window.innerHeight - popH - 8);
     }
     el.style.left = left + "px";
     el.style.top = top + "px";

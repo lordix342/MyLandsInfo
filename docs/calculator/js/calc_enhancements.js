@@ -25,6 +25,14 @@
       "calc.runePresetGroupHybrid": "Hybrid",
       "calc.runePresetHint": "Rune word preset",
       "calc.runeLimitToast": "Maximum {max} runes per artifact",
+      "calc.runeTabRunes": "Runes & Rune words",
+      "calc.runeTabSharp": "Sharpening & Bonuses",
+      "calc.slotBtnRunes": "Runes and rune words",
+      "calc.slotBtnSharp": "Sharpening and extra bonuses",
+      "calc.slotBtnAlch": "Alchemist / crystal artifact bonus",
+      "calc.slotBtnOld": "Ancient artifact (toggle)",
+      "calc.slotOldTag": "An",
+      "calc.slotLegend": "Left: Runes · Sharpening · A Ancient runes | Right: Crystal · P Improvement · An Ancient art",
       "calc.apply": "Apply"
     };
     var s = fallbacks[key] || key;
@@ -814,6 +822,155 @@
       }
     }
     syncAncientRuneBtn(heroIdx, slot);
+    syncSharpBtn(heroIdx, slot);
+  }
+
+  function syncSharpBtn(heroIdx, slot) {
+    var hero = window.heroes && window.heroes[heroIdx];
+    var hasSharp = false;
+    if (hero && hero.rynu && hero.rynu[slot] && Array.isArray(hero.rynu[slot][1])) {
+      var arr = hero.rynu[slot][1];
+      for (var i = 0; i < arr.length; i++) {
+        if ((Number(arr[i]) || 0) !== 0) { hasSharp = true; break; }
+      }
+    }
+    var btn = document.getElementById("sharp_label_" + slot + "_" + heroIdx);
+    if (btn) {
+      btn.className = hasSharp ? "sharp_label_vkl" : "sharp_label";
+      btn.title = t("calc.slotBtnSharp");
+    }
+  }
+
+  function splitRuneAndSharpPanel(panel, n, slot) {
+    if (!panel || panel.getAttribute("data-ml-split") === "1") return;
+    panel.setAttribute("data-ml-split", "1");
+
+    // Find the div containing the "ЗАТОЧКИ" heading
+    var sharpMarker = null;
+    var h5s = panel.querySelectorAll("h5");
+    for (var i = 0; i < h5s.length; i++) {
+      if ((h5s[i].textContent || "").indexOf("ЗАТОЧКИ") !== -1) {
+        sharpMarker = h5s[i].parentNode && h5s[i].parentNode !== panel ? h5s[i].parentNode : h5s[i];
+        break;
+      }
+    }
+    if (!sharpMarker) return;
+
+    var runesPane = document.createElement("div");
+    runesPane.className = "ml-rp-pane ml-rp-runes";
+    var sharpPane = document.createElement("div");
+    sharpPane.className = "ml-rp-pane ml-rp-sharp";
+    sharpPane.style.display = "none";
+
+    // Move existing live nodes into the two panes without breaking jQuery listeners
+    var children = [];
+    for (var c = panel.firstChild; c; c = c.nextSibling) children.push(c);
+    var inSharp = false;
+    for (var k = 0; k < children.length; k++) {
+      var node = children[k];
+      if (node === sharpMarker) inSharp = true;
+      if (inSharp) sharpPane.appendChild(node);
+      else runesPane.appendChild(node);
+    }
+
+    // Add bottom action buttons inside sharpPane too so Apply/Clear are always handy
+    var sharpFoot = document.createElement("div");
+    sharpFoot.className = "ml-rp-foot";
+    var applyBtn = document.createElement("button");
+    applyBtn.type = "button";
+    applyBtn.className = "hide_select_rynu button_nw_mrg";
+    applyBtn.style.marginLeft = "0";
+    applyBtn.textContent = t("calc.apply");
+    applyBtn.addEventListener("click", function () {
+      if (typeof window.hide_menu_rynu === "function") window.hide_menu_rynu(slot, n);
+    });
+    sharpFoot.appendChild(applyBtn);
+    sharpPane.appendChild(sharpFoot);
+
+    var tabBar = document.createElement("div");
+    tabBar.className = "ml-rp-tabs";
+    var tabRunes = document.createElement("button");
+    tabRunes.type = "button";
+    tabRunes.className = "ml-rp-tab is-active";
+    tabRunes.setAttribute("data-tab", "runes");
+    tabRunes.textContent = t("calc.runeTabRunes");
+    tabRunes.addEventListener("click", function (e) {
+      e.stopPropagation();
+      switchRuneTab(n, slot, "runes");
+    });
+
+    var tabSharp = document.createElement("button");
+    tabSharp.type = "button";
+    tabSharp.className = "ml-rp-tab";
+    tabSharp.setAttribute("data-tab", "sharp");
+    tabSharp.textContent = t("calc.runeTabSharp");
+    tabSharp.addEventListener("click", function (e) {
+      e.stopPropagation();
+      switchRuneTab(n, slot, "sharp");
+    });
+
+    tabBar.appendChild(tabRunes);
+    tabBar.appendChild(tabSharp);
+
+    panel.appendChild(tabBar);
+    panel.appendChild(runesPane);
+    panel.appendChild(sharpPane);
+  }
+
+  function switchRuneTab(heroIdx, slot, tab) {
+    var panel = document.getElementById("select_rynu_" + slot + "_" + heroIdx);
+    if (!panel) return;
+    splitRuneAndSharpPanel(panel, heroIdx, slot);
+    var runesPane = panel.querySelector(".ml-rp-runes");
+    var sharpPane = panel.querySelector(".ml-rp-sharp");
+    if (!runesPane || !sharpPane) return;
+    var isSharp = tab === "sharp";
+    runesPane.style.display = isSharp ? "none" : "block";
+    sharpPane.style.display = isSharp ? "block" : "none";
+    panel.querySelectorAll(".ml-rp-tab").forEach(function (btn) {
+      btn.classList.toggle("is-active", btn.getAttribute("data-tab") === (isSharp ? "sharp" : "runes"));
+    });
+    panel.scrollTop = 0;
+  }
+
+  function injectSlotControls() {
+    var oldTag = t("calc.slotOldTag");
+    for (var n = 0; n < 7; n++) {
+      var doll = document.getElementById("fon_gero_" + n);
+      if (doll && !doll.querySelector(".ml-doll-legend")) {
+        var leg = document.createElement("div");
+        leg.className = "ml-doll-legend";
+        leg.textContent = t("calc.slotLegend");
+        doll.appendChild(leg);
+      }
+      for (var slot = 0; slot < 12; slot++) {
+        var worn = document.getElementById("shmotka_" + slot + "_" + n);
+        if (!worn) continue;
+
+        var rBtn = document.getElementById("rynu_label_" + slot + "_" + n);
+        if (rBtn) rBtn.title = t("calc.slotBtnRunes");
+
+        var alBtn = document.getElementById("alximick_" + slot + "_" + n);
+        if (alBtn) alBtn.title = t("calc.slotBtnAlch");
+
+        var oldBtn = document.getElementById("old_dress_" + slot + "_" + n);
+        if (oldBtn) {
+          oldBtn.title = t("calc.slotBtnOld");
+          oldBtn.setAttribute("data-tag", oldTag);
+        }
+
+        var sId = "sharp_label_" + slot + "_" + n;
+        if (!document.getElementById(sId)) {
+          var sBtn = document.createElement("div");
+          sBtn.id = sId;
+          sBtn.className = "sharp_label";
+          sBtn.title = t("calc.slotBtnSharp");
+          sBtn.setAttribute("onclick", "event.stopPropagation(); vkl_sharp_label(" + slot + "," + n + ")");
+          worn.appendChild(sBtn);
+        }
+        syncSharpBtn(n, slot);
+      }
+    }
   }
 
   function applyRunePreset(heroIdx, slot, mode, presetIdx) {
@@ -1016,8 +1173,10 @@
 
         bar.appendChild(sel);
         bar.appendChild(status);
-        panel.insertBefore(bar, panel.firstChild);
+        var runesTarget = panel.querySelector(".ml-rp-runes") || panel;
+        runesTarget.insertBefore(bar, runesTarget.firstChild);
 
+        splitRuneAndSharpPanel(panel, n, slot);
         syncRuneUi(n, slot);
       }
     }
@@ -1040,6 +1199,10 @@
     for (var b = 0; b < oldBars.length; b++) oldBars[b].parentNode.removeChild(oldBars[b]);
     var ancTitles = document.querySelectorAll(".ml-anc-title");
     for (var a = 0; a < ancTitles.length; a++) ancTitles[a].textContent = t("calc.ancientRunesRow");
+    document.querySelectorAll('.ml-rp-tab[data-tab="runes"]').forEach(function (el) { el.textContent = t("calc.runeTabRunes"); });
+    document.querySelectorAll('.ml-rp-tab[data-tab="sharp"]').forEach(function (el) { el.textContent = t("calc.runeTabSharp"); });
+    document.querySelectorAll(".ml-doll-legend").forEach(function (el) { el.textContent = t("calc.slotLegend"); });
+    injectSlotControls();
     injectRunePresets();
   }
 
@@ -1048,6 +1211,7 @@
     injectSetFilters();
     injectItemSearches();
     injectRunePresets();
+    injectSlotControls();
     if (typeof window.syncTowerUi === "function") {
       try { window.syncTowerUi(); } catch (_) {}
     }
@@ -1076,6 +1240,7 @@
     applyBattleState: applyBattleState,
     refreshLabels: refreshLabels,
     syncRuneUi: syncRuneUi,
-    notifyRuneLimit: notifyRuneLimit
+    notifyRuneLimit: notifyRuneLimit,
+    switchRuneTab: switchRuneTab
   };
 })();

@@ -4935,22 +4935,47 @@ function onSee(num, doo) {
 
 //показать/скрыть блок для настроек героя 
 function see_hero_settings(num, doo) {
+    var backdrop = document.getElementById("ml-hero-backdrop");
     if (doo) {
-        var box = document.getElementById("hero_settings_" + num);
-        var anchor = document.getElementById("hero_" + num);
-        if (box) {
-            box.style.display = "block";
-            if (anchor) {
-                box.style.left = (anchor.offsetLeft || 0) + "px";
-                box.style.top = (anchor.offsetTop || 0) + "px";
+        for (var hi = 0; hi < 7; hi++) {
+            if (hi === num) continue;
+            var other = document.getElementById("hero_settings_" + hi);
+            if (other) {
+                other.style.display = "none";
+                other.classList.remove("is-modal-open");
             }
         }
+        var box = document.getElementById("hero_settings_" + num);
+        if (box) {
+            box.style.left = "";
+            box.style.top = "";
+            box.classList.add("is-modal-open");
+            box.style.display = "block";
+        }
+        if (!backdrop) {
+            backdrop = document.createElement("div");
+            backdrop.id = "ml-hero-backdrop";
+            backdrop.className = "ml-hero-backdrop";
+            backdrop.addEventListener("click", function () {
+                see_hero_settings(this_number2, 0);
+            });
+            document.body.appendChild(backdrop);
+        }
+        backdrop.style.display = "block";
         this_number2 = num;
-
     }
     else {
-        document.getElementById("hero_settings_" + num).style.display = "none";
-        document.getElementById("update_art_list_" + num).style.display = "none";
+        var cur = document.getElementById("hero_settings_" + num);
+        if (cur) {
+            cur.style.display = "none";
+            cur.classList.remove("is-modal-open");
+        }
+        var list = document.getElementById("update_art_list_" + num);
+        if (list) list.style.display = "none";
+        if (backdrop) backdrop.style.display = "none";
+        if (window.MLKalkPerfectImp && typeof window.MLKalkPerfectImp.closePopover === "function") {
+            window.MLKalkPerfectImp.closePopover();
+        }
         unitu[num].hero = heroes[num].lvl_hero ? true : false;
         this_number2 = num;
     }
@@ -10813,10 +10838,25 @@ function vkl_old_dress(num_smotka, num_hero) {
 }
 
 function vkl_rynu_label(num_smotka, num_hero) {
-    if (-1 != heroes[num_hero].dress[num_smotka])
+    if (-1 != heroes[num_hero].dress[num_smotka]) {
         $("#select_rynu_" + num_smotka + "_" + num_hero).show();
+        if (window.MLKalkEnhancements && typeof window.MLKalkEnhancements.switchRuneTab === "function") {
+            window.MLKalkEnhancements.switchRuneTab(num_hero, num_smotka, "runes");
+        }
+    }
     else
         alert('Сначала нужно выбрать артефакт и после этого улучшать его рунами.')
+}
+
+function vkl_sharp_label(num_smotka, num_hero) {
+    if (-1 != heroes[num_hero].dress[num_smotka]) {
+        $("#select_rynu_" + num_smotka + "_" + num_hero).show();
+        if (window.MLKalkEnhancements && typeof window.MLKalkEnhancements.switchRuneTab === "function") {
+            window.MLKalkEnhancements.switchRuneTab(num_hero, num_smotka, "sharp");
+        }
+    }
+    else
+        alert('Сначала нужно выбрать артефакт и после этого улучшать его заточками.')
 }
 
 function hide_menu_rynu(num_smotka, num_hero) {
@@ -11210,6 +11250,9 @@ function load() {
             heroes[num].rynu[numSmotka][1][inp] = parseInt(val);
         }
         thisObj.val(val);
+        if (window.MLKalkEnhancements && typeof window.MLKalkEnhancements.syncRuneUi === "function") {
+            window.MLKalkEnhancements.syncRuneUi(num, numSmotka);
+        }
     });
 
     $('.no_norm_bonus_vrag').bind('keyup', function () {
