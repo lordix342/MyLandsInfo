@@ -894,7 +894,7 @@ Units.prototype.do_image = function (type_unit) {
 Units.prototype.bonus_add = function (num_bonus) {
     var lim = this.bonusu.length;
     for (var i = 0; i < lim; i++) {
-        this.bonusu[i - 1] += db_bonuses[num_bonus][i - 1];
+        this.bonusu[i] += db_bonuses[num_bonus][i];
     }
 }
 
@@ -1003,12 +1003,12 @@ Units.prototype.second_damag_one = function (num) {
     if (first && num > 0 && num < 5) {
         if (isNaN(procentu[this.number][num - 1])) { procentu[this.number][num - 1] = 0; }
 
-        this.qq[num] = (this.qq[num] * (db_u[this.type][num][this.lvl[num]][0] + (db_u[this.type][num][this.lvl[num]][0] / 100) * this.bonusu[num])) + procentu[this.number][num - 1];
+        this.qq[num] = (this.qq[num] * (db_u[this.type][num][this.lvl[num]][0] + (db_u[this.type][num][this.lvl[num]][0] / 100) * this.bonusu[num + 16])) + procentu[this.number][num - 1];
         if (this.qq[num] > 0) {
             this.qq[num] = 0;
         }
         else {
-            this.qq[num] = Math.round(this.qq[num] / (db_u[this.type][num][this.lvl[num]][0] + (db_u[this.type][num][this.lvl[num]][0] / 100) * this.bonusu[num]))
+            this.qq[num] = Math.round(this.qq[num] / (db_u[this.type][num][this.lvl[num]][0] + (db_u[this.type][num][this.lvl[num]][0] / 100) * this.bonusu[num + 16]))
         }
     }
 
@@ -5415,7 +5415,7 @@ function expiriens_hero_u(idi, nums, ruins) {
     //перевод соотношения в цифры
     unitu[0].ataks = damag_na_zaw / 100 * unitu[0].ataks;
     unitu[1].ataks = damag_na_zaw / 100 * unitu[1].ataks;
-    unitu[6].ataks = damag_na_zaw / 100 * unitu[1].ataks;
+    unitu[6].ataks = damag_na_zaw / 100 * unitu[6].ataks;
     //валидация соотношени
     unitu[0].ataks = isNaN(unitu[0].ataks) ? 0 : Math.round(unitu[0].ataks);
     unitu[1].ataks = isNaN(unitu[1].ataks) ? 0 : Math.round(unitu[1].ataks);
@@ -6534,9 +6534,6 @@ unitu[i].type - это номер выбранной рассы
         //db_shtandart
         for (var eps = 0; eps < 11; eps++) {
             if (unitu[i].shtandart[eps]) {
-                if (eps == 10) {
-                    continue;
-                }
                 //todo:определить кому плюсовать враг друг всем
                 if (eps == 5) {
                     //врагу
@@ -8399,7 +8396,7 @@ var numberValue = unitu[i].number;
        }
     } else if (komplekt47 == 6) {
         for (var m = 0; m < 8; m++) {
-            komplekt_elf[16 + m] = 15;
+            komplekt_elf[16 + m] = 25;
             komplekt_elf[34] = 250;
        }
     } else if (komplekt47 == 7) {
@@ -8440,7 +8437,7 @@ if (komplekt47_1 == 3) {
        }
     } else if (komplekt47_1 == 6) {
         for (var m = 0; m < 8; m++) {
-            komplekt_elf_1[16 + m] = 15;
+            komplekt_elf_1[16 + m] = 25;
             komplekt_elf_1[34] = 250;
        }
     } else if (komplekt47_1 == 7) {
@@ -8482,7 +8479,7 @@ if (komplekt47_6 == 3) {
        }
     } else if (komplekt47_6 == 6) {
         for (var m = 0; m < 8; m++) {
-            komplekt_elf_6[16 + m] = 15;
+            komplekt_elf_6[16 + m] = 25;
             komplekt_elf_6[34] = 250;
        }
     } else if (komplekt47_6 == 7) {
@@ -8524,7 +8521,7 @@ if (komplekt47_2 == 3) {
        }
     } else if (komplekt47_2 == 6) {
         for (var m = 0; m < 8; m++) {
-            komplekt_elf_2[16 + m] = 15;
+            komplekt_elf_2[16 + m] = 25;
             komplekt_elf_2[34] = 250;
        }
     } else if (komplekt47_2 == 7) {
@@ -8566,7 +8563,7 @@ if (komplekt47_3 == 3) {
        }
     } else if (komplekt47_3 == 6) {
         for (var m = 0; m < 8; m++) {
-            komplekt_elf_3[16 + m] = 15;
+            komplekt_elf_3[16 + m] = 25;
             komplekt_elf_3[34] = 250;
        }
     } else if (komplekt47_3 == 7) {
@@ -8608,7 +8605,7 @@ if (komplekt47_4 == 3) {
        }
     } else if (komplekt47_4 == 6) {
         for (var m = 0; m < 8; m++) {
-            komplekt_elf_4[16 + m] = 15;
+            komplekt_elf_4[16 + m] = 25;
             komplekt_elf_4[34] = 250;
        }
     } else if (komplekt47_4 == 7) {
@@ -8650,7 +8647,7 @@ if (komplekt47_5 == 3) {
        }
     } else if (komplekt47_5 == 6) {
         for (var m = 0; m < 8; m++) {
-            komplekt_elf_5[16 + m] = 15;
+            komplekt_elf_5[16 + m] = 25;
             komplekt_elf_5[34] = 250;
        }
     } else if (komplekt47_5 == 7) {
@@ -9678,11 +9675,11 @@ function se_info(num, num_unit) {
             unitu[0].red = true;
             unitu[0].bonus_damag_add_all(-50);
         }
-        if (unitu[1].type == unitu[2].type && !unitu[2].red && unitu[0].type != 4) {
+        if (unitu[1].type == unitu[2].type && !unitu[2].red && unitu[1].type != 4) {
             unitu[1].red = true;
             unitu[1].bonus_damag_add_all(-50);
         }
-        if (unitu[6].type == unitu[2].type && !unitu[2].red && unitu[0].type != 4) {
+        if (unitu[6].type == unitu[2].type && !unitu[2].red && unitu[6].type != 4) {
             unitu[6].red = true;
             unitu[6].bonus_damag_add_all(-50);
         }
@@ -11667,11 +11664,11 @@ function rashet() {
             unitu[0].red = true;
             unitu[0].bonus_damag_add_all(-50);
         }
-        if (unitu[1].type == unitu[2].type && !unitu[2].red && unitu[0].type != 4) {
+        if (unitu[1].type == unitu[2].type && !unitu[2].red && unitu[1].type != 4) {
             unitu[1].red = true;
             unitu[1].bonus_damag_add_all(-50);
         }
-        if (unitu[6].type == unitu[2].type && !unitu[2].red && unitu[0].type != 4) {
+        if (unitu[6].type == unitu[2].type && !unitu[2].red && unitu[6].type != 4) {
             unitu[6].red = true;
             unitu[6].bonus_damag_add_all(-50);
         }
@@ -11778,218 +11775,39 @@ function rashet() {
         //проверка на шмотку королевского кастюма
 
         
+        var hasFearArt = function (idx) {
+            return !!(unitu[idx].hero && (heroes[idx].dress[7] == 46 || heroes[idx].magick[120] != 0));
+        };
+        var hasMotherArt = function (idx) {
+            return !!(unitu[idx].hero && heroes[idx].dress[7] == 48);
+        };
+        var hasOldMotherArt = function (idx) {
+            return !!(unitu[idx].hero && heroes[idx].dress[7] == 48 && heroes[idx].dress_old[7] == 1);
+        };
+        var hasAtkFear = hasFearArt(0) || hasFearArt(1) || hasFearArt(6);
+        var hasDefFear = hasFearArt(2) || hasFearArt(3) || hasFearArt(4) || hasFearArt(5);
+        var hasAtkMother = hasMotherArt(0) || hasMotherArt(1) || hasMotherArt(6);
+        var hasDefMother = hasMotherArt(2) || hasMotherArt(3) || hasMotherArt(4) || hasMotherArt(5);
+        var hasAtkOldMother = hasOldMotherArt(0) || hasOldMotherArt(1) || hasOldMotherArt(6);
+        var hasDefOldMother = hasOldMotherArt(2) || hasOldMotherArt(3) || hasOldMotherArt(4) || hasOldMotherArt(5);
+
         for (var zk = 0; zk <= 6; zk++) {
- if (heroes[0].dress[7] == 46 || heroes[1].dress[7] == 46 || heroes[6].dress[7] == 46 || heroes[0].magick[120] != 0 || heroes[1].magick[120] != 0  || heroes[6].magick[120] != 0) 
- {
-
-if ((heroes[2].dress[7] == 48 || heroes[3].dress[7] == 48 || heroes[4].dress[7] == 48 || heroes[5].dress[7] == 48) && (unitu[0].bonusu[35] != 0 || unitu[1].bonusu[35] != 0 || unitu[6].bonusu[35] != 0)) 
-{
-    
-    if ((heroes[2].dress_old[7] == 1 && heroes[2].dress[7] == 48) || (heroes[3].dress_old[7] == 1 && heroes[3].dress[7] == 48) || (heroes[4].dress_old[7] == 1 && heroes[4].dress[7] == 48) || (heroes[5].dress_old[7] == 1 && heroes[5].dress[7] == 48))
-    {
-      
-       if (zk === 0 || zk === 1 || zk === 6) 
-       {
-            if (heroes[zk].dress[7] == 46 || heroes[zk].magick[120] != 0 )
-            { 
-                if (zk === 0)
-            {unitu[zk].bonusu[35] = unitu[zk].bonusu[35] * 0.6;} // Добавляет только юнитам 0 и 1
+            if (hasAtkFear && (zk === 0 || zk === 1 || zk === 6) && hasFearArt(zk)) {
+                if (hasDefMother && (unitu[0].bonusu[35] != 0 || unitu[1].bonusu[35] != 0 || unitu[6].bonusu[35] != 0)) {
+                    unitu[zk].bonusu[35] = unitu[zk].bonusu[35] * (hasDefOldMother ? 0.6 : 0.5);
+                } else if (!hasDefMother) {
+                    unitu[zk].bonusu[35] = 0;
+                }
             }
 
-            if (heroes[zk].dress[7] == 46 || heroes[zk].magick[120] != 0)
-            { 
-                if (zk === 1)
-            {unitu[zk].bonusu[35] = unitu[zk].bonusu[35] * 0.6;} // Добавляет только юнитам 0 и 1
-            }
-
-            if (heroes[zk].dress[7] == 46 || heroes[zk].magick[120] != 0)
-            { 
-                if (zk === 6)
-            {unitu[zk].bonusu[35] = unitu[zk].bonusu[35] * 0.6;} // Добавляет только юнитам 0 и 1
-            }
-       }        
-
-    }
-    else
-    {
-        if ((heroes[2].dress_old[7] == 0 && heroes[2].dress[7] == 48) || (heroes[3].dress_old[7] == 0 && heroes[3].dress[7] == 48) || (heroes[4].dress_old[7] == 0 && heroes[4].dress[7] == 48) || (heroes[5].dress_old[7] == 0 && heroes[5].dress[7] == 48))
-        {
-            
-      
-           if (zk === 0 || zk === 1 || zk === 6) 
-           {
-                if (heroes[zk].dress[7] == 46 || heroes[zk].magick[120] != 0)
-                { 
-                    if (zk === 0)
-                {unitu[zk].bonusu[35] = unitu[zk].bonusu[35] * 0.5;} // Добавляет только юнитам 0 и 1
+            if (hasDefFear && (zk === 2 || zk === 3 || zk === 4 || zk === 5) && hasFearArt(zk)) {
+                if (hasAtkMother && (unitu[2].bonusu[35] != 0 || unitu[3].bonusu[35] != 0 || unitu[4].bonusu[35] != 0 || unitu[5].bonusu[35] != 0)) {
+                    unitu[zk].bonusu[35] = unitu[zk].bonusu[35] * (hasAtkOldMother ? 0.6 : 0.5);
+                } else if (!hasAtkMother) {
+                    unitu[zk].bonusu[35] = 0;
                 }
-    
-                if (heroes[zk].dress[7] == 46 || heroes[zk].magick[120] != 0)
-                { 
-                    if (zk === 1)
-                {unitu[zk].bonusu[35] = unitu[zk].bonusu[35] * 0.5;} // Добавляет только юнитам 0 и 1
-                }
-    
-                if (heroes[zk].dress[7] == 46 || heroes[zk].magick[120] != 0)
-                { 
-                    if (zk === 6)
-                {unitu[zk].bonusu[35] = unitu[zk].bonusu[35] * 0.5;} // Добавляет только юнитам 0 и 1
-                }
-           }
-
-        }
-    }     
-            
-        }
-        else 
-        {
-            /* Если нет матери, то убираем ужас вообще */
-            if (heroes[2].dress[7] != 48 && heroes[3].dress[7] != 48 && heroes[4].dress[7] != 48 && heroes[5].dress[7] != 48)
-            
-                {                
-                  
-                    if (heroes[0].dress[7] == 46 || heroes[0].magick[120] != 0 )
-                    { 
-                        if (zk === 0)
-                    {unitu[zk].bonusu[35] = 0} // Добавляет только юнитам 0 и 1
-                    }
-        
-                    if (heroes[1].dress[7] == 46 || heroes[1].magick[120] != 0)
-                    { 
-                        if (zk === 1)
-                    {unitu[zk].bonusu[35] = 0} // Добавляет только юнитам 0 и 1
-                    }
-        
-                    if (heroes[6].dress[7] == 46 || heroes[6].magick[120] != 0)
-                    { 
-                        if (zk === 6)
-                    {unitu[zk].bonusu[35] = 0} // Добавляет только юнитам 0 и 1
-                    }
-
-                
             }
         }
-
-
-            }
-
-
-/* ДРУГАЯ СТОРОНА */ /* ДРУГАЯ СТОРОНА */ /* ДРУГАЯ СТОРОНА */ /* ДРУГАЯ СТОРОНА */ /* ДРУГАЯ СТОРОНА */ /* ДРУГАЯ СТОРОНА */
-
-
-            if (heroes[2].dress[7] == 46 || heroes[3].dress[7] == 46 || heroes[4].dress[7] == 46 || heroes[5].dress[7] == 46 || heroes[2].magick[120] != 0  || heroes[3].magick[120] != 0  || heroes[4].magick[120] != 0 || heroes[5].magick[120] != 0) 
-            {
-           if ((heroes[0].dress[7] == 48 || heroes[1].dress[7] == 48 || heroes[6].dress[7] == 48) && (unitu[2].bonusu[35] != 0 || unitu[3].bonusu[35] != 0 || unitu[4].bonusu[35] != 0 || unitu[5].bonusu[35] != 0)) 
-           
-           {
-               if ((heroes[0].dress_old[7] == 1 && heroes[0].dress[7] == 48) || (heroes[1].dress_old[7] == 1 && heroes[1].dress[7] == 48) || (heroes[6].dress_old[7] == 1  && heroes[6].dress[7] == 48))
-               {
-
-                    if (zk === 2 || zk === 3 || zk === 4 || zk === 5) 
-                    {
-                        /* Срезаем только перчатку */
-                                /* Срезаем только перчатку */
-                                if (heroes[zk].dress[7] == 46  || heroes[zk].magick[120] != 0)
-                                {
-                                    if (zk === 2)
-                                {unitu[zk].bonusu[35] = unitu[zk].bonusu[35] * 0.6;}
-                                }
-                                
-                                if (heroes[zk].dress[7] == 46  || heroes[zk].magick[120] != 0)
-                                {
-                                    if (zk === 3)
-                                {unitu[zk].bonusu[35] = unitu[zk].bonusu[35] * 0.6;}
-                                }
-
-                                if (heroes[zk].dress[7] == 46 || heroes[zk].magick[120] != 0)
-                                {
-                                    if (zk === 4)
-                                {unitu[zk].bonusu[35] = unitu[zk].bonusu[35] * 0.6;}
-                                }
-
-                                if (heroes[zk].dress[7] == 46 || heroes[zk].magick[120] != 0)
-                                {
-                                    if (zk === 5)
-                                {unitu[zk].bonusu[35] = unitu[zk].bonusu[35] * 0.6;}
-                                }
-                    }
-
-               }
-               else
-               {
-                   if ((heroes[0].dress_old[7] == 0 && heroes[0].dress[7] == 48) || (heroes[1].dress_old[7] == 0 && heroes[1].dress[7] == 48) || (heroes[6].dress_old[7] == 0  && heroes[6].dress[7] == 48))
-                   {
-
-                            if (zk === 2 || zk === 3 || zk === 4 || zk === 5) 
-                            {
-                                /* Срезаем только перчатку */
-                                if (heroes[zk].dress[7] == 46 || heroes[zk].magick[120] != 0)
-                                {
-                                    if (zk === 2)
-                                {unitu[zk].bonusu[35] = unitu[zk].bonusu[35] * 0.5;}
-                                }
-                               
-                                if (heroes[zk].dress[7] == 46 || heroes[zk].magick[120] != 0)
-                                {
-                                    if (zk === 3)
-                                {unitu[zk].bonusu[35] = unitu[zk].bonusu[35] * 0.5;}
-                                }
-
-                                if (heroes[zk].dress[7] == 46 || heroes[zk].magick[120] != 0)
-                                {
-                                    if (zk === 4)
-                                {unitu[zk].bonusu[35] = unitu[zk].bonusu[35] * 0.5;}
-                                }
-
-                                if (heroes[zk].dress[7] == 46 || heroes[zk].magick[120] != 0)
-                                {
-                                    if (zk === 5)
-                                {unitu[zk].bonusu[35] = unitu[zk].bonusu[35] * 0.5;}
-                                }
-                            }
-                            
-                   }
-               }
-                   }
-
-                   else 
-                   {
-                       /* Если нет матери, то убираем ужас вообще */
-                       if (heroes[zk].dress[7] != 48)
-                       
-                           {                
-
-                            if (heroes[2].dress[7] == 46 || heroes[2].magick[120] != 0 )
-                            { 
-                                if (zk === 2)
-                            {unitu[zk].bonusu[35] = 0} // Добавляет только юнитам 0 и 1
-                            }
-                
-                            if (heroes[3].dress[7] == 46 || heroes[3].magick[120] != 0)
-                            { 
-                                if (zk === 3)
-                            {unitu[zk].bonusu[35] = 0} // Добавляет только юнитам 0 и 1
-                            }
-                
-                            if (heroes[4].dress[7] == 46 || heroes[4].magick[120] != 0)
-                            { 
-                                if (zk === 4)
-                            {unitu[zk].bonusu[35] = 0} // Добавляет только юнитам 0 и 1
-                            }
-
-                            if (heroes[5].dress[7] == 46 || heroes[5].magick[120] != 0)
-                            { 
-                                if (zk === 5)
-                            {unitu[zk].bonusu[35] = 0} // Добавляет только юнитам 0 и 1
-                            }
-
-                       }
-                   }
-
-                   
-                       }
-            
-    }
         i = 6;
         do {
             if (unitu[i].bul_v_boy) {
@@ -12032,13 +11850,13 @@ if ((heroes[2].dress[7] == 48 || heroes[3].dress[7] == 48 || heroes[4].dress[7] 
         //-=-=-проход укреплений
         //todo dobavit summu unitov pogibshux na ykrepleniah(zashitnik)
         var sum_for_yb_zash = [(unitu[2].sum_units() - unitu[2].qq[6]), (unitu[3].sum_units() - unitu[3].qq[6]), (unitu[4].sum_units() - unitu[4].qq[6]), (unitu[5].sum_units() - unitu[5].qq[6])];
-        var poteri_ot_yb_zash = (Math.round(unitu[0].bonusu[48] /*+ (unitu[0].bonusu[48]/100) *unitu[0].bonusu[28]*/));
+        var poteri_ot_yb_zash = (Math.round(unitu[0].bonusu[48] + (unitu[0].bonusu[48] / 100) * unitu[0].bonusu[28]));
 
         if (unitu[1].bul_v_boy)
-            poteri_ot_yb_zash += (Math.round(unitu[1].bonusu[48] /*+ (unitu[1].bonusu[48]/100) *unitu[1].bonusu[28]*/));
+            poteri_ot_yb_zash += (Math.round(unitu[1].bonusu[48] + (unitu[1].bonusu[48] / 100) * unitu[1].bonusu[28]));
 
         if (unitu[6].bul_v_boy)
-            poteri_ot_yb_zash += (Math.round(unitu[6].bonusu[48] /*+ (unitu[6].bonusu[48]/100) *unitu[6].bonusu[28]*/));
+            poteri_ot_yb_zash += (Math.round(unitu[6].bonusu[48] + (unitu[6].bonusu[48] / 100) * unitu[6].bonusu[28]));
 
         //подсчет будущих сметрников + бонус
         var poteri_ot_yb = kol_vo_yb[0] * db_yb_tmp[0][spes][0] +
@@ -12565,7 +12383,7 @@ if ((heroes[2].dress[7] == 48 || heroes[3].dress[7] == 48 || heroes[4].dress[7] 
                 damag_na_zaw = 0;
                 tmpdamagInBattle[0] = 0;
                 tmpdamagInBattle[1] = 0;
-                tmpdamagInBattle[5] = 0;
+                tmpdamagInBattle[6] = 0;
             }
 
             //расчет коофициэнтов получения
@@ -13079,7 +12897,8 @@ if ((heroes[2].dress[7] == 48 || heroes[3].dress[7] == 48 || heroes[4].dress[7] 
                 else {
                     damag_na_zaw = Math.floor(damag_na_zaw - (damag_na_zaw / 1000 * tmpSumHP / 2000));
                 }
-                var tmpHpGate = Math.round(gate_hp[num_volna] /*+ (gate_hp[num_volna]/100*unitu[2].bonusu[51])*/);
+                var gateBonusMult = 100 + unitu[2].bonusu[51];
+                var tmpHpGate = gateBonusMult > 0 ? Math.round((gate_hp[num_volna] * gateBonusMult) / 100) : 0;
                 if (damag_na_zaw > tmpHpGate) {
                     gate_hp[num_volna] -= damag_na_zaw;
                     minusHpCount = -tmpHpGate;
@@ -13104,7 +12923,7 @@ if ((heroes[2].dress[7] == 48 || heroes[3].dress[7] == 48 || heroes[4].dress[7] 
                     switch (num_volna) {
                         case 0:
                             gate_hp[1] = tmpHpGate + minusHpCount;
-                            gate_hp[1] = Math.round(gate_hp[1]/*/100 *(100+unitu[2].bonusu[51])*/);
+                            gate_hp[1] = gateBonusMult > 0 ? Math.round((gate_hp[1] * 100) / gateBonusMult) : 0;
                             gate_hp[2] = gate_hp[1];
                             flags_gate[1] = true;
                             flags_gate[2] = true;
@@ -13112,7 +12931,7 @@ if ((heroes[2].dress[7] == 48 || heroes[3].dress[7] == 48 || heroes[4].dress[7] 
 
                         case 1:
                             gate_hp[2] = tmpHpGate + minusHpCount;
-                            gate_hp[2] = Math.round(gate_hp[2]/*/100 *(100+unitu[2].bonusu[51])*/);
+                            gate_hp[2] = gateBonusMult > 0 ? Math.round((gate_hp[2] * 100) / gateBonusMult) : 0;
                             flags_gate[2] = true;
                             break;
                     }
@@ -14108,8 +13927,8 @@ for (var lick = 0; lick < 7; lick++) {
             countHill = maxHill[6];
         unitu[6].xxx = countHill;
         unitu[6].xilaem();
-        xilu[2] -= countHill;
-        xilu[2] += unitu[6].xxx;
+        xilu[0] -= countHill;
+        xilu[0] += unitu[6].xxx;
         maxHill[6] -= countHill;
         /*if (xilu[2] > 0) {
             var countHill = xilu[5];
@@ -14212,7 +14031,7 @@ if (xilu[6] > 0) {
                 xilu[2] += unitu[4].xxx;
                 maxHill[4] -= countHill;
                 if (xilu[2] > 0) {
-                    var countHill = xilu[5];
+                    var countHill = xilu[2];
                     if (xilu[2] > maxHill[5])
                         countHill = maxHill[5];
                     unitu[5].xxx = countHill;
@@ -14245,7 +14064,7 @@ if (xilu[6] > 0) {
                 xilu[3] += unitu[4].xxx;
                 maxHill[4] -= countHill;
                 if (xilu[3] > 0) {
-                    var countHill = xilu[5];
+                    var countHill = xilu[3];
                     if (xilu[3] > maxHill[5])
                         countHill = maxHill[5];
                     unitu[5].xxx = countHill;
@@ -14277,7 +14096,7 @@ if (xilu[6] > 0) {
                 xilu[4] += unitu[3].xxx;
                 maxHill[3] -= countHill;
                 if (xilu[4] > 0) {
-                    var countHill = xilu[5];
+                    var countHill = xilu[4];
                     if (xilu[4] > maxHill[5])
                         countHill = maxHill[5];
                     unitu[5].xxx = countHill;
@@ -14309,7 +14128,7 @@ if (xilu[6] > 0) {
                 xilu[5] += unitu[3].xxx;
                 maxHill[3] -= countHill;
                 if (xilu[5] > 0) {
-                    var countHill = xilu[4];
+                    var countHill = xilu[5];
                     if (xilu[5] > maxHill[4])
                         countHill = maxHill[4];
                     unitu[4].xxx = countHill;
